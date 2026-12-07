@@ -1,5 +1,3 @@
-# ECM-NVIDIA-ISSAC
-
 ![ECM NVIDIA ISSAC](assets/ecm-nvidia-issac.svg)
 
 ```text
