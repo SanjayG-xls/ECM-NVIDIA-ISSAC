@@ -33,6 +33,14 @@ flowchart TD
     W --> X{Files persist and workstation restarts successfully?}
     X -- No --> W
     X -- Yes --> Y([ECM 2027 cloud robotics workstation ready])
+    Y --> R0[Before each run: verify GitHub LFS and Drive capacity]
+    R0 --> R1[Commit code and config; assign a unique run ID]
+    R1 --> R2[Run simulation and save outputs, logs and manifest]
+    R2 --> R3[Back up code and run files to GitHub and Google Drive]
+    R3 --> R4{Both backups verified?}
+    R4 -- No --> R5[Fix destination; keep server copy]
+    R5 --> R3
+    R4 -- Yes --> R6([Run safely backed up])
 
     subgraph OPTIONAL[Optional tools]
         Z[Conda for separate projects]

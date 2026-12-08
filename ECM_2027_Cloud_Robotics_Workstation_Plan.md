@@ -301,6 +301,16 @@ Host ecm-gpu
 
 For initial reliability use headless Xvfb and SSH. For visual debugging use Isaac Sim's officially documented WebRTC stream. Keep one environment and reduce camera resolution/render load first. The RTX 5090's 32 GB is sufficient for the basic target only subject to actual scene/camera footprint; sensor-heavy runs may hit VRAM limits. Monitor `nvidia-smi` during validation. Do not assume Xvfb creates hardware acceleration: confirm logs report RTX renderer and GPU.
 
+## Per-run backups to GitHub and Google Drive
+
+Treat each simulator launch as a separate run, including retries, failed runs and interrupted runs. Before the launch, commit and push the exact code and configuration to GitHub, then record that commit in a unique UTC run manifest. Give each run a new `runs/<run_id>/` directory; never overwrite a prior attempt.
+
+After each run, preserve the source commit/snapshot, configuration, checkpoint hashes, simulator image digest, seed, manifest, simulation outputs, scores, metrics, event logs, console logs and MP4 fragments in both destinations. GitHub stores the code and run record; use Git LFS for large binary simulation artifacts. Google Drive stores a complete copy of the source snapshot and run bundle in a unique per-run folder using a protected rclone remote. Keep the Drive authorization/config outside Git and restrict folder sharing.
+
+Before a run, verify GitHub LFS per-file limits and remaining storage/bandwidth, Drive capacity and authorization, and enough persistent server storage to stage the bundle. Do not assume GitHub has unlimited LFS capacity; GitHub may retain pointer files without providing payloads after storage/bandwidth limits are reached. If both destinations cannot accept a complete copy, pause before starting the run. After upload, compare the full file inventory and SHA-256 manifest on Drive, and verify that GitHub contains retrievable LFS payloads as well as the code commit and manifest. Retain server-side files until both copies pass verification; never use a deletion-capable sync as the backup operation. Mark failed/interrupted runs as such in the manifest and back them up too.
+
+**VERIFY BEFORE EXECUTION:** GitHub account plan and LFS usage/budget, rclone version and authorized Drive remote/folder, destination quotas, retention/sharing policy, and a restore test from each destination. See the official [GitHub LFS billing documentation](https://docs.github.com/en/billing/concepts/product-billing/git-lfs), [rclone Google Drive backend](https://rclone.org/drive/) and [rclone check documentation](https://rclone.org/commands/rclone_check/).
+
 ## Security and permissions
 
 - Use dedicated non-root Linux user; no AI agent gets sudo/root. Keep system installation in a separately administered account/session.
@@ -357,6 +367,7 @@ Record command, date, exit status, stdout/stderr and versions to `~/ecm2027/logs
 - [ ] Secondary agents installed only if needed; Antigravity SSH workflow can open the remote workspace and agent permissions are constrained.
 - [ ] Docker/NVIDIA Container Toolkit installed only if policy image workflow is required; Docker privileges restricted.
 - [ ] Logs, driver, OS, Git SHA, dependency freeze and known limitations recorded in persistent docs.
+- [ ] A unique run manifest, source commit, and full code/simulation backup to GitHub and Google Drive are verified for every attempted run before cleanup or VM destruction.
 
 ## Official references
 

@@ -393,6 +393,21 @@ The historical log reports bootstrap downloads/loads the simulator image, builds
 
 **Possible issues / recovery:** Hugging Face/network/auth, low disk, Xvfb display, Docker GPU, image tag, config path or gRPC. Preserve logs and partial outputs; inspect before retry because bootstrap may resume or overwrite.
 
+### Mandatory per-run dual-backup gate (bootstrap, Phases 8–10, retries and failures)
+
+Every simulation/evaluation attempt gets its own backup record, including bootstrap evaluations, successful runs, failed runs, interrupted runs and retries. A run is not considered safely complete until its code and run artifacts are verified in both GitHub and Google Drive.
+
+- [ ] Before launch, commit and push the exact source and run configuration to GitHub. If the tree is dirty, review and commit the intended changes first; record the resulting commit SHA. Never put credentials, tokens, private keys or `.env` files in the commit.
+- [ ] Create a unique, non-reused run ID (UTC timestamp + policy/variant + seed) and persistent `runs/<run_id>/` directory. Do not overwrite a prior attempt.
+- [ ] Write a run manifest containing run ID, Git commit, checkpoint SHA-256, policy/config SHA-256, simulator image digest, seed, start/end time and final status. Record all output paths and a `SHA256SUMS` inventory.
+- [ ] Before launching, estimate the run's output and verify Google Drive quota, GitHub LFS per-file limits, remaining storage/bandwidth and any billing limits. **VERIFY BEFORE EXECUTION:** the connected GitHub account's actual LFS plan/usage and the authorized Drive account, destination folder and remaining capacity. If either destination cannot hold the required copy, do not start a paid run.
+- [ ] After every attempt, package the exact source snapshot/commit, run configuration, manifest, checkpoint(s) when applicable, simulator outputs, score/metrics/events, logs and MP4 fragments. Keep a complete run bundle in a unique Google Drive folder and in GitHub under `runs/<run_id>/`; track large binary outputs with Git LFS, not ordinary Git blobs.
+- [ ] Use a protected rclone Google Drive remote and `rclone copy` to the unique run folder; never use a deletion-capable sync for backup. Keep OAuth/config secrets outside the repository and restrict Drive sharing to the intended account/team.
+- [ ] Verify the full Drive inventory and hashes against `SHA256SUMS`. Verify GitHub commits the actual Git LFS objects, not only pointer files, and that the source commit and manifest are present. Record both destination URLs/commit and verification status in the run index.
+- [ ] If either upload or verification fails, retain all server-side originals and logs, mark the run backup incomplete, and retry without overwriting or deleting the only copy. Do not stop/destroy the VM or prune source artifacts until both destinations pass verification.
+
+**Storage constraint:** GitHub LFS has account-level file-size, storage and bandwidth limits that depend on the current plan and usage. Check these before each run; a Git LFS pointer alone is not a backup of its payload. If a run cannot fit both verified destinations, pause and resolve storage/budget before running rather than silently claiming a dual backup.
+
 ### Phase 8 — First official evaluation: V0, seed 42
 
 **Objective:** Establish the baseline with the official simulator before trying any candidate policy.
@@ -482,8 +497,9 @@ bash scripts/ecm27_cloud.sh experiments
 **Tasks:**
 
 - [ ] Export scores, manifests, event logs, metrics, videos, configs, experiment metadata and relevant console logs using the existing script.
+- [ ] Confirm every attempted run has its own completed per-run dual-backup record in both GitHub and Google Drive, including failed/interrupted attempts.
 - [ ] Verify archive contents, checksums and ability to list/open the exported archive.
-- [ ] Copy export and required project metadata to storage that survives VM destruction; confirm upload completion and checksum at destination.
+- [ ] Restore/list a representative run bundle from each destination and confirm its files and checksums; copy final export and required metadata to storage that survives VM destruction.
 - [ ] Record final project commit, Docker tags/digests, driver/runtime versions, configs, seeds and reproduction steps.
 - [ ] Only after backup verification, decide whether to stop, preserve or destroy instance according to Vast lifecycle semantics. Never destroy before confirming which storage survives.
 
@@ -569,6 +585,7 @@ After each completed phase update `CLOUD_DEPLOYMENT_PROGRESS.md` with date/time,
 - [ ] Held-out multi-seed statistics and failure analysis are recorded without using held-out results to select the reported policy.
 - [ ] 20D ACT output, nine-field observation restriction, transforms, preprocessing override, CPU PhysX/GPU cameras, sponge return and 13-point official task rules remain intact.
 - [ ] Export and backup are checksummed and verified before VM destruction.
+- [ ] Every run has code/config and simulation artifacts backed up and verified in GitHub (LFS for large binaries) and Google Drive; no unverified run is marked complete.
 - [ ] Competition readiness is not claimed unless evaluation evidence supports it.
 
 ## 10. Official references
@@ -585,4 +602,8 @@ After each completed phase update `CLOUD_DEPLOYMENT_PROGRESS.md` with date/time,
 - [VS Code Remote - SSH](https://code.visualstudio.com/docs/remote/ssh)
 - [Selkies documentation](https://docs.selkies.io/latest/)
 - [OpenAI Codex CLI](https://developers.openai.com/codex/cli/)
+- [GitHub large-file and Git LFS guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files)
+- [Git LFS storage and bandwidth billing](https://docs.github.com/en/billing/concepts/product-billing/git-lfs)
+- [rclone Google Drive backend](https://rclone.org/drive/)
+- [rclone verification with `check`](https://rclone.org/commands/rclone_check/)
 
