@@ -1,0 +1,21 @@
+{
+  "points": {
+    "1a_lid_lifted_1cm": false,
+    "1b_lid_stable_open": false,
+    "2_part_lifted_1cm": false,
+    "3_part_in_box_stable": false,
+    "4a_sponge_picked_up": false,
+    "4b_wipe_wall_x_neg": false,
+    "4b_wipe_wall_x_pos": false,
+    "4b_wipe_wall_y_neg": false,
+    "4b_wipe_wall_y_pos": false,
+    "4b_wipe_floor": false,
+    "5a_new_part_lifted_1cm": false,
+    "5b_new_part_placed_stable": false,
+    "6_lid_closed_stable": false
+  },
+  "completed_stages": [],
+  "episode_sim_time_s": 23.0,
+  "process_score": 0,
+  "end_reason": "service_shutdown"
+}

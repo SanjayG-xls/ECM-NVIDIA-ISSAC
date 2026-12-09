@@ -8,8 +8,8 @@ sim_python="${ECM_SIM_PYTHON:-$project/.venv/bin/python}"
 act_python="${ECM_ACT_PYTHON:-$work/act-venv/bin/python}"
 mode="${1:-}"
 case "$mode" in
-  replay|smoke|act|bimanual|gui) shift ;;
-  *) printf 'Usage: %s {replay|smoke|act|bimanual|gui} [policy or GUI options]\n' "$0" >&2; exit 2 ;;
+  replay|smoke|act|bimanual|vision|gui) shift ;;
+  *) printf 'Usage: %s {replay|smoke|act|bimanual|vision|gui} [policy or GUI options]\n' "$0" >&2; exit 2 ;;
 esac
 if [[ ! -x "$sim_python" ]]; then printf 'Install the simulator with 1/setup.sh first.\n' >&2; exit 2; fi
 if [[ -z "${DISPLAY:-}" ]]; then
@@ -64,6 +64,13 @@ PYREPLAY
   exit
 fi
 seed="${ECM_SEED:-1}"
+printf 'seed=%s\n' "$seed" >> "$run/manifest.txt"
+if [[ "$mode" == vision ]]; then
+  cp examples/policy_docker/{chamber_open_bimanual.py,galbot_kinematics.json} "$run/"
+  printf 'policy_args=' >> "$run/manifest.txt"
+  printf ' %q' "$@" >> "$run/manifest.txt"
+  printf '\n' >> "$run/manifest.txt"
+fi
 "$sim_python" - "$layout" "$seed" "$run/chamber.json" <<'PYCFG'
 import json
 from pathlib import Path
@@ -75,7 +82,7 @@ config = dict(task="ChamberServiceTask", robot="Galbot-Mobile", layout=layout, s
               enable_full_local_scene=True, replay_cfgs={"add_camera_to_observation": True})
 Path(output).write_text(json.dumps(config, indent=2) + "\n")
 PYCFG
-port=51007
+port="${ECM_PORT:-51007}"
 if [[ "$mode" == smoke ]]; then port=50000; fi
 if ss -H -ltn "( sport = :$port )" | grep -q .; then printf 'Port %s is already in use.\n' "$port" >&2; exit 1; fi
 setsid ./scripts/run_eval_env.sh --viz none --experience isaaclab.python.headless.rendering.kit \
@@ -92,7 +99,6 @@ finish() {
   done
   kill -KILL -- "-$server_pid" 2>/dev/null || true
   wait "$server_pid" 2>/dev/null || true
-  printf 'end_utc=%s\nexit_code=%s\n' "$(date -u +%FT%TZ)" "$status" >> "$run/manifest.txt"
   if [[ "$status" != 0 ]]; then tail -25 "$run/server.log" >&2; fi
   if [[ -f "$run/metrics.json" ]]; then
     "$sim_python" - "$run/metrics.json" <<'PYSCORE'
@@ -102,7 +108,11 @@ import sys
 process = json.load(open(sys.argv[1]))["chamber_process"]
 print(f"Opening score: {process['stage_scores']['1. Lift off chamber top']}/2. Metrics: {sys.argv[1]}")
 PYSCORE
+  elif [[ "$mode" == vision && "$status" == 0 ]]; then
+    printf 'The evaluator did not write metrics. See %s/server.log.\n' "$run" >&2
+    status=1
   fi
+  printf 'end_utc=%s\nexit_code=%s\n' "$(date -u +%FT%TZ)" "$status" >> "$run/manifest.txt"
   exit "$status"
 }
 trap finish EXIT
@@ -111,6 +121,10 @@ trap 'exit 130' INT
 if [[ "$mode" == smoke ]]; then
   ECM_RUN_DIR="$run" ECM_SERVER_PID="$server_pid" PYTHONPATH="$project" \
     timeout -k 10 390 "$sim_python" "$repo/1/check_chamber_live.py" | tee "$run/client.log"
+elif [[ "$mode" == vision ]]; then
+  ECM27_EVAL_ENDPOINT="127.0.0.1:$port" PYTHONPATH="$project" \
+    timeout -k 15 480 "$sim_python" -m examples.policy_docker.chamber_open_bimanual \
+    --max-steps 1800 "$@" | tee "$run/client.log"
 else
   checkpoint="${ECM_ACT_CHECKPOINT:-$work/models/checkpoint-40000/pretrained_model}"
   if [[ ! -x "$act_python" || ! -f "$checkpoint/model.safetensors" ]]; then

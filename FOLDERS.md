@@ -10,7 +10,8 @@ The numbered directories use portable files and links within this repository.
 | [4](4/) | Pinned checkpoint manifests and our fitted action-head update. |
 | [5](5/) | Earlier simulation videos organized by the server's original numbering. |
 | [6](6/) | Index of previous GitHub archives and the current recovery material. |
-| [7](7/) | Runs 01–09 in chronological order, with UTC timestamps, camera videos and scores. |
+| [7](7/) | Runs 01 onward in chronological order, with UTC timestamps, camera videos and scores. |
 | [8](8/) | Two-arm development summary and camera review images. |
+| [9](9/) | Camera-localized geometric opening policy, synchronized contact evidence and new run results. |
 
 Start with [ISAAC_SETUP.md](ISAAC_SETUP.md). See [PUSH_LOG.md](PUSH_LOG.md) for the purpose of each push.

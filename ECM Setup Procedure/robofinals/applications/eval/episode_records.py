@@ -72,6 +72,7 @@ class EpisodeRecords:
         self.root.mkdir(parents=True, exist_ok=False)
         self.metadata = dict(metadata)
         self.local_lid_trace = os.environ.get("ECM_LOCAL_LID_TRACE") == "1"
+        self.local_camera_trace = os.environ.get("ECM_LOCAL_CAMERA_TRACE") == "1"
         self.active = [None] * self.count
         self.sequence = [0] * self.count
         self.task._episode_finished_callback = self._on_finish
@@ -193,6 +194,21 @@ class EpisodeRecords:
                     self._event(state, "local_lid_trace", sim_time_s=metrics["episode_sim_time_s"],
                                 opening_fraction=float(lid_opening[i]), angle_rad=float(lid_angle[i]),
                                 hold_s=float(lid_hold[i]))
+                if self.local_camera_trace and state["steps"] % 10 == 1:
+                    scene = self.env.unwrapped.scene
+                    head = scene.sensors["first_person_camera"]
+                    head_pos, head_quat = head._view.get_world_poses()
+                    robot = scene["robot"].data
+                    fixture = scene[self.task.chamber.name].data
+                    wrists = observation["policy"]["eef_pos"]
+                    self._event(
+                        state, "local_camera_trace", step=state["steps"],
+                        camera_pos=head_pos.torch[i].tolist(), camera_quat=head_quat.torch[i].tolist(),
+                        intrinsics=head.data.intrinsic_matrices.torch[i].tolist(),
+                        root_pos=robot.root_pos_w[i].tolist(), root_quat=robot.root_quat_w[i].tolist(),
+                        fixture_pos=fixture.root_pos_w[i].tolist(), fixture_quat=fixture.root_quat_w[i].tolist(),
+                        wrists=_numpy(wrists)[i].tolist(),
+                    )
             self._frames(state, observation)
 
     def _on_finish(self, env_id, metrics):

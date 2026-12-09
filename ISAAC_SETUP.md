@@ -59,12 +59,13 @@ To verify the configured simulator, cameras and policy from the repository root:
 bash 1/run_ecm.sh smoke      # Official example client and three camera frames
 bash 1/run_ecm.sh replay     # Organizer actions. Expected local opening score 2/2
 bash 1/run_ecm.sh act        # Autonomous ACT baseline
-bash 1/run_ecm.sh bimanual   # Experimental two-arm controller
+bash 1/run_ecm.sh bimanual   # Earlier ACT-based two-arm experiment
+bash 1/run_ecm.sh vision     # Camera-guided geometric two-arm opening
 ```
 
 Run one command at a time. Headless modes use the current X11 display or start Xvfb when `DISPLAY` is empty. On images with a standard NVIDIA Vulkan manifest, the launcher selects it for its own processes when no Vulkan override is set. It also creates a local RTX shader cache. First startup can take longer while shaders compile. For a visual desktop use your configured VNC session and check `DISPLAY` in that terminal.
 
-Run directories contain simulator logs, the run configuration, metrics and recordings when the evaluator produces them. A smoke run sends 12 interface test commands. Replay uses recorded actions. The experimental autonomous opening remains at **1/2** in our best local runs, with no verified two-hand opening.
+Run directories contain simulator logs, the run configuration, metrics and recordings when the evaluator produces them. A smoke run sends 12 interface test commands. Replay uses recorded actions. The earlier ACT-based experiment reached **1/2**. The geometric vision policy earned **2/2** on seed 1 in Run 19, with both tools visible against the lid during the shared lift. See [the newer results and reproducibility notes](9/).
 
 ## 4. Restore the private run files if needed
 
@@ -78,7 +79,7 @@ sha256sum -c ECM-2027-private-run-data-2026-12-09.tar.zst.sha256
 
 On the replacement machine, unpack to a directory of your choice with `tar --zstd -xf ECM-2027-private-run-data-2026-12-09.tar.zst -C /path/to/existing/directory`. The archive is optional for the setup and replay above. For the exact archived replay input, pass its path in `ECM_REPLAY_SOURCE` to `1/run_ecm.sh replay`.
 
-Folder index [1–8 and their contents](FOLDERS.md). Push history [PUSH_LOG.md](PUSH_LOG.md).
+Folder index [1–9 and their contents](FOLDERS.md). Push history [PUSH_LOG.md](PUSH_LOG.md).
 
 The private export also contains an optional **87 MB** `ECM-2027-scene-lfs-objects.tar.zst` and its SHA-256. If access to the organizer's LFS is interrupted, download both files from the same SSH directory, verify the archive, then unpack it into the freshly cloned repository root before rerunning setup:
 
