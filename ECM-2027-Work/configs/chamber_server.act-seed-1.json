@@ -1,0 +1,15 @@
+{
+  "task": "ChamberServiceTask",
+  "robot": "Galbot-Mobile",
+  "layout": "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/robofinals/data/assets/Scene/scene04_1.usd",
+  "scene_backend": "local",
+  "task_backend": "local",
+  "device": "cpu",
+  "num_envs": 1,
+  "seed": 1,
+  "physics_backend": "physx",
+  "enable_full_local_scene": true,
+  "replay_cfgs": {
+    "add_camera_to_observation": true
+  }
+}
