@@ -1,0 +1,6 @@
+Loading weights from local directory
+Extracted 4635 target/decoder pairs from demo_0 (demo_1)
+Extracted 4260 target/decoder pairs from demo_1 (demo_2)
+Extracted 6050 target/decoder pairs from demo_2 (demo_3)
+Extracted 4475 target/decoder pairs from demo_3 (demo_4)
+Held-out normalized action MAE 0.3254 -> 0.2994 (regularization=10.0, strength=0.75)

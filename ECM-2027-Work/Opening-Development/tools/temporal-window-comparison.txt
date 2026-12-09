@@ -1,0 +1,18 @@
+Loading weights from local directory
+Checkpoint checkpoint-40000, 372 synchronized observations
+window 100  approach base 0.322 m/s  lift base 0.051 m/s  lift arm 0.070 m
+window  15  approach base 0.227 m/s  lift base 0.072 m/s  lift arm 0.051 m
+window   5  approach base 0.250 m/s  lift base 0.082 m/s  lift arm 0.049 m
+window   1  approach base 0.262 m/s  lift base 0.083 m/s  lift arm 0.050 m
+Loading weights from local directory
+Checkpoint checkpoint-45000, 372 synchronized observations
+window 100  approach base 0.316 m/s  lift base 0.055 m/s  lift arm 0.072 m
+window  15  approach base 0.236 m/s  lift base 0.065 m/s  lift arm 0.054 m
+window   5  approach base 0.260 m/s  lift base 0.078 m/s  lift arm 0.054 m
+window   1  approach base 0.272 m/s  lift base 0.083 m/s  lift arm 0.054 m
+Loading weights from local directory
+Checkpoint checkpoint-50000, 372 synchronized observations
+window 100  approach base 0.321 m/s  lift base 0.057 m/s  lift arm 0.067 m
+window  15  approach base 0.230 m/s  lift base 0.065 m/s  lift arm 0.051 m
+window   5  approach base 0.256 m/s  lift base 0.077 m/s  lift arm 0.053 m
+window   1  approach base 0.272 m/s  lift base 0.082 m/s  lift arm 0.055 m

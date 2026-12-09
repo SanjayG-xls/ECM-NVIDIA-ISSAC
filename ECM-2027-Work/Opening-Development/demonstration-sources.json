@@ -1,0 +1,26 @@
+[
+  {
+    "episode": "demo_0",
+    "role": "fit",
+    "sha256": "eabe68e2e1927a3b5531172710848d05957b62e3efe3512d697defef40091a97",
+    "source": "https://huggingface.co/datasets/sgeaichallenge/ecm2027_sim_data/resolve/b53d7a5b1ff5e9b401d2e0cb1cd4f138e9afbb59/Roco_ChamberTask/batch2/ChamberServiceTask_1792657060623072.tar.gz"
+  },
+  {
+    "episode": "demo_1",
+    "role": "fit",
+    "sha256": "9173fa687cf0d1880bdc8cd5ba2dcd28399eadc807d7d99e3a8a30e757e73d06",
+    "source": "https://huggingface.co/datasets/sgeaichallenge/ecm2027_sim_data/resolve/b53d7a5b1ff5e9b401d2e0cb1cd4f138e9afbb59/Roco_ChamberTask/batch2/ChamberServiceTask_1792736535517291.tar.gz"
+  },
+  {
+    "episode": "demo_2",
+    "role": "fit",
+    "sha256": "0a991e78407d2a0beac491cdf4a2f3269fb6b2882eb588f612deaa79577062d5",
+    "source": "https://huggingface.co/datasets/sgeaichallenge/ecm2027_sim_data/resolve/b53d7a5b1ff5e9b401d2e0cb1cd4f138e9afbb59/Roco_ChamberTask/batch2/ChamberServiceTask_1792826776425892.tar.gz"
+  },
+  {
+    "episode": "demo_3",
+    "role": "held-out validation",
+    "sha256": "604890465cbdb48394f75fd2e8ecee527c690ed7953bfca681e32dd1711c1ce5",
+    "source": "https://huggingface.co/datasets/sgeaichallenge/ecm2027_sim_data/resolve/b53d7a5b1ff5e9b401d2e0cb1cd4f138e9afbb59/Roco_ChamberTask/batch2/ChamberServiceTask_1792828558354619.tar.gz"
+  }
+]
