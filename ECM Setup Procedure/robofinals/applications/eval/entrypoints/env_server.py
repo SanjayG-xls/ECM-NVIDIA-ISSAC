@@ -22,8 +22,10 @@ import random
 from functools import partial
 
 import os
-os.environ.setdefault("PXR_WORK_THREAD_LIMIT", "1")
-os.environ["PXR_WORK_THREAD_LIMIT"] = "1"
+cpu_thread_limit = int(os.environ.get("ROBOFINALS_EVAL_CPU_THREADS", "1"))
+if cpu_thread_limit < 1:
+    raise ValueError("ROBOFINALS_EVAL_CPU_THREADS must be a positive integer")
+os.environ["PXR_WORK_THREAD_LIMIT"] = str(cpu_thread_limit)
 
 import gymnasium as gym
 
@@ -98,7 +100,7 @@ elif args_cli.remote_protocol == "ipc":   # ipc
     RemoteEnvWrapper = partial(IpcDistributedEnvWrapper, address=(args_cli.ipc_host, args_cli.ipc_port), authkey=args_cli.ipc_authkey.encode())
 
 app_launcher_args = vars(args_cli)
-app_launcher_args["limit_cpu_threads"] = 1
+app_launcher_args["limit_cpu_threads"] = cpu_thread_limit
 
 if args_cli.enable_rtsp:
     app_launcher_args["enable_cameras"] = True

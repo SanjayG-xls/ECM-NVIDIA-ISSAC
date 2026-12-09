@@ -1,0 +1,13 @@
+_base_:
+  - galbot
+teleop_device: keyboard
+experience: isaaclab.python.rendering.kit
+first_person_view: true
+enable_multiple_viewports: false
+window_width: 1160
+window_height: 600
+record: false
+kit_args: >-
+  --/renderer/multiGpu/enabled=false
+  --/rtx-transient/psoDb/verboseShaderGroupCompilationStats=true
+  --/rtx-transient/psoDb/serializeAllCompiles=true
