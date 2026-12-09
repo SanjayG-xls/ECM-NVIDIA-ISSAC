@@ -12,8 +12,8 @@ Source [organizer's two-arm demonstration](https://nrp.gov.sg/SGEAIchallenge/) a
 
 | Run | Opening score | Peak angle | Bimanual phase |
 |---|---|---|---|
-| [05](../7/Run-05_2026-12-09_17-15-34_UTC/) | 0/2 | 0.00° | Brace only |
-| [06](../7/Run-06_2026-12-09_17-17-28_UTC/) | 0/2 | 0.00° | Shared lift commands |
-| [07](../7/Run-07_2026-12-09_17-19-22_UTC/) | 0/2 | 0.37° | Approach only |
-| [08](../7/Run-08_2026-12-09_17-21-11_UTC/) | 0/2 | 0.15° | Approach only |
-| [09](../7/Run-09_2026-12-09_17-23-00_UTC/) | 1/2 | 10.85° | Approach only |
+| [05](../7/README.md#run-05) | 0/2 | 0.00° | Brace only |
+| [06](../7/README.md#run-06) | 0/2 | 0.00° | Shared lift commands |
+| [07](../7/README.md#run-07) | 0/2 | 0.37° | Approach only |
+| [08](../7/README.md#run-08) | 0/2 | 0.15° | Approach only |
+| [09](../7/README.md#run-09) | 1/2 | 10.85° | Approach only |

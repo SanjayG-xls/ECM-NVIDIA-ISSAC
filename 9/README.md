@@ -21,17 +21,17 @@ The launcher prints the run directory with the official metrics, all three camer
 
 ## Results
 
-[Run 19 synchronized video](run-19-shared-lift-three-cameras.mp4) and [frame comparison](run-19-bimanual-evidence.png) show the left finger at the lid edge and the right finger under the lid during the shared lift. The evaluator awarded the first point at 5.70 seconds and the stable-open point at 11.80 seconds. The lid reached 62.69° and remained in the qualifying open range for 8.18 seconds.
+[Run 19 synchronized video](../7/Run-19_2026-12-09_17-58-43_UTC_00-all-three-cameras.mp4) and [frame comparison](run-19-bimanual-evidence.png) show the left finger at the lid edge and the right finger under the lid during the shared lift. The evaluator awarded the first point at 5.70 seconds and the stable-open point at 11.80 seconds. The lid reached 62.69° and remained in the qualifying open range for 8.18 seconds.
 
 | Run | Seed | Policy | Opening | Observation |
 |---|---:|---|---:|---|
-| [19](../7/Run-19_2026-12-09_17-58-43_UTC/) | 1 | Baseline | **2/2** | Two-arm lift and stable hold visible across all three views. |
-| [20](../7/Run-20_2026-12-09_18-00-16_UTC/) | 42 | Baseline | 1/2 | Lost the full front panel in the head view during approach. |
-| [21](../7/Run-21_2026-12-09_18-00-16_UTC/) | 19 | Baseline | 0/2 | Docked using a low front estimate and missed the initial contact. |
-| [22](../7/Run-22_2026-12-09_18-03-09_UTC/) | 42 | Alignment recovery | **2/2** | Stable-open point at 11.86 seconds. [Synchronized contact views](run-22-bimanual-evidence.png). |
-| [23](../7/Run-23_2026-12-09_18-03-09_UTC/) | 19 | Alignment recovery | **2/2** | Stable-open point at 14.90 seconds. [Synchronized contact views](run-23-bimanual-evidence.png). |
-| [24](../7/Run-24_2026-12-09_18-05-28_UTC/) | 73 | Alignment recovery | **2/2** | Untuned seed. Stable-open point at 13.76 seconds. [Synchronized contact views](run-24-bimanual-evidence.png). |
-| [25](../7/Run-25_2026-12-09_18-05-28_UTC/) | 103 | Alignment recovery | **2/2** | Untuned seed. Stable-open point at 11.82 seconds. [Synchronized contact views](run-25-bimanual-evidence.png). |
+| [19](../7/README.md#run-19) | 1 | Baseline | **2/2** | Two-arm lift and stable hold visible across all three views. |
+| [20](../7/README.md#run-20) | 42 | Baseline | 1/2 | Lost the full front panel in the head view during approach. |
+| [21](../7/README.md#run-21) | 19 | Baseline | 0/2 | Docked using a low front estimate and missed the initial contact. |
+| [22](../7/README.md#run-22) | 42 | Alignment recovery | **2/2** | Stable-open point at 11.86 seconds. [Synchronized contact views](run-22-bimanual-evidence.png). |
+| [23](../7/README.md#run-23) | 19 | Alignment recovery | **2/2** | Stable-open point at 14.90 seconds. [Synchronized contact views](run-23-bimanual-evidence.png). |
+| [24](../7/README.md#run-24) | 73 | Alignment recovery | **2/2** | Untuned seed. Stable-open point at 13.76 seconds. [Synchronized contact views](run-24-bimanual-evidence.png). |
+| [25](../7/README.md#run-25) | 103 | Alignment recovery | **2/2** | Untuned seed. Stable-open point at 11.82 seconds. [Synchronized contact views](run-25-bimanual-evidence.png). |
 
 The official evaluator wrote a complete 23-second result and all three recorded views for Run 25. The launcher returned 143 during shutdown.
 
