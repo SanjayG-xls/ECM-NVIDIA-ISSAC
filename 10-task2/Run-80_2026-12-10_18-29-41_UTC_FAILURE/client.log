@@ -1,0 +1,32 @@
+Accepted 1/2100 policy steps
+Accepted 100/2100 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.389 m, heading error 7.0 deg
+Accepted 200/2100 policy steps
+front estimate at arm start: [-0.524, -0.612, 1.089]
+lid policy step 251: dock
+Accepted 300/2100 policy steps
+lid policy step 301: preposition
+lid policy step 333: lead
+lid policy step 395: brace
+Accepted 400/2100 policy steps
+lid policy step 413: lift
+Accepted 500/2100 policy steps
+lid policy step 538: hold
+Accepted 600/2100 policy steps
+lid policy step 608: seat_lid_hand
+lid policy step 661: push_lid_to_stop
+Accepted 700/2100 policy steps
+Accepted 800/2100 policy steps
+Accepted 900/2100 policy steps
+Lid seated at full extension: [90, 90, 90, 90, 90, 90] degrees
+lid policy step 957: release_lid
+Accepted 1000/2100 policy steps
+Accepted 1100/2100 policy steps
+lid policy step 1149: verify_parked_lid
+Lid verified upright with both wrists clear: [90, 90, 90, 90, 90, 90] degrees
+lid policy step 1197: dock_for_disk
+Accepted 1200/2100 policy steps
+Lid no longer upright during extraction: 66 degrees
+lid policy step 1272: park_failed
+The controller did not reach a settled disk hold in every environment.

@@ -11,10 +11,21 @@ case "$mode" in
   replay|smoke|act|bimanual|vision|gui) shift ;;
   *) printf 'Usage: %s {replay|smoke|act|bimanual|vision|gui} [policy or GUI options]\n' "$0" >&2; exit 2 ;;
 esac
+extract=0
+park_lid=0
+if [[ "$mode" == vision ]]; then
+  for arg in "$@"; do
+    if [[ "$arg" == --extract ]]; then extract=1; fi
+    if [[ "$arg" == --park-lid ]]; then park_lid=1; fi
+  done
+fi
 if [[ ! -x "$sim_python" ]]; then printf 'Install the simulator with 1/setup.sh first.\n' >&2; exit 2; fi
 if [[ -z "${DISPLAY:-}" ]]; then
   if [[ "$mode" == gui ]]; then printf 'Open an X11 desktop or VNC session first.\n' >&2; exit 2; fi
   exec xvfb-run -a -s '-screen 0 1280x720x24' "$0" "$mode" "$@"
+fi
+if [[ "$mode" != gui ]] && command -v xdpyinfo >/dev/null && ! xdpyinfo >/dev/null 2>&1; then
+  exec env -u DISPLAY "$0" "$mode" "$@"
 fi
 mkdir -p "$work/runs"
 if [[ -z "${XDG_RUNTIME_DIR:-}" || ! -d "$XDG_RUNTIME_DIR" ]]; then
@@ -36,7 +47,10 @@ layout="$project/robofinals/data/assets/Scene/scene04_1.usd"
 run="$(mktemp -d "$work/runs/$mode-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXXXX")"
 cache="${ECM_SHADER_CACHE:-$work/shader-cache}"
 mkdir -p "$cache"
-kit_args="--no-window --/renderer/multiGpu/enabled=false --/rtx-transient/psoDb/serializeAllCompiles=true"
+kit_args="--no-window --/renderer/multiGpu/enabled=false"
+if [[ "${ECM_SERIALIZE_SHADER_COMPILES:-1}" == 1 ]]; then
+  kit_args+=" --/rtx-transient/psoDb/serializeAllCompiles=true"
+fi
 kit_args+=" --/rtx/shaderDb/driverShaderCachePath=\"$cache\""
 printf 'Run directory: %s\n' "$run"
 printf 'start_utc=%s\nsource_commit=%s\nmode=%s\n' "$(date -u +%FT%TZ)" "$(git rev-parse HEAD)" "$mode" > "$run/manifest.txt"
@@ -66,10 +80,21 @@ fi
 seed="${ECM_SEED:-1}"
 printf 'seed=%s\n' "$seed" >> "$run/manifest.txt"
 if [[ "$mode" == vision ]]; then
-  cp examples/policy_docker/{chamber_open_bimanual.py,galbot_kinematics.json} "$run/"
+  policy_source="${ECM_VISION_POLICY_DIR:-examples/policy_docker}"
+  cp "$policy_source"/{chamber_open_bimanual.py,galbot_kinematics.json} "$run/"
   printf 'policy_args=' >> "$run/manifest.txt"
   printf ' %q' "$@" >> "$run/manifest.txt"
   printf '\n' >> "$run/manifest.txt"
+fi
+record_exit() {
+  local result=$1
+  printf 'end_utc=%s\nexit_code=%s\n' "$(date -u +%FT%TZ)" "$result" >> "$run/manifest.txt"
+  if [[ "$extract" == 1 ]]; then
+    "$sim_python" "$repo/1/archive_extraction_runs.py" "$work"
+  fi
+}
+if [[ "$extract" == 1 ]]; then
+  trap 'record_exit "$?"' EXIT
 fi
 "$sim_python" - "$layout" "$seed" "$run/chamber.json" <<'PYCFG'
 import json
@@ -85,6 +110,7 @@ PYCFG
 port="${ECM_PORT:-51007}"
 if [[ "$mode" == smoke ]]; then port=50000; fi
 if ss -H -ltn "( sport = :$port )" | grep -q .; then printf 'Port %s is already in use.\n' "$port" >&2; exit 1; fi
+ECM_LOCAL_LID_TRACE="${ECM_LOCAL_LID_TRACE:-$park_lid}" \
 setsid ./scripts/run_eval_env.sh --viz none --experience isaaclab.python.headless.rendering.kit \
   --eval_env_config "$run/chamber.json" --ipc_host 127.0.0.1 --ipc_port "$port" \
   --eval_record_dir "$run/episodes" --eval_metrics_path "$run/metrics.json" "--kit_args=$kit_args" > "$run/server.log" 2>&1 &
@@ -101,18 +127,23 @@ finish() {
   wait "$server_pid" 2>/dev/null || true
   if [[ "$status" != 0 ]]; then tail -25 "$run/server.log" >&2; fi
   if [[ -f "$run/metrics.json" ]]; then
-    "$sim_python" - "$run/metrics.json" <<'PYSCORE'
+    "$sim_python" - "$run/metrics.json" "$extract" <<'PYSCORE' || status=1
 import json
 import sys
 
 process = json.load(open(sys.argv[1]))["chamber_process"]
-print(f"Opening score: {process['stage_scores']['1. Lift off chamber top']}/2. Metrics: {sys.argv[1]}")
+scores = process["stage_scores"]
+opening = scores["1. Lift off chamber top"]
+extraction = scores["2. Extract large part"]
+print(f"Opening: {opening}/2. Extraction: {extraction}/1. Metrics: {sys.argv[1]}")
+if sys.argv[2] == "1" and (opening, extraction) != (2, 1):
+    sys.exit("The policy did not earn both opening points and the extraction point.")
 PYSCORE
   elif [[ "$mode" == vision && "$status" == 0 ]]; then
     printf 'The evaluator did not write metrics. See %s/server.log.\n' "$run" >&2
     status=1
   fi
-  printf 'end_utc=%s\nexit_code=%s\n' "$(date -u +%FT%TZ)" "$status" >> "$run/manifest.txt"
+  record_exit "$status" || status=1
   exit "$status"
 }
 trap finish EXIT
@@ -123,8 +154,8 @@ if [[ "$mode" == smoke ]]; then
     timeout -k 10 390 "$sim_python" "$repo/1/check_chamber_live.py" | tee "$run/client.log"
 elif [[ "$mode" == vision ]]; then
   ECM27_EVAL_ENDPOINT="127.0.0.1:$port" PYTHONPATH="$project" \
-    timeout -k 15 480 "$sim_python" -m examples.policy_docker.chamber_open_bimanual \
-    --max-steps 1800 "$@" | tee "$run/client.log"
+    timeout -k 15 "${ECM_POLICY_TIMEOUT:-480}" "$sim_python" "$run/chamber_open_bimanual.py" \
+    --max-steps 1800 "$@" 2>&1 | tee "$run/client.log"
 else
   checkpoint="${ECM_ACT_CHECKPOINT:-$work/models/checkpoint-40000/pretrained_model}"
   if [[ ! -x "$act_python" || ! -f "$checkpoint/model.safetensors" ]]; then

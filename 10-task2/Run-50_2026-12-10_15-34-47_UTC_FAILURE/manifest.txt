@@ -1,0 +1,7 @@
+start_utc=2026-12-10T15:34:47Z
+mode=vision
+seed=42
+policy_args=--extract --park-lid --robust-align
+end_utc=2026-12-10T15:41:50Z
+exit_code=1
+test_note=Staged lid and redocking diagnostic

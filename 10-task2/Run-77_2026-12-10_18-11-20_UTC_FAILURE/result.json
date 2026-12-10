@@ -1,0 +1,23 @@
+{
+  "number": 77,
+  "start_utc": "2026-12-10T18:11:20Z",
+  "seed": "42",
+  "outcome": "FAILURE",
+  "opening_score": 2,
+  "extraction_score": 0,
+  "exit_code": 1,
+  "reason": "The evaluator did not award all three opening and extraction points.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T181120Z-UrL17JXP",
+  "videos": [
+    "Run-77_2026-12-10_18-11-20_UTC_FAILURE_01-head.mp4",
+    "Run-77_2026-12-10_18-11-20_UTC_FAILURE_02-left-wrist.mp4",
+    "Run-77_2026-12-10_18-11-20_UTC_FAILURE_03-right-wrist.mp4"
+  ],
+  "warnings": [],
+  "parked_lid_trace": {
+    "start_sim_seconds": 22.46,
+    "end_sim_seconds": 24.38,
+    "minimum_angle_degrees": 32.74,
+    "samples": 97
+  }
+}

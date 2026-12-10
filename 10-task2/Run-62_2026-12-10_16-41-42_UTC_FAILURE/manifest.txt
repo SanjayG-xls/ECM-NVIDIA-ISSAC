@@ -1,0 +1,7 @@
+start_utc=2026-12-10T16:41:42Z
+source_commit=e5b1a9b2e9722bb1ee97b78451485db2e91104b4
+mode=vision
+seed=42
+policy_args= --extract --park-lid --robust-align
+end_utc=2026-12-10T16:47:03Z
+exit_code=1

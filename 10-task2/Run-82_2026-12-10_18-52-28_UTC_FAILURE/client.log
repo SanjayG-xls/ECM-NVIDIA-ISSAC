@@ -1,0 +1,38 @@
+Accepted 1/2100 policy steps
+Accepted 100/2100 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.401 m, heading error 3.8 deg
+Accepted 200/2100 policy steps
+front estimate at arm start: [-0.523, -0.609, 1.09]
+lid policy step 261: dock
+Accepted 300/2100 policy steps
+lid policy step 313: preposition
+lid policy step 345: lead
+Accepted 400/2100 policy steps
+lid policy step 407: brace
+lid policy step 424: lift
+Accepted 500/2100 policy steps
+lid policy step 549: hold
+Accepted 600/2100 policy steps
+lid policy step 619: seat_lid_hand
+lid policy step 673: push_lid_to_stop
+Accepted 700/2100 policy steps
+Accepted 800/2100 policy steps
+Accepted 900/2100 policy steps
+Lid seated at full extension: [90, 90, 90, 90, 90, 90] degrees
+lid policy step 969: release_lid
+Accepted 1000/2100 policy steps
+Accepted 1100/2100 policy steps
+lid policy step 1181: verify_parked_lid
+Accepted 1200/2100 policy steps
+Lid verified upright with both wrists clear: [86, 86, 86, 86, 86, 90] degrees
+lid policy step 1229: dock_for_disk
+Accepted 1300/2100 policy steps
+Accepted 1400/2100 policy steps
+lid policy step 1409: above
+lid policy step 1494: align_disk
+Accepted 1500/2100 policy steps
+lid policy step 1569: grasp
+Accepted 1600/2100 policy steps
+Accepted 1700/2100 policy steps
+lid policy step 1709: above

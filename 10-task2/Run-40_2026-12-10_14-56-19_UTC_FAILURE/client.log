@@ -1,0 +1,34 @@
+Accepted 1/1750 policy steps
+Accepted 100/1750 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/1750 policy steps
+alignment 300: position error 0.215 m, heading error 9.3 deg
+Accepted 300/1750 policy steps
+front estimate at arm start: [-0.522, -0.609, 1.088]
+lid policy step 339: dock
+lid policy step 394: preposition
+Accepted 400/1750 policy steps
+lid policy step 424: lead
+lid policy step 486: brace
+Accepted 500/1750 policy steps
+lid policy step 504: lift
+Accepted 600/1750 policy steps
+lid policy step 629: hold
+lid policy step 699: clear
+Accepted 700/1750 policy steps
+lid policy step 748: dock_for_disk
+lid policy step 790: above
+Accepted 800/1750 policy steps
+lid policy step 831: align_disk
+lid policy step 854: grasp
+lid policy step 894: close_disk
+Accepted 900/1750 policy steps
+lid policy step 920: align_disk
+lid policy step 946: grasp
+lid policy step 978: close_disk
+Accepted 1000/1750 policy steps
+lid policy step 1004: align_disk
+lid policy step 1028: grasp
+Accepted 1100/1750 policy steps
+lid policy step 1123: close_disk
+lid policy step 1149: grasp_failed

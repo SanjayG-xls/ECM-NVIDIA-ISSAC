@@ -61,11 +61,17 @@ bash 1/run_ecm.sh replay     # Organizer actions. Expected local opening score 2
 bash 1/run_ecm.sh act        # Autonomous ACT baseline
 bash 1/run_ecm.sh bimanual   # Earlier ACT-based two-arm experiment
 bash 1/run_ecm.sh vision     # Camera-guided geometric two-arm opening
+ECM_SERIALIZE_SHADER_COMPILES=0 bash 1/run_ecm.sh vision --extract --robust-align
+ECM_SEED=42 ECM_SERIALIZE_SHADER_COMPILES=0 bash 1/run_ecm.sh vision --extract --park-lid --robust-align
 ```
 
 Run one command at a time. Headless modes use the current X11 display or start Xvfb when `DISPLAY` is empty. On images with a standard NVIDIA Vulkan manifest, the launcher selects it for its own processes when no Vulkan override is set. It also creates a local RTX shader cache. First startup can take longer while shaders compile. For a visual desktop use your configured VNC session and check `DISPLAY` in that terminal.
 
 Run directories contain simulator logs, the run configuration, metrics and recordings when the evaluator produces them. A smoke run sends 12 interface test commands. Replay uses recorded actions. The earlier ACT-based experiment reached **1/2**. The geometric vision policy earned **2/2** on seed 1 in Run 19, with both tools visible against the lid during the shared lift. See [the newer results and reproducibility notes](9/).
+
+The `--extract` run continues through the right-hand disk grasp and retreat. The launcher checks for a settled disk hold and requires both opening points and the extraction point. It archives finished tests in `10-task2/` (or `$ECM_WORK_DIR/recordings/` for a custom work directory), with numbered `SUCCESS` or `FAILURE` names, available camera videos, and an `index.csv`.
+
+With `--park-lid`, the policy pushes the lid to the upright hinge stop and checks the head camera after withdrawing both wrists. The right-hand extraction begins once the lid stays upright on its own.
 
 ## 4. Restore the private run files if needed
 

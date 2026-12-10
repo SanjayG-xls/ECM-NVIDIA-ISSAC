@@ -1,0 +1,17 @@
+{
+  "number": 38,
+  "start_utc": "2026-12-10T14:55:45Z",
+  "seed": "1",
+  "outcome": "FAILURE",
+  "opening_score": 2,
+  "extraction_score": 1,
+  "exit_code": 0,
+  "reason": "Final camera footage did not confirm a retained disk.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T145545Z-c1XdwcEa",
+  "videos": [
+    "Run-38_2026-12-10_14-55-45_UTC_FAILURE_01-head.mp4",
+    "Run-38_2026-12-10_14-55-45_UTC_FAILURE_02-left-wrist.mp4",
+    "Run-38_2026-12-10_14-55-45_UTC_FAILURE_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

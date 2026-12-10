@@ -1,4 +1,4 @@
-"""Image-based chamber pose estimation and a coordinated Galbot lid opener."""
+"""Vision-guided Galbot chamber opening and disk extraction."""
 
 import argparse
 from collections import deque
@@ -43,6 +43,9 @@ JOINTS = {
 HEAD_MOUNT = transform(
     (.082781626, -.053015078, .031427263), (-.094725615, .702703943, .094480690, .698790116)
 )
+RIGHT_CAMERA_ROTATION = Rotation.from_quat(
+    (.592135017, -.586028699, .383971457, -.398136165)
+).as_matrix()
 
 
 def chain(joints, links, name, start=None):
@@ -235,7 +238,7 @@ class Opener:
             out[16:19] = 0
 
         for i, start in enumerate((0, 7)):
-            self.commanded[i] += bound(targets[i] - self.commanded[i], .36 * DT)
+            self.commanded[i] += bound(targets[i] - self.commanded[i], self.wrist_speed(i) * DT)
             current = self.commanded_rotations[i]
             angular_step = Rotation.from_matrix(current.T @ rotations[i]).as_rotvec()
             self.commanded_rotations[i] = current @ Rotation.from_rotvec(bound(angular_step, 1.55 * DT)).as_matrix()
@@ -244,6 +247,9 @@ class Opener:
         if not np.isfinite(out).all():
             raise ValueError("Non-finite chamber command")
         return out
+
+    def wrist_speed(self, arm):
+        return .36
 
     def reacquire(self, orientation, origin):
         if self.recovery_origin is None:
@@ -368,19 +374,468 @@ class Opener:
         return targets, rotations, base, grip
 
 
+def locate_disk(rgb, camera, estimate, frame):
+    """Fit the projected disk edge near the chamber-relative starting estimate."""
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    offsets = np.arange(-3, 4) * .012
+    x, y = np.meshgrid(offsets, offsets)
+    candidates = estimate + np.stack([x.ravel(), y.ravel()], axis=1) @ frame[:, :2].T
+    angles = np.arange(24) * (2 * np.pi / 24)
+    circle = np.c_[np.cos(angles), np.sin(angles)] @ frame[:, :2].T
+    rings = candidates[:, None, None, :] + np.array([.128, .172])[None, :, None, None] * circle
+    points = (rings - camera[:3, 3]) @ camera[:3, :3]
+    projected = points @ HEAD_INTRINSICS.T
+    pixels = projected[..., :2] / np.maximum(projected[..., 2:], .01)
+    uv = np.rint(pixels).astype(int)
+    height, width = gray.shape
+    valid = (points[..., 2] > .1) & (uv[..., 0] >= 0) & (uv[..., 0] < width)
+    valid &= (uv[..., 1] >= 0) & (uv[..., 1] < height)
+    colors = gray[uv[..., 1].clip(0, height - 1), uv[..., 0].clip(0, width - 1)]
+    contrast = np.where(valid.all(axis=1), colors[:, 0] - colors[:, 1], 0)
+    score = np.median(contrast, axis=1) - 50 * np.hypot(x.ravel(), y.ravel())
+    best = int(score.argmax())
+    return candidates[best] if score[best] >= 9 else None
+
+
+def tab_edge(rgb):
+    """Find the high-contrast, nearly vertical edge of the disk tab."""
+    gray = cv2.cvtColor(rgb[84:158, 30:185], cv2.COLOR_RGB2GRAY)
+    blur = cv2.GaussianBlur(gray, (3, 3), .7)
+    lines = cv2.HoughLinesP(cv2.Canny(blur, 30, 100), 1, np.pi / 180, 12,
+                           minLineLength=18, maxLineGap=6)
+    if lines is None:
+        return None
+    best = None
+    best_score = 0
+    for x1, y1, x2, y2 in lines.reshape(-1, 4):
+        if y2 < y1:
+            x1, y1, x2, y2 = x2, y2, x1, y1
+        if y1 > 27 or y2 - y1 < 19 or abs(x2 - x1) * 2 > y2 - y1:
+            continue
+        if min(x1, x2) < 4 or max(x1, x2) >= gray.shape[1] - 4:
+            continue
+        rows = np.arange(y1, y2 + 1)
+        columns = np.rint(np.linspace(x1, x2, len(rows))).astype(int)
+        contrast = np.median(blur[rows, columns - 3].astype(float) - blur[rows, columns + 3])
+        if contrast >= 40 and contrast * len(rows) > best_score:
+            best_score = contrast * len(rows)
+            best = (30 + (x1 + x2) / 2, np.arctan2(x2 - x1, y2 - y1))
+    return best
+
+
+class Extractor(Opener):
+    """Keep the left hand at the lid and grasp the disk with the right hand."""
+
+    # Right arm-link targets in metres from the disk center, with XYZW
+    # orientations in the chamber frame, fitted to the organizer's replay.
+    poses = {
+        "clear": ((.37, -.17, .35), (.884, -.428, .063, -.176)),
+        "above": ((.30, .015, .43), (.925, -.288, .165, -.185)),
+        "align_disk": ((.22, .015, .34), (.845, .032, .529, .069)),
+        "grasp": ((.195, .015, .232), (.765, -.138, .578, .249)),
+        "test_lift": ((.214, -.009, .326), (.825, -.137, .510, .200)),
+        "lift_disk": ((.255, -.04, .452), (.934, -.192, .299, .039)),
+        "withdraw": ((.29, -.66, .455), (.908, -.334, .249, .038)),
+    }
+    tab_center = 92
+    tab_tolerance = 12
+    tab_samples_required = 1
+    retry_drop = .012
+    align_tab_angle = False
+
+    def __init__(self, robust_align=False):
+        super().__init__(robust_align)
+        self.disk_estimates = deque(maxlen=7)
+        self.disk = None
+        self.left_support = None
+        self.grasp_attempt = 0
+        self.last_grasp_position = None
+        self.grasp_correction = np.zeros(3)
+        self.last_tab_error = None
+        self.aligned_tab_samples = 0
+        self.grasp_roll = 0.
+
+    def manipulate(self, obs, orientation, origin, wrists):
+        if self.phase == "hold" and self.phase_age >= 70:
+            self.left_support = (origin + orientation @ self.commanded[0],
+                                 orientation @ self.commanded_rotations[0])
+            self.change("clear")
+        if self.left_support is None:
+            return super().manipulate(obs, orientation, origin, wrists)
+
+        phase = self.phase
+        right = np.array([self.forward[1], -self.forward[0], 0.])
+        frame = np.stack([right, self.forward, [0., 0., 1.]], axis=1)
+        estimate = self.front + frame @ np.array([0., .363, -.101])
+        if phase in ("clear", "dock_for_disk") and self.ticks % 8 == 0:
+            camera = (chain(obs["joint_pos"], HEAD, "head", chain(obs["joint_pos"], LEGS, "leg"))
+                      @ HEAD_MOUNT)
+            camera[:3, :3] = orientation @ camera[:3, :3]
+            camera[:3, 3] = origin + orientation @ camera[:3, 3]
+            detected = locate_disk(obs["first_person_camera_rgb"], camera, estimate, frame)
+            if detected is not None:
+                self.disk_estimates.append(detected)
+        if self.disk is None:
+            disk = np.median(self.disk_estimates, axis=0) if self.disk_estimates else estimate
+        else:
+            disk = self.disk
+
+        docking = phase in ("dock_for_disk", "above", "align_disk", "grasp", "close_disk",
+                            "test_lift", "lift_disk", "withdraw", "disk_held")
+        base = np.zeros(3)
+        if docking:
+            distance = -.83 if phase in ("withdraw", "disk_held") else -.503
+            offset = frame @ np.array([.177, distance, 0.])
+            error = orientation.T @ (disk + offset - origin)
+            heading = orientation.T @ (frame @ np.array([-.26, .966, 0.]))
+            yaw_error = np.arctan2(heading[1], heading[0])
+            base = np.r_[bound(1.65 * error[:2], .25), np.clip(2.5 * yaw_error, -.60, .60)]
+
+        pose = {"dock_for_disk": "clear", "close_disk": "grasp", "disk_held": "withdraw",
+                "grasp_failed": "above"}.get(phase, phase)
+        offset, quaternion = self.poses[pose]
+        retry_offset = np.array([0., 0., 0.])
+        if pose in ("align_disk", "grasp", "test_lift", "lift_disk"):
+            retry_offset = np.array([0., 0., -self.retry_drop * self.grasp_attempt])
+        right_target = disk + frame @ (np.array(offset) + retry_offset)
+        if pose != "clear":
+            right_target += self.grasp_correction
+        left_target, left_rotation = self.left_support
+        if phase in ("withdraw", "disk_held"):
+            left_target = origin + orientation @ STOWED_WRISTS[0]
+        targets = (np.stack([left_target, right_target]) - origin) @ orientation
+        rotations = [orientation.T @ left_rotation,
+                     orientation.T @ frame @ Rotation.from_quat(quaternion).as_matrix()]
+        if pose in ("align_disk", "grasp", "test_lift", "lift_disk", "withdraw"):
+            rotations[1] = rotations[1] @ Rotation.from_rotvec(
+                self.grasp_roll * RIGHT_CAMERA_ROTATION[:, 2]
+            ).as_matrix()
+        error_right = np.linalg.norm(targets[1] - wrists[1])
+        if phase == "grasp" and self.phase_age >= 24 and error_right < .045 and self.phase_age % 8 == 0:
+            edge = tab_edge(obs["right_hand_camera_rgb"])
+            if edge is not None:
+                tab_x, tab_angle = edge
+                self.last_tab_error = tab_x - self.tab_center
+                angle_error = tab_angle + np.deg2rad(2)
+                angle_aligned = not self.align_tab_angle or abs(angle_error) <= np.deg2rad(7)
+                if not angle_aligned:
+                    self.grasp_roll = np.clip(self.grasp_roll - .2 * angle_error, -.35, .35)
+                if abs(self.last_tab_error) > self.tab_tolerance:
+                    wrist = Rotation.from_quat(obs["eef_quat"][1]).as_matrix() @ np.diag([1., -1., -1.])
+                    direction = unit_xy(wrist @ RIGHT_CAMERA_ROTATION[:, 0])
+                    correction = direction * np.clip(.00048 * self.last_tab_error, -.009, .009)
+                    self.grasp_correction = bound(self.grasp_correction + correction, .052)
+                if abs(self.last_tab_error) <= self.tab_tolerance and angle_aligned:
+                    self.aligned_tab_samples += 1
+                else:
+                    self.aligned_tab_samples = 0
+            else:
+                self.aligned_tab_samples = 0
+        if phase == "clear" and (error_right < .035 or self.phase_age >= 90):
+            self.change("dock_for_disk")
+        elif phase == "dock_for_disk" and (np.linalg.norm(error[:2]) < .025 and abs(yaw_error) < .07
+                                         or self.phase_age >= 180):
+            self.disk = disk.copy()
+            self.change("above")
+        elif phase == "above" and (error_right < .04 or self.phase_age >= 85):
+            self.change("align_disk")
+        elif phase == "align_disk" and (error_right < .04 or self.phase_age >= 75):
+            self.last_tab_error = None
+            self.aligned_tab_samples = 0
+            self.change("grasp")
+        elif phase == "grasp" and error_right < .045 and (
+            self.phase_age >= 32 and self.aligned_tab_samples >= self.tab_samples_required
+            or not self.align_tab_angle and self.phase_age >= 64 and self.last_tab_error is None
+        ):
+            self.change("close_disk")
+        elif phase == "grasp" and self.phase_age >= (140 if self.align_tab_angle else 95):
+            if self.align_tab_angle:
+                self.retry_grasp()
+            else:
+                self.change("close_disk")
+        elif phase == "close_disk" and self.phase_age >= 26:
+            if 1.1 <= obs["gripper_pos"][1] <= 1.68:
+                self.last_grasp_position = obs["gripper_pos"][1]
+                self.change("test_lift")
+            else:
+                self.retry_grasp()
+        elif phase == "test_lift" and self.phase_age >= 30:
+            if obs["gripper_pos"][1] < 1.69 and obs["gripper_pos"][1] < self.last_grasp_position + .14:
+                self.change("lift_disk")
+            else:
+                self.retry_grasp()
+        elif phase == "lift_disk" and self.phase_age >= 44:
+            self.change("withdraw")
+        elif phase == "withdraw" and self.phase_age >= 108:
+            self.change("disk_held")
+
+        closed = phase in ("close_disk", "test_lift", "lift_disk", "withdraw", "disk_held")
+        return targets, rotations, base, (1, -1 if closed else 1)
+
+    def retry_grasp(self):
+        if self.grasp_attempt >= 2:
+            self.change("grasp_failed")
+            return
+        self.grasp_attempt += 1
+        self.change("above" if self.align_tab_angle else "align_disk")
+
+
+def estimate_open_lid(rgb, camera, hinge, frame):
+    """Estimate the hinge angle from both side edges, even if the top is clipped."""
+    gray = cv2.GaussianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), (5, 5), .9).astype(np.float32)
+    # Include the partially closed poses seen after a failed release, so the
+    # fit can prefer their edges over incidental contrast at the upright pose.
+    angles = np.arange(18, 92, 2)
+    radial = np.linspace(-.09, -.64, 24)
+    edges = np.stack([np.c_[np.full(24, x), radial, np.full(24, .017)] for x in (-.35, .35)])
+    rot = Rotation.from_rotvec(np.c_[-np.deg2rad(angles), np.zeros((len(angles), 2))]).as_matrix()
+    world = hinge + edges[None] @ np.swapaxes(rot, 1, 2)[:, None] @ frame.T
+    points = (world - camera[:3, 3]) @ camera[:3, :3]
+    projection = points @ HEAD_INTRINSICS.T
+    uv = np.rint(projection[..., :2] / np.maximum(projection[..., 2:], .01)).astype(int)
+    x, y = uv[..., 0], uv[..., 1]
+    height, width = gray.shape
+    valid = (points[..., 2] > .1) & (x >= 10) & (x < width - 10) & (y >= 8) & (y < height - 8)
+    x = x.clip(10, width - 11)
+    y = y.clip(8, height - 9)
+    direction = np.array([-1, 1])[None, :, None]
+    outside = np.mean([gray[y, x + offset * direction] for offset in (3, 6, 9)], axis=0)
+    inside = np.mean([gray[y, x - offset * direction] for offset in (3, 6, 9)], axis=0)
+    contrast = np.median(np.where(valid, outside - inside, 0), axis=2)
+    score = contrast.mean(axis=1)
+    # The front edge of a fallen lid can mimic two sides of an upright one.
+    # Score the projected top edge as a third independent feature when visible.
+    top = np.c_[np.linspace(-.27, .27, 21), np.full(21, -.697), np.full(21, .017)]
+    top_world = hinge + top @ np.swapaxes(rot, 1, 2) @ frame.T
+    top_view = (top_world - camera[:3, 3]) @ camera[:3, :3]
+    top_pixels = top_view @ HEAD_INTRINSICS.T
+    top_uv = np.rint(top_pixels[..., :2] / np.maximum(top_pixels[..., 2:], .01)).astype(int)
+    tx, ty = top_uv[..., 0], top_uv[..., 1]
+    top_valid = (top_view[..., 2] > .1) & (tx >= 0) & (tx < width) & (ty >= 10) & (ty < height - 12)
+    tx, ty = tx.clip(0, width - 1), ty.clip(10, height - 13)
+    top_contrast = gray[ty - 7, tx] - gray[ty + 11, tx]
+    top_score = np.median(np.where(top_valid, top_contrast, 0), axis=1)
+    both_sides = contrast.min(axis=1) >= 12
+    side_and_top = (contrast.max(axis=1) >= 20) & (contrast.min(axis=1) >= 0) & (top_score >= 15)
+    supported = both_sides | side_and_top
+    if not supported.any():
+        return None
+    score = np.where(supported, score + .65 * top_score, -np.inf)
+    index = int(score.argmax())
+    return int(angles[index])
+
+
+class ParkedExtractor(Extractor):
+    """Push the lid to the hinge stop, then verify it with both wrists clear."""
+
+    # Keep the folded arm behind the front rim when docking for the wafer.
+    left_stow = STOWED_WRISTS[0]
+    tab_center = 87
+    tab_tolerance = 5
+    tab_samples_required = 3
+    retry_drop = .004
+    align_tab_angle = True
+    # Chamber-relative arc for the left wrist. The right wrist mirrors it.
+    push_path = (
+        (-.215, -.496, .419),
+        (-.215, -.374, .372),
+        (-.215, -.289, .356),
+        (-.215, -.045, .365),
+    )
+    push_start_rotation = np.array([-.62, .73, .23, .16])
+    push_end_rotation = np.array([-.68, .73, .04, -.06])
+    retreat_rotation = np.array([-.597, .758, .188, .186])
+    release_path = (
+        (-.146, -.259, .390),
+        (-.147, -.265, .404),
+        (-.161, -.383, .444),
+        (-.185, -.575, .473),
+        (-.193, -.765, .456),
+        (-.222, -.869, .385),
+    )
+    park_phases = ("seat_lid_hand", "push_lid_to_stop", "release_lid", "verify_parked_lid", "park_failed")
+
+    def __init__(self, robust_align=False):
+        super().__init__(robust_align)
+        self.original_brace = None
+        self.release_offsets = None
+        self.lid_parked = False
+        self.open_view_angles = deque(maxlen=6)
+        self.stop_view_angles = deque(maxlen=6)
+        self.falling_views = 0
+
+    def chamber_frame(self):
+        right = np.array([self.forward[1], -self.forward[0], 0.])
+        frame = np.stack([right, self.forward, [0., 0., 1.]], axis=1)
+        return self.front + frame @ [0., .716, .063], frame
+
+    def wrist_speed(self, arm):
+        return .62 if self.phase == "release_lid" else super().wrist_speed(arm)
+
+    def lid_angle(self, obs, orientation, origin, hinge, frame):
+        camera = chain(obs["joint_pos"], HEAD, "head", chain(obs["joint_pos"], LEGS, "leg")) @ HEAD_MOUNT
+        camera[:3, :3] = orientation @ camera[:3, :3]
+        camera[:3, 3] = origin + orientation @ camera[:3, 3]
+        return estimate_open_lid(obs["first_person_camera_rgb"], camera, hinge, frame)
+
+    def manipulate(self, obs, orientation, origin, wrists):
+        if self.phase == "park_failed":
+            return self.commanded, self.commanded_rotations, np.zeros(3), obs["actions"][14:16]
+        if self.lid_parked:
+            if self.ticks % 8 == 0:
+                angle = self.lid_angle(obs, orientation, origin, *self.chamber_frame())
+                self.falling_views = self.falling_views + 1 if angle is not None and angle < 76 else 0
+                if self.falling_views >= 3:
+                    print(f"Lid no longer upright during extraction: {angle} degrees", flush=True)
+                    self.change("park_failed")
+                    return self.commanded, self.commanded_rotations, np.zeros(3), obs["actions"][14:16]
+            # Reuse Run 31's extraction while the left arm stays stowed in
+            # the robot frame throughout the approach, grasp, and retreat.
+            self.left_support = (origin + orientation @ self.left_stow,
+                                 orientation @ self.hold_rotations[0])
+            targets, rotations, base, grip = super().manipulate(obs, orientation, origin, wrists)
+            targets[0] = self.left_stow
+            return targets, rotations, base, grip
+        if self.phase == "hold" and self.phase_age >= 70:
+            self.original_brace = (origin + orientation @ self.commanded[1],
+                                   orientation @ self.commanded_rotations[1])
+            self.change("seat_lid_hand")
+        if self.phase not in self.park_phases:
+            return super().manipulate(obs, orientation, origin, wrists)
+
+        phase = self.phase
+        hinge, frame = self.chamber_frame()
+        progress = np.clip((self.phase_age - 45) / 128, 0., 1.) if phase == "push_lid_to_stop" else 0.
+        position = np.array([np.interp(progress, [0., .34, .67, 1.], axis)
+                             for axis in np.asarray(self.push_path).T])
+        quaternion = self.push_start_rotation * (1 - progress) + self.push_end_rotation * progress
+        left = hinge + frame @ position
+        left_rotation = frame @ Rotation.from_quat(quaternion).as_matrix()
+        right_wrist, right_rotation = self.original_brace
+        side_mirror = np.diag([-1., 1., 1.])
+        tool_mirror = np.diag([1., -1., 1.])
+        base = np.zeros(3)
+        heading = orientation.T @ self.forward
+        yaw_error = np.arctan2(heading[1], heading[0])
+        if phase == "push_lid_to_stop":
+            # Extend in the opening direction only after completing the arc.
+            # Slow the last few centimetres so the lid settles at the stop.
+            extra_reach = .07 * np.clip((self.phase_age - 173) / 80, 0., 1.)
+            left += extra_reach * self.forward
+            seat = np.clip(self.phase_age / 45, 0., 1.)
+            right_target = hinge + frame @ side_mirror @ position + extra_reach * self.forward
+            right_wrist = (1 - seat) * right_wrist + seat * right_target
+            mirrored_rotation = frame @ side_mirror @ frame.T @ left_rotation @ tool_mirror
+            delta = Rotation.from_matrix(right_rotation.T @ mirrored_rotation).as_rotvec()
+            right_rotation = right_rotation @ Rotation.from_rotvec(seat * delta).as_matrix()
+            desired = hinge + frame @ [0., -.855, 0.]
+            error = orientation.T @ (desired - origin)
+            base[:2] = bound(1.6 * error[:2], .15)
+            base[2] = np.clip(2.1 * yaw_error, -.45, .45)
+        elif phase in ("release_lid", "verify_parked_lid"):
+            desired = hinge + frame @ [.04, -1.21, 0.]
+            error = orientation.T @ (desired - origin)
+            retreat_age = self.phase_age
+            if phase != "release_lid" or retreat_age >= 74:
+                gain, limit = (3.4, .52) if phase == "release_lid" else (1.7, .24)
+                base[:2] = bound(gain * error[:2], limit)
+                base[2] = np.clip(2.1 * yaw_error, -.45, .45)
+            left = origin + orientation @ self.left_stow
+            left_rotation, right_rotation = (orientation @ rot for rot in self.hold_rotations)
+            right_wrist = hinge + frame @ [.43, -.94, .20]
+            right_rotation = frame @ Rotation.from_quat([.74, -.67, .07, -.03]).as_matrix()
+            if phase == "release_lid" and retreat_age <= 175:
+                # The reference releases the right wrist first and lifts the
+                # left wrist just before the chassis and hand retreat together.
+                positions, tool_rotations = [], []
+                for arm, start in enumerate((55, 0)):
+                    age = max(0, retreat_age - start)
+                    # The replay lifts the last wrist before pulling away.
+                    # Give that motion time to clear the fingers at the lid.
+                    lift_age = np.clip(age / 20, 0., 1.) if arm == 0 else 0.
+                    if arm == 0:
+                        age = max(0, age - 20)
+                    sample_ticks = (0, 12, 24, 36, 48, 62)
+                    retreat = np.array([
+                        np.interp(age, sample_ticks, axis)
+                        for axis in np.asarray(self.release_path).T
+                    ])
+                    offset_weight = 1 - np.clip(age / 75, 0., 1.)
+                    side = np.eye(3) if arm == 0 else side_mirror
+                    lift = .13 * lift_age * (1 - np.clip(age / 55, 0., 1.))
+                    positions.append(hinge + frame @ side @ retreat + offset_weight * self.release_offsets[arm]
+                                     + np.array([0., 0., lift]))
+                    turn = np.clip((age - 36) / 60, 0., 1.)
+                    rotation = (1 - turn) * self.push_end_rotation + turn * self.retreat_rotation
+                    raw_rotation = Rotation.from_quat(rotation).as_matrix()
+                    tool_rotations.append(frame @ raw_rotation if arm == 0 else
+                                          frame @ side_mirror @ raw_rotation @ tool_mirror)
+                left, right_wrist = positions
+                left_rotation, right_rotation = tool_rotations
+
+        targets = (np.stack([left, right_wrist]) - origin) @ orientation
+        rotations = [orientation.T @ left_rotation, orientation.T @ right_rotation]
+        wrist_error = np.linalg.norm(targets - wrists, axis=1)
+        # At this distance the fingers cannot contact an upright lid, even
+        # if an arm has not reached its exact nominal stow pose yet.
+        wrist_depth = (origin + wrists @ orientation.T - hinge) @ self.forward
+        hands_clear = wrist_depth.max() < -.57
+        if phase == "seat_lid_hand" and (wrist_error[0] < .045 or self.phase_age >= 95):
+            self.change("push_lid_to_stop")
+        elif phase == "push_lid_to_stop" and self.phase_age >= 256 and self.phase_age % 8 == 0:
+            angle = self.lid_angle(obs, orientation, origin, hinge, frame)
+            self.stop_view_angles.append(angle if angle is not None else 0)
+            stop_visible = len(self.stop_view_angles) == 6 and min(self.stop_view_angles) >= 88
+            if stop_visible or self.phase_age >= 328:
+                if stop_visible:
+                    print(f"Lid seated at full extension: {list(self.stop_view_angles)} degrees", flush=True)
+                else:
+                    print("Full extension commanded. Checking lid after the wrists clear the view.", flush=True)
+                retreat_starts = np.stack([self.release_path[0], side_mirror @ self.release_path[0]])
+                self.release_offsets = origin + self.commanded @ orientation.T - (hinge + retreat_starts @ frame.T)
+                self.change("release_lid")
+        elif phase == "release_lid" and self.phase_age >= 212 and hands_clear:
+            self.change("verify_parked_lid")
+        elif phase == "release_lid" and self.phase_age >= 295:
+            print(f"Lid release timeout: wrist_error={wrist_error.round(3).tolist()}, "
+                  f"wrist_depth={wrist_depth.round(3).tolist()}, yaw_error={yaw_error:.3f}", flush=True)
+            self.change("park_failed")
+        elif phase == "verify_parked_lid" and self.phase_age % 8 == 0:
+            angle = self.lid_angle(obs, orientation, origin, hinge, frame)
+            self.open_view_angles.append(angle if angle is not None and hands_clear else 0)
+            if len(self.open_view_angles) == 6 and min(self.open_view_angles) >= 82:
+                print(f"Lid verified upright with both wrists clear: {list(self.open_view_angles)} degrees", flush=True)
+                self.lid_parked = True
+                self.change("dock_for_disk")
+            elif self.phase_age >= 96:
+                print(f"Unconfirmed parked lid: {list(self.open_view_angles)} degrees", flush=True)
+                self.change("park_failed")
+        return targets, rotations, base, (1, 1)
+
+
+def extraction_finished(policy, observation):
+    grip = np.frombuffer(observation.gripper_pos, dtype="<f4")[1]
+    return policy.phase == "disk_held" and policy.phase_age >= 25 and 1.1 <= grip < 1.69
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-steps", type=int, help="Stop after this many accepted actions for a local run")
     parser.add_argument("--robust-align", action="store_true",
                         help="Use bounded visual reacquisition and centered pose refinement")
+    parser.add_argument("--extract", action="store_true", help="Continue from the lid hold to disk extraction")
+    parser.add_argument("--park-lid", action="store_true", help="Verify the lid stays fully open without a supporting hand")
     args = parser.parse_args()
+    if args.park_lid and not args.extract:
+        parser.error("--park-lid requires --extract")
+    policy_type = ParkedExtractor if args.park_lid else Extractor if args.extract else Opener
     endpoint = os.environ["ECM27_EVAL_ENDPOINT"]
     cv2.setNumThreads(1)
     with grpc.insecure_channel(endpoint, options=[("grpc.max_receive_message_length", 64 * 1024 * 1024)]) as channel:
         grpc.channel_ready_future(channel).result(timeout=170)
         client = PolicyClient(channel)
         observation = client.get_observation(pb.Empty(), timeout=30)
-        policies = [Opener(args.robust_align) for _ in observation.observations]
+        policies = [policy_type(args.robust_align) for _ in observation.observations]
         steps = count() if args.max_steps is None else range(args.max_steps)
         for step in steps:
             actions = [None] * len(policies)
@@ -389,7 +844,7 @@ def main():
                     zip(observation.observations, observation.terminated, observation.truncated)
                 ):
                     if terminated or truncated:
-                        policies[i] = Opener(args.robust_align)
+                        policies[i] = policy_type(args.robust_align)
                         actions[i] = None
                     if actions[i] is None:
                         actions[i] = pb.Action(values=policies[i].step(decode(obs)))
@@ -407,6 +862,16 @@ def main():
             if step == 0 or (step + 1) % 100 == 0:
                 limit = "" if args.max_steps is None else f"/{args.max_steps}"
                 print(f"Accepted {step + 1}{limit} policy steps", flush=True)
+            if args.extract and args.max_steps is not None and all(
+                policy.phase in ("grasp_failed", "park_failed") or policy.phase == "disk_held" and policy.phase_age >= 25
+                for policy in policies
+            ):
+                break
+        if args.extract and args.max_steps is not None and not all(
+            extraction_finished(policy, obs)
+            for policy, obs in zip(policies, observation.observations, strict=True)
+        ):
+            raise SystemExit("The controller did not reach a settled disk hold in every environment.")
 
 
 if __name__ == "__main__":

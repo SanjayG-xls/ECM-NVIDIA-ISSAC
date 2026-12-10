@@ -1,0 +1,17 @@
+{
+  "number": 51,
+  "start_utc": "2026-12-10T15:39:09Z",
+  "seed": "42",
+  "outcome": "FAILURE",
+  "opening_score": null,
+  "extraction_score": null,
+  "exit_code": 1,
+  "reason": "The evaluator did not produce a score.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T153909Z-ygWe8Tul",
+  "videos": [
+    "Run-51_2026-12-10_15-39-09_UTC_FAILURE_01-head.mp4",
+    "Run-51_2026-12-10_15-39-09_UTC_FAILURE_02-left-wrist.mp4",
+    "Run-51_2026-12-10_15-39-09_UTC_FAILURE_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

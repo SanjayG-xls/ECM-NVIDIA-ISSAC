@@ -1,0 +1,17 @@
+{
+  "number": 49,
+  "start_utc": "2026-12-10T15:20:49Z",
+  "seed": "42",
+  "outcome": "FAILURE",
+  "opening_score": 2,
+  "extraction_score": 1,
+  "exit_code": 127,
+  "reason": "The launcher did not confirm a settled grip.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T152049Z-ftuRc18E",
+  "videos": [
+    "Run-49_2026-12-10_15-20-49_UTC_FAILURE_01-head.mp4",
+    "Run-49_2026-12-10_15-20-49_UTC_FAILURE_02-left-wrist.mp4",
+    "Run-49_2026-12-10_15-20-49_UTC_FAILURE_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

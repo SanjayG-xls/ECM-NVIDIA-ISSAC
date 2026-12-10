@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/examples/policy_docker/chamber_open_bimanual.py", line 822, in <module>
+    policy.phase in ("grasp_failed", "park_failed") or policy.phase == "disk_held" and policy.phase_age >= 25
+
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/examples/policy_docker/chamber_open_bimanual.py", line 779, in main
+    parser.add_argument("--max-steps", type=int, help="Stop after this many accepted actions for a local run")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.venv/lib/python3.12/site-packages/grpc/_utilities.py", line 160, in result
+    self._block(timeout)
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.venv/lib/python3.12/site-packages/grpc/_utilities.py", line 105, in _block
+    raise grpc.FutureTimeoutError()
+grpc.FutureTimeoutError

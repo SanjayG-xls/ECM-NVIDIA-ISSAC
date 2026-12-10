@@ -1,0 +1,18 @@
+{
+  "number": 74,
+  "start_utc": "2026-12-10T17:58:57Z",
+  "seed": "42",
+  "outcome": "FAILURE",
+  "opening_score": null,
+  "extraction_score": null,
+  "exit_code": 1,
+  "reason": "The evaluator did not produce a score.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T175857Z-5HSCOJgw",
+  "videos": [],
+  "warnings": [
+    "No recording for 01-head.",
+    "No recording for 02-left-wrist.",
+    "No recording for 03-right-wrist."
+  ],
+  "parked_lid_trace": null
+}

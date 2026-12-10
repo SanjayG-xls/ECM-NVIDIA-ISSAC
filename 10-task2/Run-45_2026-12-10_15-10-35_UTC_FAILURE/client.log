@@ -1,0 +1,34 @@
+Accepted 1/1500 policy steps
+alignment 100: position error 0.762 m, heading error -3.2 deg
+Accepted 100/1500 policy steps
+alignment 200: position error 0.175 m, heading error -2.8 deg
+Accepted 200/1500 policy steps
+front estimate at arm start: [-0.528, -0.615, 1.093]
+lid policy step 218: dock
+lid policy step 264: preposition
+lid policy step 297: lead
+Accepted 300/1500 policy steps
+lid policy step 359: brace
+lid policy step 377: lift
+Accepted 400/1500 policy steps
+Accepted 500/1500 policy steps
+lid policy step 502: hold
+lid policy step 572: clear
+Accepted 600/1500 policy steps
+lid policy step 623: dock_for_disk
+lid policy step 673: above
+Accepted 700/1500 policy steps
+lid policy step 713: align_disk
+lid policy step 737: grasp
+lid policy step 769: close_disk
+lid policy step 795: test_lift
+Accepted 800/1500 policy steps
+lid policy step 825: align_disk
+lid policy step 831: grasp
+lid policy step 863: close_disk
+lid policy step 889: align_disk
+Accepted 900/1500 policy steps
+lid policy step 913: grasp
+Accepted 1000/1500 policy steps
+lid policy step 1008: close_disk
+lid policy step 1034: grasp_failed

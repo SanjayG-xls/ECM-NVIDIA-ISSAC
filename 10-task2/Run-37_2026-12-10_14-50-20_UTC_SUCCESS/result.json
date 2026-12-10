@@ -1,0 +1,17 @@
+{
+  "number": 37,
+  "start_utc": "2026-12-10T14:50:20Z",
+  "seed": "211",
+  "outcome": "SUCCESS",
+  "opening_score": 2,
+  "extraction_score": 1,
+  "exit_code": 143,
+  "reason": "Final camera footage confirmed the disk remained held.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T145020Z-0FcmauJz",
+  "videos": [
+    "Run-37_2026-12-10_14-50-20_UTC_SUCCESS_01-head.mp4",
+    "Run-37_2026-12-10_14-50-20_UTC_SUCCESS_02-left-wrist.mp4",
+    "Run-37_2026-12-10_14-50-20_UTC_SUCCESS_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

@@ -1,0 +1,17 @@
+{
+  "number": 84,
+  "start_utc": "2026-12-10T19:08:11Z",
+  "seed": "42",
+  "outcome": "SUCCESS",
+  "opening_score": 2,
+  "extraction_score": 1,
+  "exit_code": 0,
+  "reason": "The launcher passed the score and settled-grip checks.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/.ecm-local/runs/vision-20261210T190811Z-RT5OPRvh",
+  "videos": [
+    "Run-84_2026-12-10_19-08-11_UTC_SUCCESS_01-head.mp4",
+    "Run-84_2026-12-10_19-08-11_UTC_SUCCESS_02-left-wrist.mp4",
+    "Run-84_2026-12-10_19-08-11_UTC_SUCCESS_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

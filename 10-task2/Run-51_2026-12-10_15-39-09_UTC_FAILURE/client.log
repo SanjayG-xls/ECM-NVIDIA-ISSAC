@@ -1,0 +1,19 @@
+Accepted 1/1700 policy steps
+Accepted 100/1700 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.333 m, heading error 7.1 deg
+Accepted 200/1700 policy steps
+front estimate at arm start: [-0.524, -0.614, 1.094]
+lid policy step 244: dock
+lid policy step 290: preposition
+Accepted 300/1700 policy steps
+lid policy step 322: lead
+lid policy step 384: brace
+Accepted 400/1700 policy steps
+lid policy step 402: lift
+Accepted 500/1700 policy steps
+lid policy step 527: hold
+lid policy step 597: seat_lid_hand
+Accepted 600/1700 policy steps
+lid policy step 666: push_lid_to_stop
+Accepted 700/1700 policy steps
