@@ -73,6 +73,10 @@ The `--extract` run continues through the right-hand disk grasp and retreat. The
 
 With `--park-lid`, the policy pushes the lid to the upright hinge stop and checks the head camera after withdrawing both wrists. The right-hand extraction begins once the lid stays upright on its own.
 
+The parked-lid trial raises the left wrist before crossing the tray. Its local diagnostic trace records the lid and four side-link angles. In seed-42 Run 90, the lid and side links matched the organizer's open configuration before release, but the lid fell as the left wrist retreated. The policy stopped before extraction.
+
+Run the combined hands-free opening, extraction, and tray placement policy in one simulator episode with `bash 1/run_tasks_1_to_3.sh`. With headless license acceptance set as above, this records all three cameras and requires the local evaluator to award all four points. The policy stops if it cannot verify enough clearance for extraction.
+
 ## 4. Restore the private run files if needed
 
 GitHub holds the code, instructions, numbered movie folders and the fitted action-head update. The original sensor logs, raw HDF5 outputs and other local run artifacts are in the private archive below. Download the archive and its checksum **before** deleting the current instance. Use the SSH host and port shown in the Vast dashboard.

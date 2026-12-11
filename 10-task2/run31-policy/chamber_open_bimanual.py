@@ -14,6 +14,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from examples.policy_docker.example_policy import decode
+from examples.policy_docker.packing_motion import PackingMotion
 from robofinals.distributed import policy_v1_pb2 as pb
 from robofinals.distributed.grpc_policy import PolicyClient
 
@@ -423,6 +424,15 @@ def tab_edge_x(rgb):
 class Extractor(Opener):
     """Keep the left hand at the lid and grasp the disk with the right hand."""
 
+    # Right-wrist tab edge in the 224-pixel image.
+    tab_target_x = 92
+    tab_tolerance = 12
+    tab_gain = .00048
+    tab_limit = .009
+    grasp_timeout = 95
+    guarded_withdrawal = False
+    stationary_withdrawal = False
+
     # Right arm-link targets in metres from the disk center, with XYZW
     # orientations in the chamber frame, fitted to the organizer's replay.
     poses = {
@@ -442,8 +452,13 @@ class Extractor(Opener):
         self.left_support = None
         self.grasp_attempt = 0
         self.last_grasp_position = None
+        self.test_grip_samples = deque(maxlen=12)
         self.grasp_correction = np.zeros(3)
         self.last_tab_error = None
+        self.withdraw_position = None
+        self.withdraw_rotation = None
+        self.tab_template = None
+        self.grip_votes = deque(maxlen=5)
 
     def manipulate(self, obs, orientation, origin, wrists):
         if self.phase == "hold" and self.phase_age >= 70:
@@ -480,31 +495,62 @@ class Extractor(Opener):
             heading = orientation.T @ (frame @ np.array([-.26, .966, 0.]))
             yaw_error = np.arctan2(heading[1], heading[0])
             base = np.r_[bound(1.65 * error[:2], .25), np.clip(2.5 * yaw_error, -.60, .60)]
+            if self.stationary_withdrawal and phase == "withdraw":
+                base[:2] = bound(base[:2], .12)
+                base[2] = 0.
 
         pose = {"dock_for_disk": "clear", "close_disk": "grasp", "disk_held": "withdraw",
+                "stationary_withdraw": "lift_disk",
                 "grasp_failed": "above"}.get(phase, phase)
         offset, quaternion = self.poses[pose]
+        if (self.guarded_withdrawal or self.stationary_withdrawal) and phase in ("withdraw", "disk_held"):
+            # Keep the loaded wrist at its lift angle until it clears the lid.
+            quaternion = self.poses["lift_disk"][1]
         retry_offset = np.array([0., 0., 0.])
         if pose in ("align_disk", "grasp", "test_lift", "lift_disk"):
-            retry_offset = np.array([0., 0., -.012 * self.grasp_attempt])
+            if self.guarded_withdrawal:
+                # Search above and below the nominal tab height. Repeatedly
+                # lowering can drive the fingers into the wafer face.
+                retry_offset[2] = (0., .012, -.012)[self.grasp_attempt]
+            else:
+                retry_offset[2] = -.012 * self.grasp_attempt
         right_target = disk + frame @ (np.array(offset) + retry_offset)
         if pose != "clear":
             right_target += self.grasp_correction
         left_target, left_rotation = self.left_support
-        if phase in ("withdraw", "disk_held"):
+        support_steps = 55 if self.stationary_withdrawal else 35 if self.guarded_withdrawal else 0
+        if phase == "disk_held" or (phase == "withdraw" and self.phase_age >= support_steps):
             left_target = origin + orientation @ STOWED_WRISTS[0]
+        if phase == "stationary_withdraw":
+            right_target = self.withdraw_position
         targets = (np.stack([left_target, right_target]) - origin) @ orientation
         rotations = [orientation.T @ left_rotation,
                      orientation.T @ frame @ Rotation.from_quat(quaternion).as_matrix()]
+        if phase == "stationary_withdraw":
+            rotations[1] = orientation.T @ self.withdraw_rotation
         error_right = np.linalg.norm(targets[1] - wrists[1])
+        if self.stationary_withdrawal and phase in (
+            "close_disk", "test_lift", "lift_disk", "stationary_withdraw", "withdraw", "disk_held"
+        ) and self.phase_age % 5 == 0:
+            rgb = obs["right_hand_camera_rgb"]
+            tab = tab_edge_x(rgb)
+            grip = obs["gripper_pos"][1]
+            correlation = None
+            if self.tab_template is not None:
+                roi = cv2.cvtColor(rgb[82:155, 66:158], cv2.COLOR_RGB2GRAY)
+                correlation = float(cv2.matchTemplate(roi, self.tab_template, cv2.TM_CCOEFF_NORMED).max())
+                self.grip_votes.append(1.1 <= grip < 1.68 and correlation >= .65)
+            print(f"grip trace step={self.ticks} phase={phase} finger_rad={grip:.3f} "
+                  f"tab_x={tab} correlation={correlation}", flush=True)
         if phase == "grasp" and self.phase_age >= 24 and error_right < .045 and self.phase_age % 8 == 0:
             tab_x = tab_edge_x(obs["right_hand_camera_rgb"])
             if tab_x is not None:
-                self.last_tab_error = tab_x - 92
-                if abs(self.last_tab_error) > 12:
+                self.last_tab_error = tab_x - self.tab_target_x
+                if abs(self.last_tab_error) > self.tab_tolerance:
                     wrist = Rotation.from_quat(obs["eef_quat"][1]).as_matrix() @ np.diag([1., -1., -1.])
                     direction = unit_xy(wrist @ RIGHT_CAMERA_ROTATION[:, 0])
-                    correction = direction * np.clip(.00048 * self.last_tab_error, -.009, .009)
+                    correction = direction * np.clip(self.tab_gain * self.last_tab_error,
+                                                     -self.tab_limit, self.tab_limit)
                     self.grasp_correction = bound(self.grasp_correction + correction, .052)
         if phase == "clear" and (error_right < .035 or self.phase_age >= 90):
             self.change("dock_for_disk")
@@ -518,36 +564,68 @@ class Extractor(Opener):
             self.last_tab_error = None
             self.change("grasp")
         elif phase == "grasp" and (
-            self.phase_age >= 95 or error_right < .045 and (
-                self.phase_age >= 32 and self.last_tab_error is not None and abs(self.last_tab_error) <= 12
+            self.phase_age >= self.grasp_timeout or error_right < .045 and (
+                self.phase_age >= 32 and self.last_tab_error is not None
+                and abs(self.last_tab_error) <= self.tab_tolerance
                 or self.phase_age >= 64 and self.last_tab_error is None
             )
         ):
             self.change("close_disk")
         elif phase == "close_disk" and self.phase_age >= 26:
-            if 1.1 <= obs["gripper_pos"][1] <= 1.68:
-                self.last_grasp_position = obs["gripper_pos"][1]
+            grip_position = obs["gripper_pos"][1]
+            print(f"wafer grasp {self.grasp_attempt + 1}: right gripper {grip_position:.3f} rad, "
+                  f"tab error {self.last_tab_error}", flush=True)
+            if 1.1 <= grip_position <= 1.68:
+                self.last_grasp_position = grip_position
+                self.test_grip_samples.clear()
                 self.change("test_lift")
             elif self.grasp_attempt < 2:
                 self.grasp_attempt += 1
                 self.change("align_disk")
             else:
                 self.change("grasp_failed")
-        elif phase == "test_lift" and self.phase_age >= 30:
-            if obs["gripper_pos"][1] < 1.69 and obs["gripper_pos"][1] < self.last_grasp_position + .14:
-                self.change("lift_disk")
-            elif self.grasp_attempt < 2:
-                self.grasp_attempt += 1
-                self.change("align_disk")
-            else:
-                self.change("grasp_failed")
+        elif phase == "test_lift":
+            grip_position = obs["gripper_pos"][1]
+            self.test_grip_samples.append(grip_position)
+            if self.phase_age >= (48 if self.guarded_withdrawal else 30):
+                print(f"wafer test lift: right gripper {grip_position:.3f} rad", flush=True)
+                settled = (max(self.test_grip_samples) < 1.68
+                           and np.ptp(self.test_grip_samples) < .035)
+                if grip_position < 1.69 and (settled if self.guarded_withdrawal
+                                             else grip_position < self.last_grasp_position + .14):
+                    self.change("lift_disk")
+                elif self.grasp_attempt < 2:
+                    self.grasp_attempt += 1
+                    self.change("align_disk")
+                else:
+                    self.change("grasp_failed")
         elif phase == "lift_disk" and self.phase_age >= 44:
-            self.change("withdraw")
-        elif phase == "withdraw" and self.phase_age >= 108:
-            self.change("disk_held")
+            if self.stationary_withdrawal:
+                rgb = obs["right_hand_camera_rgb"]
+                tab = tab_edge_x(rgb)
+                center = int(np.clip(tab if tab is not None else 112, 82, 142))
+                template = cv2.cvtColor(rgb[101:141, center-12:center+12], cv2.COLOR_RGB2GRAY)
+                self.tab_template = template if template.std() >= 8 else None
+                self.withdraw_position = origin + orientation @ wrists[1] - .22 * self.forward
+                self.withdraw_rotation = orientation @ self.commanded_rotations[1]
+                self.change("stationary_withdraw")
+            else:
+                self.change("withdraw")
+        elif phase == "stationary_withdraw":
+            if error_right < .035 and len(self.grip_votes) == 5 and sum(self.grip_votes) >= 4:
+                self.change("withdraw")
+            elif self.phase_age >= 130:
+                self.change("grasp_failed")
+        elif phase == "withdraw" and self.phase_age >= (150 if self.stationary_withdrawal else 108):
+            verified = len(self.grip_votes) == 5 and sum(self.grip_votes) >= 4
+            self.change("disk_held" if not self.stationary_withdrawal or verified else "grasp_failed")
 
-        closed = phase in ("close_disk", "test_lift", "lift_disk", "withdraw", "disk_held")
+        closed = phase in ("close_disk", "test_lift", "lift_disk", "stationary_withdraw", "withdraw", "disk_held")
         return targets, rotations, base, (1, -1 if closed else 1)
+
+
+class Packer(PackingMotion, Extractor):
+    pass
 
 
 def main():
@@ -556,12 +634,34 @@ def main():
     parser.add_argument("--robust-align", action="store_true",
                         help="Use bounded visual reacquisition and centered pose refinement")
     parser.add_argument("--extract", action="store_true", help="Continue from the lid hold to disk extraction")
+    parser.add_argument("--pack", action="store_true", help="Continue from extraction to box placement")
+    parser.add_argument("--stationary-withdrawal", action="store_true",
+                        help="Verify the grip after retracting the wrist with the base stopped")
+    parser.add_argument("--placement", choices=("direct", "waypoint", "low-drop"), default="direct",
+                        help="Choose the transport path and release height")
+    parser.add_argument("--precision-grasp", action="store_true",
+                        help="Use the tighter wrist-camera alignment calibrated from Run 84")
     args = parser.parse_args()
-    policy_type = Extractor if args.extract else Opener
+    policy_type = Packer if args.pack else Extractor if args.extract else Opener
+    if args.stationary_withdrawal:
+        if not (args.extract or args.pack):
+            parser.error("--stationary-withdrawal requires --extract or --pack")
+        policy_type.stationary_withdrawal = True
+    if args.pack:
+        Packer.placement = args.placement
+        Packer.guarded_withdrawal = args.placement != "direct"
+    if args.precision_grasp:
+        if not (args.extract or args.pack):
+            parser.error("--precision-grasp requires --extract or --pack")
+        policy_type.tab_target_x = 86
+        policy_type.tab_tolerance = 7
+        policy_type.tab_gain = .00075
+        policy_type.tab_limit = .012
+        policy_type.grasp_timeout = 125
     endpoint = os.environ["ECM27_EVAL_ENDPOINT"]
     cv2.setNumThreads(1)
     with grpc.insecure_channel(endpoint, options=[("grpc.max_receive_message_length", 64 * 1024 * 1024)]) as channel:
-        grpc.channel_ready_future(channel).result(timeout=170)
+        grpc.channel_ready_future(channel).result(timeout=1200)
         client = PolicyClient(channel)
         observation = client.get_observation(pb.Empty(), timeout=30)
         policies = [policy_type(args.robust_align) for _ in observation.observations]
@@ -578,7 +678,7 @@ def main():
                     if actions[i] is None:
                         actions[i] = pb.Action(values=policies[i].step(decode(obs)))
                 try:
-                    observation = client.step(pb.ActionBatch(actions=actions), timeout=30)
+                    observation = client.step(pb.ActionBatch(actions=actions), timeout=120)
                 except grpc.RpcError as failure:
                     if (
                         failure.code() != grpc.StatusCode.FAILED_PRECONDITION
@@ -591,8 +691,10 @@ def main():
             if step == 0 or (step + 1) % 100 == 0:
                 limit = "" if args.max_steps is None else f"/{args.max_steps}"
                 print(f"Accepted {step + 1}{limit} policy steps", flush=True)
-            if args.extract and args.max_steps is not None and all(
-                policy.phase == "grasp_failed" or policy.phase == "disk_held" and policy.phase_age >= 25
+            if (args.extract or args.pack) and args.max_steps is not None and all(
+                policy.phase in {"grasp_failed", "packing_failed"}
+                or args.pack and policy.phase == "packing_done" and policy.phase_age >= 45
+                or not args.pack and policy.phase == "disk_held" and policy.phase_age >= 25
                 for policy in policies
             ):
                 break

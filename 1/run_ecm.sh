@@ -12,10 +12,12 @@ case "$mode" in
   *) printf 'Usage: %s {replay|smoke|act|bimanual|vision|gui} [policy or GUI options]\n' "$0" >&2; exit 2 ;;
 esac
 extract=0
+pack=0
 park_lid=0
 if [[ "$mode" == vision ]]; then
   for arg in "$@"; do
     if [[ "$arg" == --extract ]]; then extract=1; fi
+    if [[ "$arg" == --pack ]]; then pack=1; fi
     if [[ "$arg" == --park-lid ]]; then park_lid=1; fi
   done
 fi
@@ -127,7 +129,7 @@ finish() {
   wait "$server_pid" 2>/dev/null || true
   if [[ "$status" != 0 ]]; then tail -25 "$run/server.log" >&2; fi
   if [[ -f "$run/metrics.json" ]]; then
-    "$sim_python" - "$run/metrics.json" "$extract" <<'PYSCORE' || status=1
+    "$sim_python" - "$run/metrics.json" "$extract" "$pack" <<'PYSCORE' || status=1
 import json
 import sys
 
@@ -135,7 +137,10 @@ process = json.load(open(sys.argv[1]))["chamber_process"]
 scores = process["stage_scores"]
 opening = scores["1. Lift off chamber top"]
 extraction = scores["2. Extract large part"]
-print(f"Opening: {opening}/2. Extraction: {extraction}/1. Metrics: {sys.argv[1]}")
+packing = scores["3. Pack part into box"]
+print(f"Opening: {opening}/2. Extraction: {extraction}/1. Packing: {packing}/1. Metrics: {sys.argv[1]}")
+if sys.argv[3] == "1" and (opening, extraction, packing) != (2, 1, 1):
+    sys.exit("The policy did not earn all opening, extraction, and packing points.")
 if sys.argv[2] == "1" and (opening, extraction) != (2, 1):
     sys.exit("The policy did not earn both opening points and the extraction point.")
 PYSCORE

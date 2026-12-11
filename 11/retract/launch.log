@@ -1,0 +1,39 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl
+Traceback (most recent call last):
+  File "/root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/chamber_open_bimanual.py", line 928, in <module>
+    main()
+  File "/root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/chamber_open_bimanual.py", line 883, in main
+    grpc.channel_ready_future(channel).result(timeout=600)
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.venv/lib/python3.12/site-packages/grpc/_utilities.py", line 160, in result
+    self._block(timeout)
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.venv/lib/python3.12/site-packages/grpc/_utilities.py", line 105, in _block
+    raise grpc.FutureTimeoutError()
+grpc.FutureTimeoutError
++-------+----------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.deps/IsaacLab/source/isaaclab/isaaclab/envs/manager_based_env.py:125: FutureWarning: [93m[1m[DEPRECATION WARNING] ManagerBasedEnvCfg.rerender_on_reset is deprecated. Use ManagerBasedEnvCfg.num_rerenders_on_reset instead.[0m
+  self._init_sim()
+[INFO]: Completed setting up the environment...
+[grpc_policy] evaluation run directory: /root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/episodes/20261211T183225Z_b4be06e069
+[grpc_policy] listening on 127.0.0.1:51007
+[env_server] Saved simulator-side evaluation metrics to /root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/metrics.json
+[INFO]: SimulationContext cleared
+Opening: 0/2. Extraction: 0/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/metrics.json
+The policy did not earn all opening, extraction, and packing points.
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/retract/recordings/Run-26_2026-12-11_18-22-44_UTC_FAILURE

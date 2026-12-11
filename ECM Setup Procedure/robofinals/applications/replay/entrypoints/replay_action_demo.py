@@ -47,6 +47,7 @@ parser.add_argument(
     help="A list of episode indices to be replayed. Keep empty to replay all in the dataset file.",
 )
 parser.add_argument("--dataset_file", type=str, default="datasets/dataset.hdf5", help="Dataset file to be replayed.")
+parser.add_argument("--diagnostic-lid-sweep", type=Path, help="Measure passive lid release in a separate diagnostic run")
 parser.add_argument(
     "--validate_states",
     action="store_true",
@@ -491,6 +492,15 @@ def main():
     settings = carb.settings.get_settings()
     settings.set_bool("/rtx/raytracing/fractionalCutoutOpacity", True)
     env.reset(seed=env.cfg.seed)
+
+    if args_cli.diagnostic_lid_sweep:
+        from robofinals.applications.replay.lid_sweep import measure_lid_release
+
+        try:
+            measure_lid_release(env.unwrapped, args_cli.dataset_file, args_cli.diagnostic_lid_sweep)
+        finally:
+            env.close()
+        return
 
     active_camera_names = env.cfg.isaaclab_arena_env.embodiment.active_observation_camera_names
     num_cameras = len(active_camera_names)

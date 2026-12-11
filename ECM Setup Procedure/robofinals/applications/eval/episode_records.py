@@ -181,8 +181,12 @@ class EpisodeRecords:
 
     def after_step(self, observation):
         if self.local_lid_trace:
-            opening, angle = self.task._lid_state(self.env.unwrapped)
+            env = self.env.unwrapped
+            opening, angle = self.task._lid_state(env)
             lid_opening, lid_angle, lid_hold = map(_numpy, (opening, angle, self.task._hold_time[:, 0]))
+            chamber = env.scene.articulations[self.task.chamber.name]
+            prop_indices = [i for i, name in enumerate(chamber.data.joint_names) if "prop" in name.lower()]
+            prop_angles = _numpy(chamber.data.joint_pos[:, prop_indices])
         for i in range(self.count):
             state = self.active[i]
             if state is None:
@@ -193,7 +197,9 @@ class EpisodeRecords:
                 if self.local_lid_trace:
                     self._event(state, "local_lid_trace", sim_time_s=metrics["episode_sim_time_s"],
                                 opening_fraction=float(lid_opening[i]), angle_rad=float(lid_angle[i]),
-                                hold_s=float(lid_hold[i]))
+                                hold_s=float(lid_hold[i]),
+                                side_links_rad={chamber.data.joint_names[j]: float(value)
+                                                for j, value in zip(prop_indices, prop_angles[i])})
                 if self.local_camera_trace and state["steps"] % 10 == 1:
                     scene = self.env.unwrapped.scene
                     head = scene.sensors["first_person_camera"]

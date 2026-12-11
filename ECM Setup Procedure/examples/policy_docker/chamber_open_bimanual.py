@@ -151,6 +151,7 @@ def underside_fraction(rgb):
 
 
 class Opener:
+    approach_clearance = None
     def __init__(self, robust_align=False):
         self.robust_align = robust_align
         self.phase = "align"
@@ -236,6 +237,14 @@ class Opener:
             out[14:16] = grip
         if self.phase == "align" and self.ticks < 45:
             out[16:19] = 0
+
+        if self.approach_clearance is not None and self.phase in ("align", "dock"):
+            targets = np.array(targets, copy=True)
+            targets[0, 2] = max(targets[0, 2], self.approach_clearance)
+            if wrists[0, 2] < self.approach_clearance - .035:
+                # Lift the left wrist in place before sweeping it across the tray.
+                targets[0, :2] = wrists[0, :2]
+                out[16:19] = 0
 
         for i, start in enumerate((0, 7)):
             self.commanded[i] += bound(targets[i] - self.commanded[i], self.wrist_speed(i) * DT)
@@ -629,7 +638,9 @@ class ParkedExtractor(Extractor):
     """Push the lid to the hinge stop, then verify it with both wrists clear."""
 
     # Keep the folded arm behind the front rim when docking for the wafer.
-    left_stow = STOWED_WRISTS[0]
+    approach_clearance = 1.27
+    parked_angle_minimum = 82
+    left_stow = np.array([STOWED_WRISTS[0, 0], STOWED_WRISTS[0, 1], approach_clearance])
     tab_center = 87
     tab_tolerance = 5
     tab_samples_required = 3
@@ -653,12 +664,24 @@ class ParkedExtractor(Extractor):
         (-.193, -.765, .456),
         (-.222, -.869, .385),
     )
+    # Lift first to clear the fingers before any retreat along the lid.
+    left_clearance = .12
+    release_style = "vertical"
+    left_release_ticks = (0, 10, 20, 33, 47, 62, 74, 92)
+    left_release_path = (
+        (0., 0., 0.), (-.008, -.041, .017), (-.014, -.118, .040),
+        (-.026, -.210, .058), (-.038, -.310, .069),
+        (-.044, -.418, .066), (-.046, -.500, .052), (-.074, -.604, -.019),
+    )
     park_phases = ("seat_lid_hand", "push_lid_to_stop", "release_lid", "verify_parked_lid", "park_failed")
 
     def __init__(self, robust_align=False):
         super().__init__(robust_align)
         self.original_brace = None
         self.release_offsets = None
+        self.left_release_origin = None
+        self.left_release_rotation = None
+        self.left_clear_tick = None
         self.lid_parked = False
         self.open_view_angles = deque(maxlen=6)
         self.stop_view_angles = deque(maxlen=6)
@@ -736,7 +759,7 @@ class ParkedExtractor(Extractor):
             desired = hinge + frame @ [.04, -1.21, 0.]
             error = orientation.T @ (desired - origin)
             retreat_age = self.phase_age
-            if phase != "release_lid" or retreat_age >= 74:
+            if phase != "release_lid" or self.left_clear_tick is not None:
                 gain, limit = (3.4, .52) if phase == "release_lid" else (1.7, .24)
                 base[:2] = bound(gain * error[:2], limit)
                 base[2] = np.clip(2.1 * yaw_error, -.45, .45)
@@ -744,34 +767,43 @@ class ParkedExtractor(Extractor):
             left_rotation, right_rotation = (orientation @ rot for rot in self.hold_rotations)
             right_wrist = hinge + frame @ [.43, -.94, .20]
             right_rotation = frame @ Rotation.from_quat([.74, -.67, .07, -.03]).as_matrix()
-            if phase == "release_lid" and retreat_age <= 175:
-                # The reference releases the right wrist first and lifts the
-                # left wrist just before the chassis and hand retreat together.
-                positions, tool_rotations = [], []
-                for arm, start in enumerate((55, 0)):
-                    age = max(0, retreat_age - start)
-                    # The replay lifts the last wrist before pulling away.
-                    # Give that motion time to clear the fingers at the lid.
-                    lift_age = np.clip(age / 20, 0., 1.) if arm == 0 else 0.
-                    if arm == 0:
-                        age = max(0, age - 20)
-                    sample_ticks = (0, 12, 24, 36, 48, 62)
-                    retreat = np.array([
-                        np.interp(age, sample_ticks, axis)
-                        for axis in np.asarray(self.release_path).T
-                    ])
-                    offset_weight = 1 - np.clip(age / 75, 0., 1.)
-                    side = np.eye(3) if arm == 0 else side_mirror
-                    lift = .13 * lift_age * (1 - np.clip(age / 55, 0., 1.))
-                    positions.append(hinge + frame @ side @ retreat + offset_weight * self.release_offsets[arm]
-                                     + np.array([0., 0., lift]))
-                    turn = np.clip((age - 36) / 60, 0., 1.)
-                    rotation = (1 - turn) * self.push_end_rotation + turn * self.retreat_rotation
-                    raw_rotation = Rotation.from_quat(rotation).as_matrix()
-                    tool_rotations.append(frame @ raw_rotation if arm == 0 else
-                                          frame @ side_mirror @ raw_rotation @ tool_mirror)
-                left, right_wrist = positions
-                left_rotation, right_rotation = tool_rotations
+            if phase == "release_lid" and (self.left_clear_tick is None
+                                            or retreat_age <= self.left_clear_tick + 100):
+                # Clear the right wrist before retracting the left.
+                sample_ticks = (0, 12, 24, 36, 48, 62)
+                retreat = np.array([
+                    np.interp(retreat_age, sample_ticks, axis)
+                    for axis in np.asarray(self.release_path).T
+                ])
+                offset_weight = 1 - np.clip(retreat_age / 75, 0., 1.)
+                right_wrist = hinge + frame @ side_mirror @ retreat + offset_weight * self.release_offsets[1]
+                turn = np.clip((retreat_age - 36) / 60, 0., 1.)
+                rotation = (1 - turn) * self.push_end_rotation + turn * self.retreat_rotation
+                right_rotation = frame @ side_mirror @ Rotation.from_quat(rotation).as_matrix() @ tool_mirror
+                actual_left = origin + orientation @ wrists[0]
+                short_release = self.release_style != "vertical"
+                required_lift = .035 if short_release else self.left_clearance - .025
+                cleared_depth = (self.left_release_origin - actual_left) @ self.forward
+                if (self.left_clear_tick is None and retreat_age >= 55
+                        and (actual_left[2] >= self.left_release_origin[2] + required_lift
+                             or short_release and cleared_depth >= .07)):
+                    self.left_clear_tick = retreat_age
+                    print(f"Left wrist cleared vertically at step {self.ticks}", flush=True)
+                left_age = 0 if self.left_clear_tick is None else retreat_age - self.left_clear_tick
+                displacement = np.array([
+                    np.interp(left_age, self.left_release_ticks, axis)
+                    for axis in np.asarray(self.left_release_path).T
+                ])
+                if retreat_age >= 55:
+                    clearance = .07 if short_release else self.left_clearance
+                    relief = 1 - np.clip((left_age - 45) / 47, 0., 1.)
+                    displacement[2] += clearance * relief
+                    if short_release:
+                        displacement[1] -= .11 * relief
+                        if self.release_style == "outward":
+                            displacement[0] -= .07 * relief
+                left = self.left_release_origin + frame @ displacement
+                left_rotation = self.left_release_rotation
 
         targets = (np.stack([left, right_wrist]) - origin) @ orientation
         rotations = [orientation.T @ left_rotation, orientation.T @ right_rotation]
@@ -793,8 +825,11 @@ class ParkedExtractor(Extractor):
                     print("Full extension commanded. Checking lid after the wrists clear the view.", flush=True)
                 retreat_starts = np.stack([self.release_path[0], side_mirror @ self.release_path[0]])
                 self.release_offsets = origin + self.commanded @ orientation.T - (hinge + retreat_starts @ frame.T)
+                release_start = self.commanded[0] if self.release_style == "vertical" else wrists[0]
+                self.left_release_origin = origin + orientation @ release_start
+                self.left_release_rotation = orientation @ self.commanded_rotations[0]
                 self.change("release_lid")
-        elif phase == "release_lid" and self.phase_age >= 212 and hands_clear:
+        elif phase == "release_lid" and self.left_clear_tick is not None and self.phase_age >= 212 and hands_clear:
             self.change("verify_parked_lid")
         elif phase == "release_lid" and self.phase_age >= 295:
             print(f"Lid release timeout: wrist_error={wrist_error.round(3).tolist()}, "
@@ -803,7 +838,7 @@ class ParkedExtractor(Extractor):
         elif phase == "verify_parked_lid" and self.phase_age % 8 == 0:
             angle = self.lid_angle(obs, orientation, origin, hinge, frame)
             self.open_view_angles.append(angle if angle is not None and hands_clear else 0)
-            if len(self.open_view_angles) == 6 and min(self.open_view_angles) >= 82:
+            if len(self.open_view_angles) == 6 and min(self.open_view_angles) >= self.parked_angle_minimum:
                 print(f"Lid verified upright with both wrists clear: {list(self.open_view_angles)} degrees", flush=True)
                 self.lid_parked = True
                 self.change("dock_for_disk")
@@ -825,14 +860,27 @@ def main():
                         help="Use bounded visual reacquisition and centered pose refinement")
     parser.add_argument("--extract", action="store_true", help="Continue from the lid hold to disk extraction")
     parser.add_argument("--park-lid", action="store_true", help="Verify the lid stays fully open without a supporting hand")
+    parser.add_argument("--pack", action="store_true", help="Continue from hands-free opening through tray placement")
+    parser.add_argument("--lid-release", choices=("vertical", "retract", "outward"), default="vertical")
     args = parser.parse_args()
+    if args.pack and not args.park_lid:
+        parser.error("--pack requires --park-lid in this policy")
     if args.park_lid and not args.extract:
         parser.error("--park-lid requires --extract")
     policy_type = ParkedExtractor if args.park_lid else Extractor if args.extract else Opener
+    if args.pack:
+        from examples.policy_docker.packing_motion import PackingMotion
+
+        class ParkedPacker(PackingMotion, ParkedExtractor):
+            parked_angle_minimum = 76
+            packing_left_stow = ParkedExtractor.left_stow
+            release_style = args.lid_release
+
+        policy_type = ParkedPacker
     endpoint = os.environ["ECM27_EVAL_ENDPOINT"]
     cv2.setNumThreads(1)
     with grpc.insecure_channel(endpoint, options=[("grpc.max_receive_message_length", 64 * 1024 * 1024)]) as channel:
-        grpc.channel_ready_future(channel).result(timeout=170)
+        grpc.channel_ready_future(channel).result(timeout=600)
         client = PolicyClient(channel)
         observation = client.get_observation(pb.Empty(), timeout=30)
         policies = [policy_type(args.robust_align) for _ in observation.observations]
@@ -849,7 +897,7 @@ def main():
                     if actions[i] is None:
                         actions[i] = pb.Action(values=policies[i].step(decode(obs)))
                 try:
-                    observation = client.step(pb.ActionBatch(actions=actions), timeout=30)
+                    observation = client.step(pb.ActionBatch(actions=actions), timeout=120)
                 except grpc.RpcError as failure:
                     if (
                         failure.code() != grpc.StatusCode.FAILED_PRECONDITION
@@ -863,11 +911,13 @@ def main():
                 limit = "" if args.max_steps is None else f"/{args.max_steps}"
                 print(f"Accepted {step + 1}{limit} policy steps", flush=True)
             if args.extract and args.max_steps is not None and all(
-                policy.phase in ("grasp_failed", "park_failed") or policy.phase == "disk_held" and policy.phase_age >= 25
+                policy.phase in ("grasp_failed", "park_failed", "packing_failed")
+                or args.pack and policy.phase == "packing_done" and policy.phase_age >= 45
+                or not args.pack and policy.phase == "disk_held" and policy.phase_age >= 25
                 for policy in policies
             ):
                 break
-        if args.extract and args.max_steps is not None and not all(
+        if args.extract and not args.pack and args.max_steps is not None and not all(
             extraction_finished(policy, obs)
             for policy, obs in zip(policies, observation.observations, strict=True)
         ):
