@@ -1,0 +1,11 @@
+*
+!Dockerfile
+!LICENSE
+!requirements.txt
+!robofinals/
+!robofinals/**
+!examples/
+!examples/**
+**/__pycache__/
+!model/
+!model/**
