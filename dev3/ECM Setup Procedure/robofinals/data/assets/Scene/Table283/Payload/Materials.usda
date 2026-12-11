@@ -1,0 +1,42 @@
+#usda 1.0
+(
+    defaultPrim = "Table283"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./MaterialLibrary.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "Table283"
+{
+    over "Geometry"
+    {
+        over "Table283"
+        {
+            over "Visuals"
+            {
+                over "Table283" (
+                    apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding = </Table283/Looks/M_Table283_001> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                }
+            }
+
+            over "Collisions"
+            {
+                over "Table283_Collider1" (
+                    apiSchemas = ["MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding
+                }
+            }
+        }
+    }
+}
+

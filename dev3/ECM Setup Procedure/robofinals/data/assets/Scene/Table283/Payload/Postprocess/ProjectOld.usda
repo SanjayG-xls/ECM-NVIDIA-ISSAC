@@ -1,0 +1,96 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (-1.2925657795372019, -2.63238753598869, 1.5039149226556903)
+                double3 target = (-0.16862415735152636, 0.08523568965412442, 0.1201123901209078)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./Table283.usd"
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "Table283"
+    doc = "Blender v4.5.1 LTS"
+    endTimeCode = 0
+    startTimeCode = 0
+    timeCodesPerSecond = 24
+)
+
+def Xform "Table283" (
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+    }
+    kind = "component"
+)
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            custom uniform double mjc:rollingfriction = None
+            custom uniform double mjc:torsionalfriction = None
+            custom uniform float newton:contactDamping = None
+            custom uniform float newton:contactStiffness = None
+            custom uniform float newton:rollingFriction = None
+            custom uniform float newton:torsionalFriction = None
+            float physics:dynamicFriction = 0.95
+            float physics:staticFriction = 0.95
+        }
+
+        over "PhysicsScene" (
+            active = false
+        )
+        {
+        }
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "Table283" (
+            apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI"]
+            kind = "subcomponent"
+        )
+        {
+            custom uniform double mjc:body:gravcomp = None
+            custom uniform point3f physics:centerOfMass = None
+            custom uniform vector3f physics:diagonalInertia = None
+            float physics:mass = 50
+            custom uniform quatf physics:principalAxes = None
+
+            def Scope "Collisions"
+            {
+                over Cube "Table283_Collider1" (
+                    apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                )
+                {
+                    rel material:binding:physics = </Table283/Physics/PhysicsMaterial> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                    uniform token physics:approximation = "convexHull"
+                }
+            }
+        }
+    }
+}
+
