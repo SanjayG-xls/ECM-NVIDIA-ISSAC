@@ -1,0 +1,78 @@
+Accepted 1/2200 policy steps
+Accepted 100/2200 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.354 m, heading error 6.6 deg
+Accepted 200/2200 policy steps
+front estimate at arm start: [-0.524, -0.615, 1.09]
+lid policy step 249: dock
+lid policy step 297: preposition
+Accepted 300/2200 policy steps
+lid policy step 330: lead
+lid policy step 392: brace
+Accepted 400/2200 policy steps
+lid policy step 438: lift
+Accepted 500/2200 policy steps
+lid policy step 563: hold
+Accepted 600/2200 policy steps
+lid policy step 633: clear
+lid policy step 681: dock_for_disk
+Accepted 700/2200 policy steps
+lid policy step 728: above
+lid policy step 772: align_disk
+lid policy step 793: grasp
+Accepted 800/2200 policy steps
+lid policy step 825: close_disk
+grip trace step=830 phase=close_disk finger_rad=0.486 tab_x=88.0 correlation=None
+grip trace step=835 phase=close_disk finger_rad=1.007 tab_x=None correlation=None
+grip trace step=840 phase=close_disk finger_rad=1.359 tab_x=141.5 correlation=None
+grip trace step=845 phase=close_disk finger_rad=1.625 tab_x=127.5 correlation=None
+grip trace step=850 phase=close_disk finger_rad=1.629 tab_x=131.0 correlation=None
+wafer grasp 1: right gripper 1.626 rad, tab error -2.5
+lid policy step 851: test_lift
+grip trace step=856 phase=test_lift finger_rad=1.617 tab_x=None correlation=None
+grip trace step=861 phase=test_lift finger_rad=1.624 tab_x=None correlation=None
+grip trace step=866 phase=test_lift finger_rad=1.627 tab_x=None correlation=None
+grip trace step=871 phase=test_lift finger_rad=1.629 tab_x=130.5 correlation=None
+grip trace step=876 phase=test_lift finger_rad=1.629 tab_x=130.5 correlation=None
+grip trace step=881 phase=test_lift finger_rad=1.629 tab_x=None correlation=None
+wafer test lift: right gripper 1.629 rad
+lid policy step 881: lift_disk
+grip trace step=886 phase=lift_disk finger_rad=1.628 tab_x=130.0 correlation=None
+grip trace step=891 phase=lift_disk finger_rad=1.628 tab_x=130.0 correlation=None
+grip trace step=896 phase=lift_disk finger_rad=1.628 tab_x=130.0 correlation=None
+Accepted 900/2200 policy steps
+grip trace step=901 phase=lift_disk finger_rad=1.628 tab_x=130.0 correlation=None
+grip trace step=906 phase=lift_disk finger_rad=1.628 tab_x=130.0 correlation=None
+grip trace step=911 phase=lift_disk finger_rad=1.628 tab_x=130.0 correlation=None
+grip trace step=916 phase=lift_disk finger_rad=1.628 tab_x=95.5 correlation=None
+grip trace step=921 phase=lift_disk finger_rad=1.628 tab_x=96.0 correlation=None
+lid policy step 925: stationary_withdraw
+grip trace step=930 phase=stationary_withdraw finger_rad=1.629 tab_x=130.0 correlation=0.9960263967514038
+grip trace step=935 phase=stationary_withdraw finger_rad=1.629 tab_x=101.0 correlation=0.9926483035087585
+grip trace step=940 phase=stationary_withdraw finger_rad=1.629 tab_x=104.0 correlation=0.9917609095573425
+grip trace step=945 phase=stationary_withdraw finger_rad=1.633 tab_x=109.0 correlation=0.9707722067832947
+grip trace step=950 phase=stationary_withdraw finger_rad=1.634 tab_x=112.5 correlation=0.957299530506134
+lid policy step 953: withdraw
+grip trace step=958 phase=withdraw finger_rad=1.636 tab_x=129.0 correlation=0.9425138235092163
+grip trace step=963 phase=withdraw finger_rad=1.635 tab_x=None correlation=0.9388155937194824
+grip trace step=968 phase=withdraw finger_rad=1.633 tab_x=128.5 correlation=0.9390353560447693
+grip trace step=973 phase=withdraw finger_rad=1.627 tab_x=None correlation=0.8265228867530823
+grip trace step=978 phase=withdraw finger_rad=1.701 tab_x=None correlation=0.39020469784736633
+grip trace step=983 phase=withdraw finger_rad=1.703 tab_x=57.5 correlation=0.3453667163848877
+grip trace step=988 phase=withdraw finger_rad=1.703 tab_x=44.5 correlation=-0.0029301594477146864
+grip trace step=993 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.11110082268714905
+grip trace step=998 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.187394380569458
+Accepted 1000/2200 policy steps
+grip trace step=1003 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.2572360336780548
+grip trace step=1008 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.3674508333206177
+grip trace step=1013 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.3917337656021118
+grip trace step=1018 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.38689419627189636
+grip trace step=1023 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.3792305886745453
+grip trace step=1028 phase=withdraw finger_rad=1.703 tab_x=106.0 correlation=0.35121315717697144
+grip trace step=1033 phase=withdraw finger_rad=1.703 tab_x=106.0 correlation=0.35707128047943115
+grip trace step=1038 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.40389981865882874
+grip trace step=1043 phase=withdraw finger_rad=1.703 tab_x=None correlation=0.4045698344707489
+grip trace step=1048 phase=withdraw finger_rad=1.703 tab_x=108.5 correlation=0.403467059135437
+grip trace step=1053 phase=withdraw finger_rad=1.703 tab_x=112.5 correlation=0.3992536664009094
+grip trace step=1058 phase=withdraw finger_rad=1.703 tab_x=107.0 correlation=0.43599966168403625
+lid policy step 1061: grasp_failed

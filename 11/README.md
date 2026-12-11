@@ -30,3 +30,9 @@ env -u DISPLAY bash 1/run_tasks_1_to_3.sh --lid-release outward
 ```
 
 [Download the PDF run report](ECM-Isaac-Sim-Best-Runs-2026-12-11.pdf).
+
+## Additional evidence
+
+- The [stationary withdrawal video](grip-diagnostics/stationary-withdrawal-wafer-slip.mp4) shows the wafer held during the stationary pull and slipping after the base starts to retreat. See the [grip trace](grip-diagnostics/client.log).
+- The [straight-retraction attempt](retract/launch.log) timed out waiting for the evaluator during a cold shader-cache startup. Its [short recording](retract/recording.mp4) covers initialization. No policy actions were scored.
+- The [outward-release trial](outward/recording.mp4) cleared the left wrist, but the lid fell to 25.3° after reaching 90°. The policy stopped before extraction and scored 2/2 for opening, 0/1 for extraction, and 0/1 for packing. See the [metrics](outward/metrics.json) and [client log](outward/client.log).

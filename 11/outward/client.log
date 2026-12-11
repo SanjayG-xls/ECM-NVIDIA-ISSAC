@@ -1,0 +1,31 @@
+Accepted 1/2800 policy steps
+Accepted 100/2800 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2800 policy steps
+alignment 300: position error 0.099 m, heading error 4.8 deg
+Accepted 300/2800 policy steps
+front estimate at arm start: [-0.534, -0.588, 1.066]
+lid policy step 301: dock
+lid policy step 344: preposition
+lid policy step 385: lead
+Accepted 400/2800 policy steps
+lid policy step 447: brace
+Accepted 500/2800 policy steps
+lid policy step 502: lift
+Accepted 600/2800 policy steps
+lid policy step 627: hold
+lid policy step 697: seat_lid_hand
+Accepted 700/2800 policy steps
+lid policy step 753: push_lid_to_stop
+Accepted 800/2800 policy steps
+Accepted 900/2800 policy steps
+Accepted 1000/2800 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1081: release_lid
+Accepted 1100/2800 policy steps
+Left wrist cleared vertically at step 1159
+Accepted 1200/2800 policy steps
+lid policy step 1293: verify_parked_lid
+Accepted 1300/2800 policy steps
+Unconfirmed parked lid: [28, 0, 0, 26, 26, 0] degrees
+lid policy step 1389: park_failed

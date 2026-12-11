@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/chamber_open_bimanual.py", line 928, in <module>
+    main()
+  File "/root/ECM-NVIDIA-ISSAC/11/retract/runs/vision-20261211T182244Z-4Wq5luOl/chamber_open_bimanual.py", line 883, in main
+    grpc.channel_ready_future(channel).result(timeout=600)
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.venv/lib/python3.12/site-packages/grpc/_utilities.py", line 160, in result
+    self._block(timeout)
+  File "/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.venv/lib/python3.12/site-packages/grpc/_utilities.py", line 105, in _block
+    raise grpc.FutureTimeoutError()
+grpc.FutureTimeoutError
