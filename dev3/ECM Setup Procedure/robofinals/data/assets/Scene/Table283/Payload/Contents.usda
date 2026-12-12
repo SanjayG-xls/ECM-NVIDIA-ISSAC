@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "Table283"
+    framesPerSecond = 24
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    timeCodesPerSecond = 24
+    upAxis = "Z"
+)
+
+def Xform "Table283" (
+    prepend references = [
+        @./Physics.usda@,
+        @./Materials.usda@,
+        @./Geometry.usda@,
+        @./GeometryLibrary.usdc@
+    ]
+    variants = {
+        string DefaultPruneCollisions = "off"
+        string DefaultPruneJoints = "off"
+        string DefaultPruneSites = "off"
+    }
+    prepend variantSets = ["PostprocessProjects", "DefaultPruneCollisions", "DefaultPruneSites", "DefaultPruneJoints"]
+)
+{
+    variantSet "PostprocessProjects" = {
+        "ProjectBeijing" (
+            prepend references = @./Postprocess/ProjectBeijing.usda@
+        ) {
+
+        }
+        "ProjectNvidia" (
+            prepend references = @./Postprocess/ProjectNvidia.usda@
+        ) {
+
+        }
+        "ProjectOld" (
+            prepend references = @./Postprocess/ProjectOld.usda@
+        ) {
+
+        }
+        "ProjectShanghai" (
+            prepend references = @./Postprocess/ProjectShanghai.usda@
+        ) {
+
+        }
+    }
+    variantSet "DefaultPruneCollisions" = {
+        "off" {
+
+        }
+        "on" (
+            prepend references = @./Postprocess/DefaultPruneCollisions.usda@
+        ) {
+
+        }
+    }
+    variantSet "DefaultPruneSites" = {
+        "off" {
+
+        }
+        "on" (
+            prepend references = @./Postprocess/DefaultPruneSites.usda@
+        ) {
+
+        }
+    }
+    variantSet "DefaultPruneJoints" = {
+        "off" {
+
+        }
+        "on" (
+            prepend references = @./Postprocess/DefaultPruneJoints.usda@
+        ) {
+
+        }
+    }
+}
+

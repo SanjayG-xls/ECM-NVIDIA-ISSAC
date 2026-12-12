@@ -1,0 +1,9 @@
+{
+  "frames": 3958,
+  "fps": 50,
+  "cameras": [
+    "first_person_camera_rgb",
+    "left_hand_camera_rgb",
+    "right_hand_camera_rgb"
+  ]
+}

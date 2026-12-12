@@ -1,0 +1,15 @@
+Loading weights from local directory
+ACT connected to unix:/eval/evaluator.sock for 1 environment(s), ensemble window 15
+Accepted 1/1200 steps; 1 ACT queries; 1.0 steps/s
+Accepted 100/1200 steps; 60 ACT queries; 3.0 steps/s
+Accepted 200/1200 steps; 120 ACT queries; 3.1 steps/s
+Accepted 300/1200 steps; 180 ACT queries; 3.0 steps/s
+Accepted 400/1200 steps; 240 ACT queries; 3.1 steps/s
+Accepted 500/1200 steps; 300 ACT queries; 3.1 steps/s
+Accepted 600/1200 steps; 360 ACT queries; 3.1 steps/s
+Accepted 700/1200 steps; 420 ACT queries; 3.1 steps/s
+Accepted 800/1200 steps; 480 ACT queries; 3.2 steps/s
+Accepted 900/1200 steps; 540 ACT queries; 3.2 steps/s
+Accepted 1000/1200 steps; 600 ACT queries; 3.2 steps/s
+Accepted 1100/1200 steps; 660 ACT queries; 3.2 steps/s
+Accepted 1200/1200 steps; 720 ACT queries; 3.2 steps/s

@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    defaultPrim = "Table283"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Table283" (
+    kind = "component"
+)
+{
+    def Scope "Looks"
+    {
+        def Material "M_Table283_001"
+        {
+            token outputs:mdl:displacement.connect = </Table283/Looks/M_Table283_001/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </Table283/Looks/M_Table283_001/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </Table283/Looks/M_Table283_001/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniPBR.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniPBR"
+                custom asset inputs:diffuse_texture = @./Textures/T_Table283_BC001.png@ (
+                    colorSpace = "sRGB"
+                )
+                custom bool inputs:enable_ORM_texture = 1
+                custom float inputs:metallic_texture_influence = 1
+                custom asset inputs:normalmap_texture = @./Textures/T_Table283_N001.png@ (
+                    colorSpace = "raw"
+                )
+                custom asset inputs:opacity_texture
+                custom asset inputs:ORM_texture = @./Textures/T_Table283_ORM001.png@ (
+                    colorSpace = "raw"
+                )
+                custom float inputs:reflection_roughness_texture_influence = 1
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+    }
+}
+

@@ -1,0 +1,25 @@
+{
+  "type": "staged_organizer_action_replay",
+  "steps": 3958,
+  "final_replacement_pose": [
+    -0.5423423647880554,
+    -0.2092873752117157,
+    1.00384521484375,
+    -0.0838056355714798,
+    -0.06838177889585495,
+    -0.24010801315307617,
+    0.9647014141082764
+  ],
+  "target_m": [
+    -0.5223581194877625,
+    -0.24907007813453674,
+    0.9893956780433655
+  ],
+  "position_error_m": 0.046806223690509796,
+  "maximum_lift_m": 0.489904522895813,
+  "last_second_max_speed_m_s": 1.666000571276527e-05,
+  "official_unboxing_score": 0,
+  "official_installation_score": 0,
+  "blocker": "Four prerequisite wall-wiping points were not awarded. Stage 4 is 2/6; Stage 5 remains gated.",
+  "videos": []
+}

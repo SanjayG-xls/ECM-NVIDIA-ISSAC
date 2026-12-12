@@ -1,0 +1,83 @@
+#usda 1.0
+(
+    customLayerData = {
+        string physicsConversionReport = """default: /Table283/Physics/PhysicsScene.newton:maxSolverIterations = 100 (defaults.physicsScene.newton:maxSolverIterations)
+default: /Table283/Physics/PhysicsScene.newton:timeStepsPerSecond = 500 (defaults.physicsScene.newton:timeStepsPerSecond)
+default: /Table283/Physics/PhysicsScene.mjc:compiler:angle = 'radian' (defaults.physicsScene.mjc:compiler:angle)
+default: /Table283/Physics/PhysicsScene.mjc:option:integrator = 'implicitfast' (defaults.physicsScene.mjc:option:integrator)
+default: /Table283/Physics/PhysicsMaterial.newton:contactDamping = 100.0 (defaults.materials.generalContact.newton.newton:contactDamping)
+default: /Table283/Physics/PhysicsMaterial.newton:contactStiffness = 2500.0 (defaults.materials.generalContact.newton.newton:contactStiffness)
+default: /Table283/Physics/PhysicsMaterial.newton:rollingFriction = 0.0001 (defaults.materials.generalContact.newton.newton:rollingFriction)
+default: /Table283/Physics/PhysicsMaterial.newton:torsionalFriction = 0.005 (defaults.materials.generalContact.newton.newton:torsionalFriction)
+default: /Table283/Physics/PhysicsMaterial.mjc:rollingfriction = 0.01 (defaults.materials.generalContact.mjc.mjc:rollingfriction)
+default: /Table283/Physics/PhysicsMaterial.mjc:torsionalfriction = 0.1 (defaults.materials.generalContact.mjc.mjc:torsionalfriction)
+default: /Table283/Geometry/Table283.mjc:body:gravcomp = 1.0 (defaults.rigidBody.mjc:body:gravcomp)"""
+    }
+    defaultPrim = "Table283"
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Table283" (
+    kind = "component"
+)
+{
+    def Scope "Physics"
+    {
+        def Material "PhysicsMaterial" (
+            apiSchemas = ["PhysicsMaterialAPI", "NewtonMaterialAPI", "MjcMaterialAPI"]
+        )
+        {
+            custom uniform double mjc:rollingfriction = 0.01
+            custom uniform double mjc:torsionalfriction = 0.1
+            custom uniform float newton:contactDamping = 200
+            custom uniform float newton:contactStiffness = 25000
+            custom uniform float newton:rollingFriction = 0.0001
+            custom uniform float newton:torsionalFriction = 0.005
+            float physics:dynamicFriction = 0.95
+            float physics:staticFriction = 0.95
+        }
+
+        def PhysicsScene "PhysicsScene" (
+            apiSchemas = ["NewtonSceneAPI", "MjcSceneAPI"]
+        )
+        {
+            custom uniform token mjc:compiler:angle = "radian"
+            custom uniform token mjc:option:integrator = "implicitfast"
+            custom uniform int newton:maxSolverIterations = 100
+            custom uniform int newton:timeStepsPerSecond = 500
+            custom uniform vector3f physics:gravityDirection = (0, 0, -1)
+            custom uniform float physics:gravityMagnitude = 9.81
+        }
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "Table283" (
+            apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+            kind = "subcomponent"
+        )
+        {
+            custom uniform double mjc:body:gravcomp = 1
+            custom uniform point3f physics:centerOfMass = (0, 0, 0)
+            custom uniform vector3f physics:diagonalInertia = (0.001, 0.001, 0.001)
+            float physics:mass = 50
+            custom uniform quatf physics:principalAxes = (1, 0, 0, 0)
+
+            def Scope "Collisions"
+            {
+                over "Table283_Collider1" (
+                    apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "MaterialBindingAPI"]
+                )
+                {
+                    rel material:binding:physics = </Table283/Physics/PhysicsMaterial> (
+                        bindMaterialAs = "weakerThanDescendants"
+                    )
+                    uniform token physics:approximation = "convexHull"
+                }
+            }
+        }
+    }
+}
+

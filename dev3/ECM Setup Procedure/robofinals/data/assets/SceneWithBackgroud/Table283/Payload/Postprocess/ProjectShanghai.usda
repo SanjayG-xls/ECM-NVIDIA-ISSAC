@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    defaultPrim = "abcbot_arm"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "abcbot_arm"
+{
+    over "Geometry"
+    {
+        def Xform "ShanghaiSubcomponent" (
+            kind = "subcomponent"
+        )
+        {
+        }
+    }
+}
+

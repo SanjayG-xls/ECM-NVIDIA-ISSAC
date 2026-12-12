@@ -1,0 +1,2 @@
+# Assets are checked in as materialized files for portable Git checkout.
+*.sh text eol=lf

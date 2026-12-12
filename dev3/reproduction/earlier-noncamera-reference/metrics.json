@@ -1,0 +1,122 @@
+{
+  "motion": {
+    "robot": {
+      "left_gripper_r_knuckle_link": 55,
+      "left_gripper_l_inner_knuckle_link": 51,
+      "left_gripper_l_knuckle_link": 51,
+      "left_gripper_r_inner_knuckle_link": 56,
+      "left_gripper_l_finger_link": 55,
+      "left_gripper_r_finger_link": 60,
+      "right_gripper_r_knuckle_link": 84,
+      "right_gripper_l_inner_knuckle_link": 70,
+      "right_gripper_l_knuckle_link": 62,
+      "right_gripper_r_inner_knuckle_link": 83,
+      "right_gripper_l_finger_link": 76,
+      "right_gripper_r_finger_link": 90,
+      "left_arm_link7": 18,
+      "left_arm_link6": 8,
+      "left_arm_link5": 5,
+      "right_arm_link4": 48,
+      "right_arm_link3": 49,
+      "right_arm_link5": 45,
+      "right_arm_link6": 45,
+      "right_arm_link7": 47,
+      "right_arm_link2": 23,
+      "wheel_4_passive_3": 16,
+      "wheel_4_passive_4": 16,
+      "wheel_4_passive_5": 16,
+      "wheel_4_passive_6": 16,
+      "wheel_4": 15,
+      "wheel_4_passive_0": 15,
+      "wheel_4_passive_1": 15,
+      "wheel_4_passive_2": 15,
+      "wheel_4_passive_7": 15,
+      "wheel_4_passive_8": 15,
+      "wheel_4_passive_9": 15,
+      "right_arm_link1": 13,
+      "wheel_3_passive_5": 22,
+      "wheel_3_passive_3": 21,
+      "wheel_3_passive_4": 21,
+      "wheel_3_passive_6": 21,
+      "wheel_3_passive_7": 21,
+      "wheel_3": 20,
+      "wheel_3_passive_2": 21,
+      "wheel_3_passive_8": 21,
+      "wheel_3_passive_0": 19,
+      "wheel_3_passive_1": 19,
+      "wheel_3_passive_9": 19,
+      "wheel_2": 1,
+      "wheel_2_passive_0": 1,
+      "wheel_2_passive_1": 1,
+      "wheel_2_passive_2": 1,
+      "wheel_2_passive_3": 1,
+      "wheel_2_passive_4": 1,
+      "wheel_2_passive_5": 1,
+      "wheel_2_passive_6": 1,
+      "wheel_2_passive_7": 1,
+      "wheel_2_passive_8": 1,
+      "wheel_2_passive_9": 1,
+      "left_arm_link2": 1,
+      "left_arm_link3": 1,
+      "left_arm_link4": 1
+    },
+    "success": true
+  },
+  "clipping": {
+    "clipping_times": 0,
+    "clipping_frames": [],
+    "success": true
+  },
+  "velocity_jump": {
+    "robot": {
+      "left_arm_link4": 1,
+      "right_arm_link6": 1,
+      "right_arm_link7": 1
+    },
+    "success": false
+  },
+  "chamber_process": {
+    "process_score": 6,
+    "process_score_per_env": [
+      6
+    ],
+    "max_score": 13,
+    "points": {
+      "1a_lid_lifted_1cm": true,
+      "1b_lid_stable_open": true,
+      "2_part_lifted_1cm": true,
+      "3_part_in_box_stable": true,
+      "4a_sponge_picked_up": true,
+      "4b_wipe_wall_x_neg": false,
+      "4b_wipe_wall_x_pos": false,
+      "4b_wipe_wall_y_neg": false,
+      "4b_wipe_wall_y_pos": false,
+      "4b_wipe_floor": true,
+      "5a_new_part_lifted_1cm": false,
+      "5b_new_part_placed_stable": false,
+      "6_lid_closed_stable": false
+    },
+    "stage_scores": {
+      "1. Lift off chamber top": 2,
+      "2. Extract large part": 1,
+      "3. Pack part into box": 1,
+      "4. Wiping of the chamber": 2,
+      "5. Unbox & place replacement": 0,
+      "6. Close up chamber": 0
+    },
+    "wipe_faces_completed_per_env": [
+      1
+    ],
+    "completed_stages": [
+      "1. Lift off chamber top",
+      "2. Extract large part",
+      "3. Pack part into box"
+    ],
+    "success": false,
+    "episode_steps": 3958,
+    "episode_sim_time_s": 79.16,
+    "reported_episode": "in_progress",
+    "finished_episode_count": 0,
+    "finished_episodes": []
+  }
+}

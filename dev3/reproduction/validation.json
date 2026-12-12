@@ -1,0 +1,14 @@
+{
+  "python_version": "3.12.15",
+  "python_sources_parsed": 435,
+  "shell_syntax": "passed",
+  "demo_download_checksum": "passed",
+  "demo_actions_shape": [
+    3958,
+    20
+  ],
+  "demo_hdf5_sha256": "4531032a517c32be1668ef9d179f93598f9d7e7e8fb6340fa68937d88ae76ca9",
+  "video_sha256": "b54557150b3273c3a2e91f8a885a299a40e89b04fbb3b510b62597a3fd22645c",
+  "clean_install_on_another_pc": "not run",
+  "physical_replay_of_deployment_package": "not run"
+}
