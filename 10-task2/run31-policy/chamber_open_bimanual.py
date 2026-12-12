@@ -641,6 +641,7 @@ def main():
                         help="Choose the transport path and release height")
     parser.add_argument("--precision-grasp", action="store_true",
                         help="Use the tighter wrist-camera alignment calibrated from Run 84")
+    parser.add_argument("--preview", metavar="TITLE", help="Show live camera feeds on the current X11 display")
     args = parser.parse_args()
     policy_type = Packer if args.pack else Extractor if args.extract else Opener
     if args.stationary_withdrawal:
@@ -658,6 +659,9 @@ def main():
         policy_type.tab_gain = .00075
         policy_type.tab_limit = .012
         policy_type.grasp_timeout = 125
+    if args.preview and "ECM_PREVIEW_DISPLAY" in os.environ:
+        os.environ["DISPLAY"] = os.environ["ECM_PREVIEW_DISPLAY"]
+        os.environ["XAUTHORITY"] = os.environ["ECM_PREVIEW_XAUTHORITY"]
     endpoint = os.environ["ECM27_EVAL_ENDPOINT"]
     cv2.setNumThreads(1)
     with grpc.insecure_channel(endpoint, options=[("grpc.max_receive_message_length", 64 * 1024 * 1024)]) as channel:
@@ -676,7 +680,19 @@ def main():
                         policies[i] = policy_type(args.robust_align)
                         actions[i] = None
                     if actions[i] is None:
-                        actions[i] = pb.Action(values=policies[i].step(decode(obs)))
+                        frame = decode(obs)
+                        actions[i] = pb.Action(values=policies[i].step(frame))
+                        if args.preview and i == 0:
+                            wrists = np.vstack([
+                                cv2.resize(frame[name], (240, 240))
+                                for name in ("left_hand_camera_rgb", "right_hand_camera_rgb")
+                            ])
+                            preview = np.hstack((frame["first_person_camera_rgb"], wrists))
+                            preview = cv2.cvtColor(preview, cv2.COLOR_RGB2BGR)
+                            cv2.putText(preview, f"Step {step + 1}  {policies[i].phase}", (12, 28),
+                                        cv2.FONT_HERSHEY_SIMPLEX, .65, (30, 230, 255), 2)
+                            cv2.imshow(args.preview, preview)
+                            cv2.waitKey(1)
                 try:
                     observation = client.step(pb.ActionBatch(actions=actions), timeout=120)
                 except grpc.RpcError as failure:
@@ -691,6 +707,10 @@ def main():
             if step == 0 or (step + 1) % 100 == 0:
                 limit = "" if args.max_steps is None else f"/{args.max_steps}"
                 print(f"Accepted {step + 1}{limit} policy steps", flush=True)
+            if not (args.extract or args.pack) and args.max_steps is not None and all(
+                policy.phase == "hold" and policy.phase_age >= 70 for policy in policies
+            ):
+                break
             if (args.extract or args.pack) and args.max_steps is not None and all(
                 policy.phase in {"grasp_failed", "packing_failed"}
                 or args.pack and policy.phase == "packing_done" and policy.phase_age >= 45
@@ -698,6 +718,13 @@ def main():
                 for policy in policies
             ):
                 break
+
+        if args.extract and not args.pack and args.max_steps is not None:
+            for policy, observation_frame in zip(policies, observation.observations, strict=True):
+                grip = float(decode(observation_frame)["gripper_pos"][1])
+                print(f"Final extraction phase={policy.phase}, finger={grip:.3f} rad", flush=True)
+                if policy.phase != "disk_held" or policy.phase_age < 25 or not 1.1 <= grip < 1.69:
+                    raise SystemExit("Extraction did not finish with a settled grip.")
 
 
 if __name__ == "__main__":

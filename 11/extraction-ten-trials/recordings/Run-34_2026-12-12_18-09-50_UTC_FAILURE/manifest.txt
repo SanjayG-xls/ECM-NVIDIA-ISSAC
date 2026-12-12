@@ -1,0 +1,7 @@
+start_utc=2026-12-12T18:09:50Z
+source_commit=79fbbd3bade79ca2d3d68c60fc58a6eece7a4462
+mode=vision
+seed=44
+policy_args= --extract --robust-align --max-steps 1600 --precision-grasp
+end_utc=2026-12-12T18:16:09Z
+exit_code=1

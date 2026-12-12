@@ -1,0 +1,7 @@
+start_utc=2026-12-12T18:56:31Z
+source_commit=79fbbd3bade79ca2d3d68c60fc58a6eece7a4462
+mode=vision
+seed=43
+policy_args= --extract --park-lid --lid-release organizer-contact --robust-align --max-steps 2500
+end_utc=2026-12-12T18:57:36Z
+exit_code=1

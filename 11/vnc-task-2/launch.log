@@ -1,0 +1,43 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/vnc-task-2/runs/vision-20261211T195224Z-3Rxh72wg
+Accepted 1/2200 policy steps
+Accepted 100/2200 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.356 m, heading error 6.8 deg
+Accepted 200/2200 policy steps
+front estimate at arm start: [-0.523, -0.616, 1.093]
+lid policy step 248: dock
+lid policy step 296: preposition
+Accepted 300/2200 policy steps
+lid policy step 329: lead
+lid policy step 391: brace
+Accepted 400/2200 policy steps
+lid policy step 436: lift
+Accepted 500/2200 policy steps
+lid policy step 561: hold
+Accepted 600/2200 policy steps
+lid policy step 631: clear
+lid policy step 679: dock_for_disk
+Accepted 700/2200 policy steps
+lid policy step 730: above
+lid policy step 769: align_disk
+lid policy step 791: grasp
+Accepted 800/2200 policy steps
+lid policy step 847: close_disk
+wafer grasp 1: right gripper 1.635 rad, tab error 3.0
+lid policy step 873: test_lift
+Accepted 900/2200 policy steps
+wafer test lift: right gripper 1.703 rad
+lid policy step 903: align_disk
+lid policy step 904: grasp
+lid policy step 952: close_disk
+wafer grasp 2: right gripper 0.436 rad, tab error -6.5
+lid policy step 978: align_disk
+lid policy step 996: grasp
+Accepted 1000/2200 policy steps
+Accepted 1100/2200 policy steps
+lid policy step 1121: close_disk
+wafer grasp 3: right gripper 0.014 rad, tab error None
+lid policy step 1147: grasp_failed
+Opening: 2/2. Extraction: 0/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/vnc-task-2/runs/vision-20261211T195224Z-3Rxh72wg/metrics.json
+The policy did not earn both opening points and the extraction point.
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/vnc-task-2/recordings/Run-26_2026-12-11_19-52-24_UTC_FAILURE

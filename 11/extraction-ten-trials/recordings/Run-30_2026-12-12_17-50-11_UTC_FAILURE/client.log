@@ -1,0 +1,33 @@
+Accepted 1/1600 policy steps
+Accepted 100/1600 policy steps
+alignment 200: position error 0.370 m, heading error -3.5 deg
+Accepted 200/1600 policy steps
+front estimate at arm start: [-0.528, -0.618, 1.096]
+lid policy step 237: dock
+lid policy step 273: preposition
+Accepted 300/1600 policy steps
+lid policy step 307: lead
+lid policy step 369: brace
+lid policy step 385: lift
+Accepted 400/1600 policy steps
+Accepted 500/1600 policy steps
+lid policy step 510: hold
+lid policy step 580: clear
+Accepted 600/1600 policy steps
+lid policy step 633: dock_for_disk
+lid policy step 684: above
+Accepted 700/1600 policy steps
+lid policy step 720: align_disk
+lid policy step 742: grasp
+lid policy step 774: close_disk
+wafer grasp 1: right gripper 1.562 rad, tab error 2.0
+lid policy step 800: test_lift
+Accepted 800/1600 policy steps
+wafer test lift: right gripper 1.594 rad
+lid policy step 830: lift_disk
+lid policy step 874: withdraw
+Accepted 900/1600 policy steps
+lid policy step 982: disk_held
+Accepted 1000/1600 policy steps
+Final extraction phase=disk_held, finger=1.703 rad
+Extraction did not finish with a settled grip.

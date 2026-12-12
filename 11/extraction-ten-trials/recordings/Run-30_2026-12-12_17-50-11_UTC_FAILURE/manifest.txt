@@ -1,0 +1,7 @@
+start_utc=2026-12-12T17:50:11Z
+source_commit=79fbbd3bade79ca2d3d68c60fc58a6eece7a4462
+mode=vision
+seed=46
+policy_args= --extract --robust-align --max-steps 1600
+end_utc=2026-12-12T17:55:54Z
+exit_code=1

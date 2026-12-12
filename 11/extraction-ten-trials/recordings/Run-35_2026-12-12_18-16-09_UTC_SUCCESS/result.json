@@ -1,0 +1,17 @@
+{
+  "number": 35,
+  "start_utc": "2026-12-12T18:16:09Z",
+  "seed": "45",
+  "outcome": "SUCCESS",
+  "opening_score": 2,
+  "extraction_score": 1,
+  "exit_code": 0,
+  "reason": "The launcher passed the score and settled-grip checks.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T181609Z-kZUgCVqF",
+  "videos": [
+    "Run-35_2026-12-12_18-16-09_UTC_SUCCESS_01-head.mp4",
+    "Run-35_2026-12-12_18-16-09_UTC_SUCCESS_02-left-wrist.mp4",
+    "Run-35_2026-12-12_18-16-09_UTC_SUCCESS_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

@@ -1,0 +1,32 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction-repeat/runs/vision-20261212T185631Z-mJ1OBw7T
+Accepted 1/2500 policy steps
+Accepted 100/2500 policy steps
+Terminated
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.deps/IsaacLab/source/isaaclab/isaaclab/envs/manager_based_env.py:125: FutureWarning: [93m[1m[DEPRECATION WARNING] ManagerBasedEnvCfg.rerender_on_reset is deprecated. Use ManagerBasedEnvCfg.num_rerenders_on_reset instead.[0m
+  self._init_sim()
+[INFO]: Completed setting up the environment...
+[grpc_policy] evaluation run directory: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction-repeat/runs/vision-20261212T185631Z-mJ1OBw7T/episodes/20261212T185652Z_1980f16e85
+[grpc_policy] listening on 127.0.0.1:51019
+[INFO]: RTX streaming completed in 0.48 s.
+[INFO]: RTX streaming completed in 0.18 s.
+[env_server] Saved simulator-side evaluation metrics to /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction-repeat/runs/vision-20261212T185631Z-mJ1OBw7T/metrics.json
+[INFO]: SimulationContext cleared
+Opening: 0/2. Extraction: 0/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction-repeat/runs/vision-20261212T185631Z-mJ1OBw7T/metrics.json
+The policy did not earn both opening points and the extraction point.
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction-repeat/recordings/Run-27_2026-12-12_18-56-31_UTC_FAILURE

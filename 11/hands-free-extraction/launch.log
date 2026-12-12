@@ -1,0 +1,80 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction/runs/vision-20261212T183220Z-fLxSNMqM
+Accepted 1/2500 policy steps
+Accepted 100/2500 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2500 policy steps
+alignment 300: position error 0.104 m, heading error 4.3 deg
+Accepted 300/2500 policy steps
+front estimate at arm start: [-0.531, -0.598, 1.077]
+lid policy step 302: dock
+lid policy step 350: preposition
+lid policy step 397: lead
+Accepted 400/2500 policy steps
+lid policy step 459: brace
+Accepted 500/2500 policy steps
+lid policy step 514: lift
+Accepted 600/2500 policy steps
+lid policy step 639: hold
+Accepted 700/2500 policy steps
+lid policy step 709: seat_lid_hand
+lid policy step 767: push_lid_to_stop
+Accepted 800/2500 policy steps
+Accepted 900/2500 policy steps
+Accepted 1000/2500 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1095: release_lid
+Accepted 1100/2500 policy steps
+Both wrists retracted from the lid at step 1120
+Accepted 1200/2500 policy steps
+Accepted 1300/2500 policy steps
+lid policy step 1307: verify_parked_lid
+Lid verified upright with both wrists clear: [88, 88, 88, 88, 88, 88] degrees
+lid policy step 1355: dock_for_disk
+Accepted 1400/2500 policy steps
+lid policy step 1456: above
+lid policy step 1494: align_disk
+Accepted 1500/2500 policy steps
+lid policy step 1515: grasp
+Accepted 1600/2500 policy steps
+lid policy step 1610: close_disk
+Grasp 1: wrist error 0.018 m, finger 0.560 rad, tab error 73.5
+lid policy step 1636: align_disk
+lid policy step 1662: grasp
+Accepted 1700/2500 policy steps
+lid policy step 1757: close_disk
+Grasp 2: wrist error 0.046 m, finger 0.246 rad, tab error -33.0
+lid policy step 1783: align_disk
+lid policy step 1799: grasp
+Accepted 1800/2500 policy steps
+lid policy step 1894: close_disk
+Accepted 1900/2500 policy steps
+Grasp 3: wrist error 0.049 m, finger -0.000 rad, tab error None
+lid policy step 1920: grasp_failed
+The controller did not reach a settled disk hold in every environment.
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.deps/IsaacLab/source/isaaclab/isaaclab/envs/manager_based_env.py:125: FutureWarning: [93m[1m[DEPRECATION WARNING] ManagerBasedEnvCfg.rerender_on_reset is deprecated. Use ManagerBasedEnvCfg.num_rerenders_on_reset instead.[0m
+  self._init_sim()
+[INFO]: Completed setting up the environment...
+[grpc_policy] evaluation run directory: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction/runs/vision-20261212T183220Z-fLxSNMqM/episodes/20261212T183242Z_dd435fbbf6
+[grpc_policy] listening on 127.0.0.1:51007
+[INFO]: RTX streaming completed in 1.36 s.
+[env_server] Saved simulator-side evaluation metrics to /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction/runs/vision-20261212T183220Z-fLxSNMqM/metrics.json
+[INFO]: SimulationContext cleared
+Opening: 2/2. Extraction: 1/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction/runs/vision-20261212T183220Z-fLxSNMqM/metrics.json
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/hands-free-extraction/recordings/Run-26_2026-12-12_18-32-20_UTC_FAILURE

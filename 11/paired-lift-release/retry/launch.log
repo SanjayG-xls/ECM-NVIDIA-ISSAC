@@ -1,0 +1,32 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/paired-lift-release/retry/runs/vision-20261211T201731Z-yje3iFS8
+Accepted 1/2800 policy steps
+Accepted 100/2800 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2800 policy steps
+front estimate at arm start: [-0.533, -0.597, 1.072]
+lid policy step 299: dock
+Accepted 300/2800 policy steps
+lid policy step 346: preposition
+lid policy step 391: lead
+Accepted 400/2800 policy steps
+lid policy step 453: brace
+Accepted 500/2800 policy steps
+lid policy step 517: lift
+Accepted 600/2800 policy steps
+lid policy step 642: hold
+Accepted 700/2800 policy steps
+lid policy step 712: seat_lid_hand
+lid policy step 764: push_lid_to_stop
+Accepted 800/2800 policy steps
+Accepted 900/2800 policy steps
+Accepted 1000/2800 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1092: release_lid
+Accepted 1100/2800 policy steps
+Accepted 1200/2800 policy steps
+Accepted 1300/2800 policy steps
+Lid release timeout: wrist_error=[0.054, 0.037], wrist_depth=[-0.205, -0.229], yaw_error=0.038
+lid policy step 1387: park_failed
+Opening: 2/2. Extraction: 0/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/paired-lift-release/retry/runs/vision-20261211T201731Z-yje3iFS8/metrics.json
+The policy did not earn all opening, extraction, and packing points.
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/paired-lift-release/retry/recordings/Run-26_2026-12-11_20-17-31_UTC_FAILURE

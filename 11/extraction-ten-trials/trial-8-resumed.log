@@ -1,0 +1,69 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T180950Z-gNBEaSJl
+Accepted 1/1600 policy steps
+alignment 100: position error 0.891 m, heading error -8.3 deg
+Accepted 100/1600 policy steps
+alignment 200: position error 0.275 m, heading error -7.5 deg
+Accepted 200/1600 policy steps
+front estimate at arm start: [-0.525, -0.62, 1.094]
+lid policy step 238: dock
+lid policy step 282: preposition
+Accepted 300/1600 policy steps
+lid policy step 316: lead
+lid policy step 378: brace
+Accepted 400/1600 policy steps
+lid policy step 403: lift
+Accepted 500/1600 policy steps
+lid policy step 528: hold
+lid policy step 598: clear
+Accepted 600/1600 policy steps
+lid policy step 688: dock_for_disk
+Accepted 700/1600 policy steps
+lid policy step 753: above
+Accepted 800/1600 policy steps
+lid policy step 838: align_disk
+lid policy step 899: grasp
+Accepted 900/1600 policy steps
+lid policy step 947: close_disk
+wafer grasp 1: right gripper 0.580 rad, tab error 1.5
+lid policy step 973: align_disk
+lid policy step 991: grasp
+Accepted 1000/1600 policy steps
+Accepted 1100/1600 policy steps
+lid policy step 1116: close_disk
+wafer grasp 2: right gripper 1.703 rad, tab error None
+lid policy step 1142: align_disk
+lid policy step 1160: grasp
+Accepted 1200/1600 policy steps
+lid policy step 1285: close_disk
+Accepted 1300/1600 policy steps
+wafer grasp 3: right gripper 1.703 rad, tab error None
+lid policy step 1311: grasp_failed
+Final extraction phase=grasp_failed, finger=1.703 rad
+Extraction did not finish with a settled grip.
+
+[INFO] Reward Manager:  <RewardManager> contains 0 active terms.
++-----------------------+
+|  Active Reward Terms  |
++-------+------+--------+
+| Index | Name | Weight |
++-------+------+--------+
++-------+------+--------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 0 active terms.
++----------------------+
+| Active Curriculum Terms |
++-----------+----------+
+|   Index   | Name     |
++-----------+----------+
++-----------+----------+
+
+/root/ECM-NVIDIA-ISSAC/ECM Setup Procedure/.deps/IsaacLab/source/isaaclab/isaaclab/envs/manager_based_env.py:125: FutureWarning: [93m[1m[DEPRECATION WARNING] ManagerBasedEnvCfg.rerender_on_reset is deprecated. Use ManagerBasedEnvCfg.num_rerenders_on_reset instead.[0m
+  self._init_sim()
+[INFO]: Completed setting up the environment...
+[grpc_policy] evaluation run directory: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T180950Z-gNBEaSJl/episodes/20261212T181010Z_a7fc8e2436
+[grpc_policy] listening on 127.0.0.1:51018
+[INFO]: RTX streaming completed in 0.51 s.
+[env_server] Saved simulator-side evaluation metrics to /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T180950Z-gNBEaSJl/metrics.json
+[INFO]: SimulationContext cleared
+Opening: 2/2. Extraction: 1/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T180950Z-gNBEaSJl/metrics.json
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/recordings/Run-34_2026-12-12_18-09-50_UTC_FAILURE

@@ -1,0 +1,36 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T172223Z-Ttb28p7E
+Accepted 1/1600 policy steps
+Accepted 100/1600 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.353 m, heading error 6.6 deg
+Accepted 200/1600 policy steps
+front estimate at arm start: [-0.523, -0.613, 1.09]
+lid policy step 248: dock
+lid policy step 295: preposition
+Accepted 300/1600 policy steps
+lid policy step 328: lead
+lid policy step 390: brace
+Accepted 400/1600 policy steps
+lid policy step 435: lift
+Accepted 500/1600 policy steps
+lid policy step 560: hold
+Accepted 600/1600 policy steps
+lid policy step 630: clear
+lid policy step 678: dock_for_disk
+Accepted 700/1600 policy steps
+lid policy step 724: above
+lid policy step 763: align_disk
+lid policy step 785: grasp
+Accepted 800/1600 policy steps
+lid policy step 825: close_disk
+wafer grasp 1: right gripper 1.604 rad, tab error 0.5
+lid policy step 851: test_lift
+wafer test lift: right gripper 1.604 rad
+lid policy step 881: lift_disk
+Accepted 900/1600 policy steps
+lid policy step 925: withdraw
+Accepted 1000/1600 policy steps
+lid policy step 1033: disk_held
+Final extraction phase=disk_held, finger=1.607 rad
+Opening: 2/2. Extraction: 1/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T172223Z-Ttb28p7E/metrics.json
+SUCCESS: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/recordings/Run-26_2026-12-12_17-22-23_UTC_SUCCESS

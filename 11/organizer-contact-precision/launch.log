@@ -1,0 +1,80 @@
+Run directory: /dev/shm/ecm-organizer-contact-precision/runs/vision-20261211T204859Z-MZgUmpke
+Terminated
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101004 (1.21.1.4)
+| Processor: Intel(R) Xeon(R) CPU E5-2687W v4 @ 3.00GHz
+| Cores: 11 | Logical Cores: 11
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 50456 | Free Memory: 40274
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-11T20:49:03Z [3,897ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+2026-12-11T20:49:06Z [6,776ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-11T20:49:06Z [6,924ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+2026-12-11T20:49:10Z [10,268ms] [Error] [omni.rtx] [Optix] [DISKCACHE] Failed to execute query: database or disk is full (code: 13)
+Statement: INSERT INTO globals (key, value) VALUES ('total_data_size', (SELECT COALESCE(SUM(size), 0) FROM cache_info));
+
+2026-12-11T20:49:10Z [10,268ms] [Error] [omni.rtx] [Optix] [DISKCACHE] Error when configuring the database.
+Unable to initialize the OptiX cache database at path /var/tmp/OptixCache_root/optix7cache.db. Delete or rename the file if this problem persists.
+2026-12-11T20:49:10Z [10,699ms] [Warning] [rtx.hydra] RenderDelegate : Warning /rtx/hydra/readTransformsFromFabricInRenderDelegate and geometry streaming are enabled together but this can cause issues with dynamic objects not streaming correctly due to problems in the transform update.
+[ISAACLAB] AppLauncher initialization complete
+[INFO]: Parsing configuration from: robofinals.modules.scenes.base:LocalScene
+[INFO]: Parsing configuration from: robofinals.modules.robots.galbot.galbot:GalbotMobileEnvCfg
+[INFO]: Parsing configuration from: robofinals_tasks.chamber_service_task:ChamberServiceTask
+2026-12-11T20:49:14Z [14,553ms] [Warning] [isaaclab.utils.sensors] Camera aperture offsets are not supported by Omniverse. c_x and c_y will be half of width and height
+INFO: Running in Teleop Mode. Using default checker config.
+load floorplan usd...[backend->robocasa] | [scene->usd] | [layout->None] | [style->None] loaded in 0.00s
+
+floorplan version_id: None
+FAILURE: /dev/shm/ecm-organizer-contact-precision/recordings/Run-26_2026-12-11_20-48-59_UTC_FAILURE
+Run directory: /root/ECM-NVIDIA-ISSAC/11/organizer-contact-precision/runs/vision-20261211T205232Z-4TqYIiM6
+Accepted 1/2800 policy steps
+Accepted 100/2800 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2800 policy steps
+alignment 300: position error 0.098 m, heading error 5.0 deg
+Accepted 300/2800 policy steps
+front estimate at arm start: [-0.531, -0.6, 1.079]
+lid policy step 301: dock
+lid policy step 351: preposition
+Accepted 400/2800 policy steps
+lid policy step 405: lead
+lid policy step 467: brace
+Accepted 500/2800 policy steps
+lid policy step 521: lift
+Accepted 600/2800 policy steps
+lid policy step 646: hold
+Accepted 700/2800 policy steps
+lid policy step 716: seat_lid_hand
+lid policy step 771: push_lid_to_stop
+Accepted 800/2800 policy steps
+Accepted 900/2800 policy steps
+Accepted 1000/2800 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1099: release_lid
+Accepted 1100/2800 policy steps
+Both wrists retracted from the lid at step 1124
+Accepted 1200/2800 policy steps
+Accepted 1300/2800 policy steps
+lid policy step 1311: verify_parked_lid
+Lid verified upright with both wrists clear: [86, 86, 88, 88, 86, 86] degrees
+lid policy step 1359: dock_for_disk
+Accepted 1400/2800 policy steps
+lid policy step 1456: above
+lid policy step 1494: align_disk
+Accepted 1500/2800 policy steps
+lid policy step 1516: grasp
+Accepted 1600/2800 policy steps
+lid policy step 1611: close_disk
+lid policy step 1637: align_disk
+lid policy step 1659: grasp
+Accepted 1700/2800 policy steps
+lid policy step 1754: close_disk
+lid policy step 1780: align_disk
+lid policy step 1800: grasp
+Accepted 1800/2800 policy steps
+lid policy step 1895: close_disk
+Accepted 1900/2800 policy steps
+lid policy step 1921: grasp_failed
+Opening: 2/2. Extraction: 1/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/organizer-contact-precision/runs/vision-20261211T205232Z-4TqYIiM6/metrics.json
+The policy did not earn all opening, extraction, and packing points.
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/organizer-contact-precision/recordings/Run-26_2026-12-11_20-52-32_UTC_FAILURE

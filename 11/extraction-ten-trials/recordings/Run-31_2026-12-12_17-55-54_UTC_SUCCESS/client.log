@@ -1,0 +1,33 @@
+Accepted 1/1600 policy steps
+Accepted 100/1600 policy steps
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.372 m, heading error 5.9 deg
+Accepted 200/1600 policy steps
+front estimate at arm start: [-0.524, -0.611, 1.089]
+lid policy step 249: dock
+lid policy step 297: preposition
+Accepted 300/1600 policy steps
+lid policy step 330: lead
+lid policy step 392: brace
+Accepted 400/1600 policy steps
+lid policy step 411: lift
+Accepted 500/1600 policy steps
+lid policy step 536: hold
+Accepted 600/1600 policy steps
+lid policy step 606: clear
+lid policy step 655: dock_for_disk
+Accepted 700/1600 policy steps
+lid policy step 706: above
+lid policy step 747: align_disk
+lid policy step 770: grasp
+Accepted 800/1600 policy steps
+lid policy step 802: close_disk
+wafer grasp 1: right gripper 1.575 rad, tab error -2.5
+lid policy step 828: test_lift
+wafer test lift: right gripper 1.603 rad
+lid policy step 858: lift_disk
+Accepted 900/1600 policy steps
+lid policy step 902: withdraw
+Accepted 1000/1600 policy steps
+lid policy step 1010: disk_held
+Final extraction phase=disk_held, finger=1.592 rad

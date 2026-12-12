@@ -1,0 +1,52 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/organizer-contact-vision/runs/vision-20261211T204014Z-ASojDk44
+Accepted 1/2800 policy steps
+Accepted 100/2800 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2800 policy steps
+alignment 300: position error 0.100 m, heading error 4.6 deg
+Accepted 300/2800 policy steps
+front estimate at arm start: [-0.53, -0.611, 1.092]
+lid policy step 302: dock
+lid policy step 350: preposition
+lid policy step 391: lead
+Accepted 400/2800 policy steps
+lid policy step 453: brace
+Accepted 500/2800 policy steps
+lid policy step 504: lift
+Accepted 600/2800 policy steps
+lid policy step 629: hold
+lid policy step 699: seat_lid_hand
+Accepted 700/2800 policy steps
+lid policy step 749: push_lid_to_stop
+Accepted 800/2800 policy steps
+Accepted 900/2800 policy steps
+Accepted 1000/2800 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1077: release_lid
+Accepted 1100/2800 policy steps
+Both wrists retracted from the lid at step 1103
+Accepted 1200/2800 policy steps
+lid policy step 1289: verify_parked_lid
+Accepted 1300/2800 policy steps
+Lid verified upright with both wrists clear: [90, 88, 88, 90, 90, 90] degrees
+lid policy step 1337: dock_for_disk
+Accepted 1400/2800 policy steps
+lid policy step 1439: above
+lid policy step 1477: align_disk
+lid policy step 1499: grasp
+Accepted 1500/2800 policy steps
+Accepted 1600/2800 policy steps
+lid policy step 1639: above
+lid policy step 1681: align_disk
+Accepted 1700/2800 policy steps
+lid policy step 1702: grasp
+Accepted 1800/2800 policy steps
+lid policy step 1842: above
+lid policy step 1884: align_disk
+Accepted 1900/2800 policy steps
+lid policy step 1905: grasp
+Accepted 2000/2800 policy steps
+lid policy step 2045: grasp_failed
+Opening: 2/2. Extraction: 0/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/organizer-contact-vision/runs/vision-20261211T204014Z-ASojDk44/metrics.json
+The policy did not earn all opening, extraction, and packing points.
+FAILURE: /root/ECM-NVIDIA-ISSAC/11/organizer-contact-vision/recordings/Run-26_2026-12-11_20-40-14_UTC_FAILURE

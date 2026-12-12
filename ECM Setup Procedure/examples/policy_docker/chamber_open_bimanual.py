@@ -451,6 +451,7 @@ class Extractor(Opener):
     tab_samples_required = 1
     retry_drop = .012
     align_tab_angle = False
+    retry_heights = None
 
     def __init__(self, robust_align=False):
         super().__init__(robust_align)
@@ -505,7 +506,9 @@ class Extractor(Opener):
         offset, quaternion = self.poses[pose]
         retry_offset = np.array([0., 0., 0.])
         if pose in ("align_disk", "grasp", "test_lift", "lift_disk"):
-            retry_offset = np.array([0., 0., -self.retry_drop * self.grasp_attempt])
+            height = (-self.retry_drop * self.grasp_attempt if self.retry_heights is None
+                      else self.retry_heights[self.grasp_attempt])
+            retry_offset[2] = height
         right_target = disk + frame @ (np.array(offset) + retry_offset)
         if pose != "clear":
             right_target += self.grasp_correction
@@ -532,7 +535,8 @@ class Extractor(Opener):
                 if abs(self.last_tab_error) > self.tab_tolerance:
                     wrist = Rotation.from_quat(obs["eef_quat"][1]).as_matrix() @ np.diag([1., -1., -1.])
                     direction = unit_xy(wrist @ RIGHT_CAMERA_ROTATION[:, 0])
-                    correction = direction * np.clip(.00048 * self.last_tab_error, -.009, .009)
+                    gain, limit = (.00075, .012) if getattr(self, "release_style", "") == "organizer-contact" else (.00048, .009)
+                    correction = direction * np.clip(gain * self.last_tab_error, -limit, limit)
                     self.grasp_correction = bound(self.grasp_correction + correction, .052)
                 if abs(self.last_tab_error) <= self.tab_tolerance and angle_aligned:
                     self.aligned_tab_samples += 1
@@ -563,6 +567,8 @@ class Extractor(Opener):
             else:
                 self.change("close_disk")
         elif phase == "close_disk" and self.phase_age >= 26:
+            print(f"Grasp {self.grasp_attempt + 1}: wrist error {error_right:.3f} m, "
+                  f"finger {obs['gripper_pos'][1]:.3f} rad, tab error {self.last_tab_error}", flush=True)
             if 1.1 <= obs["gripper_pos"][1] <= 1.68:
                 self.last_grasp_position = obs["gripper_pos"][1]
                 self.change("test_lift")
@@ -589,7 +595,7 @@ class Extractor(Opener):
         self.change("above" if self.align_tab_angle else "align_disk")
 
 
-def estimate_open_lid(rgb, camera, hinge, frame):
+def estimate_open_lid(rgb, camera, hinge, frame, *, allow_image_offset=False):
     """Estimate the hinge angle from both side edges, even if the top is clipped."""
     gray = cv2.GaussianBlur(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY), (5, 5), .9).astype(np.float32)
     # Include the partially closed poses seen after a failed release, so the
@@ -610,7 +616,21 @@ def estimate_open_lid(rgb, camera, hinge, frame):
     direction = np.array([-1, 1])[None, :, None]
     outside = np.mean([gray[y, x + offset * direction] for offset in (3, 6, 9)], axis=0)
     inside = np.mean([gray[y, x - offset * direction] for offset in (3, 6, 9)], axis=0)
-    contrast = np.median(np.where(valid, outside - inside, 0), axis=2)
+    if allow_image_offset:
+        # A small projection error in the estimated hinge moves both edges.
+        # Select one common image offset for the pair, preserving lid geometry.
+        offsets = (0, -6, 6, -12, 12, -18, 18)
+        edge_scores = []
+        for offset in offsets:
+            shifted = (x + offset).clip(10, width - 11)
+            outer = np.mean([gray[y, shifted + sample * direction] for sample in (3, 6, 9)], axis=0)
+            inner = np.mean([gray[y, shifted - sample * direction] for sample in (3, 6, 9)], axis=0)
+            edge_scores.append(np.median(np.where(valid, outer - inner, 0), axis=2))
+        edge_scores = np.asarray(edge_scores)
+        best_offsets = edge_scores.min(axis=2).argmax(axis=0)
+        contrast = edge_scores[best_offsets, np.arange(len(angles))]
+    else:
+        contrast = np.median(np.where(valid, outside - inside, 0), axis=2)
     score = contrast.mean(axis=1)
     # The front edge of a fallen lid can mimic two sides of an upright one.
     # Score the projected top edge as a third independent feature when visible.
@@ -682,6 +702,9 @@ class ParkedExtractor(Extractor):
         self.left_release_origin = None
         self.left_release_rotation = None
         self.left_clear_tick = None
+        self.release_wrists = None
+        self.release_rotations = None
+        self.paired_lift_complete = False
         self.lid_parked = False
         self.open_view_angles = deque(maxlen=6)
         self.stop_view_angles = deque(maxlen=6)
@@ -699,7 +722,11 @@ class ParkedExtractor(Extractor):
         camera = chain(obs["joint_pos"], HEAD, "head", chain(obs["joint_pos"], LEGS, "leg")) @ HEAD_MOUNT
         camera[:3, :3] = orientation @ camera[:3, :3]
         camera[:3, 3] = origin + orientation @ camera[:3, 3]
-        return estimate_open_lid(obs["first_person_camera_rgb"], camera, hinge, frame)
+        angle = estimate_open_lid(obs["first_person_camera_rgb"], camera, hinge, frame)
+        if self.release_style == "organizer-contact" and self.phase == "verify_parked_lid":
+            angle = estimate_open_lid(obs["first_person_camera_rgb"], camera, hinge, frame,
+                                      allow_image_offset=True)
+        return angle
 
     def manipulate(self, obs, orientation, origin, wrists):
         if self.phase == "park_failed":
@@ -755,6 +782,18 @@ class ParkedExtractor(Extractor):
             error = orientation.T @ (desired - origin)
             base[:2] = bound(1.6 * error[:2], .15)
             base[2] = np.clip(2.1 * yaw_error, -.45, .45)
+            if self.release_style == "organizer-contact":
+                # Organizer frames 450, 475, 485 and 495, relative to the hinge.
+                contact_path = np.array([[-.162, -.462, .419], [-.155, -.312, .407],
+                                         [-.153, -.278, .394], [-.148, -.258, .388]])
+                left = hinge + frame @ np.array([
+                    np.interp(progress, [0., .45, .73, 1.], axis) for axis in contact_path.T
+                ])
+                start = np.array([-.6524, .7128, .2238, .127])
+                stop = np.array([-.6901, .7101, .1369, .0279])
+                left_rotation = frame @ Rotation.from_quat((1 - progress) * start + progress * stop).as_matrix()
+                right_wrist = hinge + frame @ [.412, -.604, .14]
+                right_rotation = frame @ Rotation.from_quat([.7434, -.6646, .0683, -.0299]).as_matrix()
         elif phase in ("release_lid", "verify_parked_lid"):
             desired = hinge + frame @ [.04, -1.21, 0.]
             error = orientation.T @ (desired - origin)
@@ -767,7 +806,23 @@ class ParkedExtractor(Extractor):
             left_rotation, right_rotation = (orientation @ rot for rot in self.hold_rotations)
             right_wrist = hinge + frame @ [.43, -.94, .20]
             right_rotation = frame @ Rotation.from_quat([.74, -.67, .07, -.03]).as_matrix()
-            if phase == "release_lid" and (self.left_clear_tick is None
+            paired_release = self.release_style in ("paired", "paired-lift", "organizer-contact")
+            if phase == "release_lid" and paired_release and self.left_clear_tick is None:
+                # Break contact together while the chassis is stationary.
+                # Keep the finger orientation fixed so it cannot hook the lid.
+                actual = origin + wrists @ orientation.T
+                lift_first = self.release_style == "paired-lift"
+                if lift_first and np.min(actual[:, 2] - self.release_wrists[:, 2]) >= .055:
+                    self.paired_lift_complete = True
+                retract = not lift_first or self.paired_lift_complete
+                lift = .09 if lift_first else .045
+                left, right_wrist = self.release_wrists - (.20 if retract else 0.) * self.forward + [0., 0., lift]
+                left_rotation, right_rotation = self.release_rotations
+                distance = (self.release_wrists - actual) @ self.forward
+                if retract and distance.min() >= .14:
+                    self.left_clear_tick = retreat_age
+                    print(f"Both wrists retracted from the lid at step {self.ticks}", flush=True)
+            elif phase == "release_lid" and not paired_release and (self.left_clear_tick is None
                                             or retreat_age <= self.left_clear_tick + 100):
                 # Clear the right wrist before retracting the left.
                 sample_ticks = (0, 12, 24, 36, 48, 62)
@@ -828,6 +883,8 @@ class ParkedExtractor(Extractor):
                 release_start = self.commanded[0] if self.release_style == "vertical" else wrists[0]
                 self.left_release_origin = origin + orientation @ release_start
                 self.left_release_rotation = orientation @ self.commanded_rotations[0]
+                self.release_wrists = origin + wrists @ orientation.T
+                self.release_rotations = [orientation @ rot for rot in self.commanded_rotations]
                 self.change("release_lid")
         elif phase == "release_lid" and self.left_clear_tick is not None and self.phase_age >= 212 and hands_clear:
             self.change("verify_parked_lid")
@@ -861,22 +918,44 @@ def main():
     parser.add_argument("--extract", action="store_true", help="Continue from the lid hold to disk extraction")
     parser.add_argument("--park-lid", action="store_true", help="Verify the lid stays fully open without a supporting hand")
     parser.add_argument("--pack", action="store_true", help="Continue from hands-free opening through tray placement")
-    parser.add_argument("--lid-release", choices=("vertical", "retract", "outward"), default="vertical")
+    parser.add_argument("--lid-release", choices=("vertical", "retract", "outward", "paired", "paired-lift",
+                                                 "organizer-contact"),
+                        default="vertical")
     args = parser.parse_args()
     if args.pack and not args.park_lid:
         parser.error("--pack requires --park-lid in this policy")
     if args.park_lid and not args.extract:
         parser.error("--park-lid requires --extract")
     policy_type = ParkedExtractor if args.park_lid else Extractor if args.extract else Opener
-    if args.pack:
-        from examples.policy_docker.packing_motion import PackingMotion
-
-        class ParkedPacker(PackingMotion, ParkedExtractor):
+    if args.park_lid and (args.pack or args.lid_release != "vertical"):
+        class ConfiguredExtractor(ParkedExtractor):
             parked_angle_minimum = 76
-            packing_left_stow = ParkedExtractor.left_stow
             release_style = args.lid_release
+            if release_style == "organizer-contact":
+                tab_center = 86
+                tab_tolerance = 7
+                tab_samples_required = 1
+                align_tab_angle = False
+                retry_heights = (0., .012, -.012)
+                # Tool poses measured during the organizer's approach and lift,
+                # relative to the wafer center and expressed in chamber axes.
+                if args.pack:
+                    poses = {
+                        **Extractor.poses,
+                        "align_disk": ((.199, -.011, .348), (.890, .095, .432, -.106)),
+                        "grasp": ((.177, -.014, .234), (.934, -.041, .356, .014)),
+                        "test_lift": ((.197, -.037, .307), (.963, -.088, .255, .023)),
+                        "lift_disk": ((.222, -.056, .392), (.976, -.127, .176, .007)),
+                    }
 
-        policy_type = ParkedPacker
+        policy_type = ConfiguredExtractor
+        if args.pack:
+            from examples.policy_docker.packing_motion import PackingMotion
+
+            class ParkedPacker(PackingMotion, ConfiguredExtractor):
+                packing_left_stow = ParkedExtractor.left_stow
+
+            policy_type = ParkedPacker
     endpoint = os.environ["ECM27_EVAL_ENDPOINT"]
     cv2.setNumThreads(1)
     with grpc.insecure_channel(endpoint, options=[("grpc.max_receive_message_length", 64 * 1024 * 1024)]) as channel:

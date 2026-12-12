@@ -1,0 +1,17 @@
+{
+  "number": 27,
+  "start_utc": "2026-12-12T17:28:00Z",
+  "seed": "43",
+  "outcome": "FAILURE",
+  "opening_score": 2,
+  "extraction_score": 0,
+  "exit_code": 1,
+  "reason": "The evaluator did not award all three opening and extraction points.",
+  "source_run": "/root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T172800Z-ZshkXR5c",
+  "videos": [
+    "Run-27_2026-12-12_17-28-00_UTC_FAILURE_01-head.mp4",
+    "Run-27_2026-12-12_17-28-00_UTC_FAILURE_02-left-wrist.mp4",
+    "Run-27_2026-12-12_17-28-00_UTC_FAILURE_03-right-wrist.mp4"
+  ],
+  "warnings": []
+}

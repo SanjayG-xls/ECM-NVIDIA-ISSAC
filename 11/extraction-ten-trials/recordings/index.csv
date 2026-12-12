@@ -1,0 +1,11 @@
+number,start_utc,seed,outcome,opening_score,extraction_score,camera_recordings,reason,folder
+26,2026-12-12T17:22:23Z,42,SUCCESS,2,1,3,The launcher passed the score and settled-grip checks.,Run-26_2026-12-12_17-22-23_UTC_SUCCESS
+27,2026-12-12T17:28:00Z,43,FAILURE,2,0,3,The evaluator did not award all three opening and extraction points.,Run-27_2026-12-12_17-28-00_UTC_FAILURE
+28,2026-12-12T17:35:27Z,44,FAILURE,2,0,3,The evaluator did not award all three opening and extraction points.,Run-28_2026-12-12_17-35-27_UTC_FAILURE
+29,2026-12-12T17:42:24Z,45,FAILURE,2,0,3,The evaluator did not award all three opening and extraction points.,Run-29_2026-12-12_17-42-24_UTC_FAILURE
+30,2026-12-12T17:50:11Z,46,FAILURE,2,1,3,The launcher did not confirm a settled grip.,Run-30_2026-12-12_17-50-11_UTC_FAILURE
+31,2026-12-12T17:55:54Z,42,SUCCESS,2,1,3,The launcher passed the score and settled-grip checks.,Run-31_2026-12-12_17-55-54_UTC_SUCCESS
+33,2026-12-12T18:04:41Z,43,SUCCESS,2,1,3,The launcher passed the score and settled-grip checks.,Run-33_2026-12-12_18-04-41_UTC_SUCCESS
+34,2026-12-12T18:09:50Z,44,FAILURE,2,1,3,The launcher did not confirm a settled grip.,Run-34_2026-12-12_18-09-50_UTC_FAILURE
+35,2026-12-12T18:16:09Z,45,SUCCESS,2,1,3,The launcher passed the score and settled-grip checks.,Run-35_2026-12-12_18-16-09_UTC_SUCCESS
+36,2026-12-12T18:21:46Z,46,SUCCESS,2,1,3,The launcher passed the score and settled-grip checks.,Run-36_2026-12-12_18-21-46_UTC_SUCCESS

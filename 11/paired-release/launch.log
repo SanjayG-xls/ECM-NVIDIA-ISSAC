@@ -1,0 +1,53 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/paired-release/runs/vision-20261211T200627Z-o0vnAVf4
+Accepted 1/2800 policy steps
+Accepted 100/2800 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2800 policy steps
+alignment 300: position error 0.195 m, heading error 6.3 deg
+Accepted 300/2800 policy steps
+front estimate at arm start: [-0.529, -0.604, 1.082]
+lid policy step 324: dock
+lid policy step 373: preposition
+Accepted 400/2800 policy steps
+lid policy step 416: lead
+lid policy step 478: brace
+Accepted 500/2800 policy steps
+lid policy step 538: lift
+Accepted 600/2800 policy steps
+lid policy step 663: hold
+Accepted 700/2800 policy steps
+lid policy step 733: seat_lid_hand
+lid policy step 785: push_lid_to_stop
+Accepted 800/2800 policy steps
+Accepted 900/2800 policy steps
+Accepted 1000/2800 policy steps
+Accepted 1100/2800 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1113: release_lid
+Both wrists retracted from the lid at step 1191
+Accepted 1200/2800 policy steps
+Accepted 1300/2800 policy steps
+lid policy step 1325: verify_parked_lid
+Accepted 1400/2800 policy steps
+Unconfirmed parked lid: [36, 0, 0, 0, 0, 26] degrees
+lid policy step 1421: park_failed
+Opening: 2/2. Extraction: 0/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/paired-release/runs/vision-20261211T200627Z-o0vnAVf4/metrics.json
+The policy did not earn all opening, extraction, and packing points.
+Traceback (most recent call last):
+  File "/root/ECM-NVIDIA-ISSAC/1/archive_extraction_runs.py", line 190, in <module>
+    main()
+  File "/root/ECM-NVIDIA-ISSAC/1/archive_extraction_runs.py", line 173, in main
+    completed[run.name] = archive_run(
+                          ^^^^^^^^^^^^
+  File "/root/ECM-NVIDIA-ISSAC/1/archive_extraction_runs.py", line 120, in archive_run
+    shutil.copy2(source, file)
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/shutil.py", line 475, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/shutil.py", line 273, in copyfile
+    _fastcopy_sendfile(fsrc, fdst)
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/shutil.py", line 164, in _fastcopy_sendfile
+    raise err from None
+  File "/root/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/shutil.py", line 150, in _fastcopy_sendfile
+    sent = os.sendfile(outfd, infd, offset, blocksize)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '/root/ECM-NVIDIA-ISSAC/11/paired-release/runs/vision-20261211T200627Z-o0vnAVf4/episodes/20261211T200646Z_085c0a2dd4/env_0000/episode_000000/right_hand_camera_rgb.mp4' -> '/root/ECM-NVIDIA-ISSAC/11/paired-release/recordings/.recording-2hvvhlem/Run-26_2026-12-11_20-06-27_UTC_FAILURE/Run-26_2026-12-11_20-06-27_UTC_FAILURE_03-right-wrist-original.mp4'

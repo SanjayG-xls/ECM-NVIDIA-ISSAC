@@ -1,0 +1,39 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/vnc-task-3/runs/vision-20261211T195848Z-oQHwsjgm
+Accepted 1/2200 policy steps
+Accepted 100/2200 policy steps
+Numeric mode unsupported in the posix collation implementation
+lid policy step 136: backing away to reacquire the panel
+alignment 200: position error 0.341 m, heading error 6.2 deg
+Accepted 200/2200 policy steps
+front estimate at arm start: [-0.524, -0.615, 1.092]
+lid policy step 247: dock
+lid policy step 299: preposition
+Accepted 300/2200 policy steps
+lid policy step 328: lead
+lid policy step 390: brace
+Accepted 400/2200 policy steps
+lid policy step 404: lift
+Accepted 500/2200 policy steps
+lid policy step 529: hold
+lid policy step 599: clear
+Accepted 600/2200 policy steps
+lid policy step 647: dock_for_disk
+lid policy step 696: above
+Accepted 700/2200 policy steps
+lid policy step 738: align_disk
+lid policy step 760: grasp
+lid policy step 792: close_disk
+Accepted 800/2200 policy steps
+wafer grasp 1: right gripper 1.703 rad, tab error 1.5
+lid policy step 818: align_disk
+lid policy step 840: grasp
+lid policy step 872: close_disk
+wafer grasp 2: right gripper 0.392 rad, tab error 1.0
+lid policy step 898: align_disk
+Accepted 900/2200 policy steps
+lid policy step 918: grasp
+lid policy step 950: close_disk
+wafer grasp 3: right gripper 0.009 rad, tab error 3.0
+lid policy step 976: grasp_failed
+Opening: 2/2. Extraction: 1/1. Packing: 0/1. Metrics: /root/ECM-NVIDIA-ISSAC/11/vnc-task-3/runs/vision-20261211T195848Z-oQHwsjgm/metrics.json
+The policy did not earn all opening, extraction, and packing points.

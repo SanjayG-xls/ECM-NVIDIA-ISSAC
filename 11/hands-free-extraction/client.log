@@ -1,0 +1,52 @@
+Accepted 1/2500 policy steps
+Accepted 100/2500 policy steps
+lid policy step 136: backing away to reacquire the panel
+Accepted 200/2500 policy steps
+alignment 300: position error 0.104 m, heading error 4.3 deg
+Accepted 300/2500 policy steps
+front estimate at arm start: [-0.531, -0.598, 1.077]
+lid policy step 302: dock
+lid policy step 350: preposition
+lid policy step 397: lead
+Accepted 400/2500 policy steps
+lid policy step 459: brace
+Accepted 500/2500 policy steps
+lid policy step 514: lift
+Accepted 600/2500 policy steps
+lid policy step 639: hold
+Accepted 700/2500 policy steps
+lid policy step 709: seat_lid_hand
+lid policy step 767: push_lid_to_stop
+Accepted 800/2500 policy steps
+Accepted 900/2500 policy steps
+Accepted 1000/2500 policy steps
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1095: release_lid
+Accepted 1100/2500 policy steps
+Both wrists retracted from the lid at step 1120
+Accepted 1200/2500 policy steps
+Accepted 1300/2500 policy steps
+lid policy step 1307: verify_parked_lid
+Lid verified upright with both wrists clear: [88, 88, 88, 88, 88, 88] degrees
+lid policy step 1355: dock_for_disk
+Accepted 1400/2500 policy steps
+lid policy step 1456: above
+lid policy step 1494: align_disk
+Accepted 1500/2500 policy steps
+lid policy step 1515: grasp
+Accepted 1600/2500 policy steps
+lid policy step 1610: close_disk
+Grasp 1: wrist error 0.018 m, finger 0.560 rad, tab error 73.5
+lid policy step 1636: align_disk
+lid policy step 1662: grasp
+Accepted 1700/2500 policy steps
+lid policy step 1757: close_disk
+Grasp 2: wrist error 0.046 m, finger 0.246 rad, tab error -33.0
+lid policy step 1783: align_disk
+lid policy step 1799: grasp
+Accepted 1800/2500 policy steps
+lid policy step 1894: close_disk
+Accepted 1900/2500 policy steps
+Grasp 3: wrist error 0.049 m, finger -0.000 rad, tab error None
+lid policy step 1920: grasp_failed
+The controller did not reach a settled disk hold in every environment.

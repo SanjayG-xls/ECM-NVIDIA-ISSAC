@@ -1,0 +1,3 @@
+number,start_utc,seed,outcome,opening_score,extraction_score,camera_recordings,reason,folder
+26,2026-12-12T18:46:27Z,42,FAILURE,2,0,3,The evaluator did not award all three opening and extraction points.,Run-26_2026-12-12_18-46-27_UTC_FAILURE
+27,2026-12-12T18:56:31Z,43,FAILURE,0,0,3,The evaluator did not award all three opening and extraction points.,Run-27_2026-12-12_18-56-31_UTC_FAILURE

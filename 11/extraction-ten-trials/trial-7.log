@@ -1,0 +1,18 @@
+Run directory: /root/ECM-NVIDIA-ISSAC/11/extraction-ten-trials/runs/vision-20261212T180050Z-KlAa0GBR
+Accepted 1/1600 policy steps
+alignment 100: position error 0.757 m, heading error -6.6 deg
+Accepted 100/1600 policy steps
+alignment 200: position error 0.181 m, heading error -5.7 deg
+Accepted 200/1600 policy steps
+front estimate at arm start: [-0.527, -0.622, 1.095]
+lid policy step 220: dock
+lid policy step 265: preposition
+lid policy step 298: lead
+Accepted 300/1600 policy steps
+lid policy step 360: brace
+lid policy step 383: lift
+Accepted 400/1600 policy steps
+Accepted 500/1600 policy steps
+lid policy step 537: hold
+Accepted 600/1600 policy steps
+lid policy step 607: clear
