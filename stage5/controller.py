@@ -145,7 +145,7 @@ class WaferInstaller:
                     self.change("retry")
                 else:
                     self.fail("Handle did not produce an occupied grip")
-            elif phase == "lift" and near(right, goal, .018):
+            elif phase == "lift" and near(right, goal, .020):
                 predicted = (right @ self.grasp)[:3, 3]
                 found = self.fit(obs, camera, predicted, .045, .045)
                 lifted = (found is not None and found[0][2] > self.center[2] + .065)
