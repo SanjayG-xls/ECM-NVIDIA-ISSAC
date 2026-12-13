@@ -1,0 +1,196 @@
+{
+  "passed": true,
+  "mode": "combined",
+  "diagnostic_state": true,
+  "render_on_demand": false,
+  "render_every_policy_steps": 5,
+  "lid_controller": "guarded_left_push",
+  "fixture_seeded_stages": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "intentional_lid_load_exempt": true,
+  "force_sample_period_s": 0.005,
+  "lid_position_source": "physx_hinge",
+  "left_contact_servo": {
+    "stiffness_scale": 0.65,
+    "damping_scale": 0.2
+  },
+  "stage5_handoff": {
+    "process_score": 12,
+    "process_score_per_env": [
+      12
+    ],
+    "max_score": 13,
+    "points": {
+      "1a_lid_lifted_1cm": true,
+      "1b_lid_stable_open": true,
+      "2_part_lifted_1cm": true,
+      "3_part_in_box_stable": true,
+      "4a_sponge_picked_up": true,
+      "4b_wipe_wall_x_neg": true,
+      "4b_wipe_wall_x_pos": true,
+      "4b_wipe_wall_y_neg": true,
+      "4b_wipe_wall_y_pos": true,
+      "4b_wipe_floor": true,
+      "5a_new_part_lifted_1cm": true,
+      "5b_new_part_placed_stable": true,
+      "6_lid_closed_stable": false
+    },
+    "stage_scores": {
+      "1. Lift off chamber top": 2,
+      "2. Extract large part": 1,
+      "3. Pack part into box": 1,
+      "4. Wiping of the chamber": 6,
+      "5. Unbox & place replacement": 2,
+      "6. Close up chamber": 0
+    },
+    "wipe_faces_completed_per_env": [
+      5
+    ],
+    "completed_stages": [
+      "1. Lift off chamber top",
+      "2. Extract large part",
+      "3. Pack part into box",
+      "4. Wiping of the chamber",
+      "5. Unbox & place replacement"
+    ],
+    "success": false,
+    "episode_steps": 2131,
+    "episode_sim_time_s": 42.62,
+    "reported_episode": "in_progress",
+    "finished_episode_count": 0,
+    "finished_episodes": []
+  },
+  "last_physical_observation": {
+    "tick": 6777,
+    "stage": 6,
+    "phase": "verify",
+    "post_reset": false,
+    "failure": null,
+    "commanded_phase": "verify",
+    "part_xyz": [
+      -0.498975932598114,
+      -0.24224886298179626,
+      1.0069737434387207
+    ],
+    "part_quat_xyzw": [
+      -0.024527128785848618,
+      0.09284956753253937,
+      0.0182820912450552,
+      0.9952101707458496
+    ],
+    "stability_s": [
+      104.61445617675781,
+      0.9999995827674866
+    ],
+    "part_displacement_m": 2.9802322387695312e-08,
+    "base_xyz": [
+      -1.3264476539676577,
+      -0.26065253832645263,
+      0.03196249669893125
+    ],
+    "wrist_xyz_xyzw": [
+      -1.0404383626121416,
+      -0.7049200622483281,
+      1.6197442675096294,
+      -0.13842042088911927,
+      0.9866133640257571,
+      0.04358796276437482,
+      0.0743905001240699
+    ],
+    "gripper": -2.0342141165974326e-11,
+    "left_gripper": 0.00016515403694938868,
+    "base_xyz_xyzw": [
+      -1.3264476539676577,
+      -0.26065253832645263,
+      0.03196249669893125,
+      -1.0455268264536826e-05,
+      5.475240074315213e-05,
+      0.1812893770304717,
+      0.9834297934620276
+    ],
+    "left_wrist_xyz_xyzw": [
+      -0.9608240740760638,
+      -0.2692150713410404,
+      1.5910680356255535,
+      0.43699144839521553,
+      0.40163522869902524,
+      0.7929228761656959,
+      0.13784385931354992
+    ],
+    "forces_n": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "contact_links_n": {},
+    "contact_vectors_world_n": {},
+    "wrists_root_xyz": [
+      [
+        0.33836356717507227,
+        -0.13837148765948748,
+        1.5591431712538477
+      ],
+      [
+        0.10861960836413918,
+        -0.5170487527963867,
+        1.587793521583533
+      ]
+    ],
+    "targets_root_xyz": [
+      [
+        0.33536115288734436,
+        -0.13829903304576874,
+        1.5650157928466797
+      ],
+      [
+        0.10813486576080322,
+        -0.5165164470672607,
+        1.5893715620040894
+      ]
+    ],
+    "arm_joints": [
+      0.0007352785323746502,
+      -1.8532805442810059,
+      -1.1613831520080566,
+      0.0046159327030181885,
+      -0.29906558990478516,
+      -0.8969385027885437,
+      1.18489670753479,
+      2.17941951751709,
+      0.05768465995788574,
+      0.37956106662750244,
+      0.180823415517807,
+      1.9004652500152588,
+      0.12248991429805756,
+      -0.7238302826881409,
+      1.1003209352493286,
+      0.1809980869293213,
+      0.00016515403694938868,
+      0.00017115892842411995,
+      0.00017151990323327482,
+      -0.00016523600788787007,
+      -2.0342141165974326e-11
+    ],
+    "lid_open": 0.0,
+    "lid_angle_rad": 0.0,
+    "wafer_support_force_n": 10.573736190795898,
+    "wafer_unintended_force_n": 0.0,
+    "retention_error_m": null,
+    "process_score": 12,
+    "unintended_lid_force_n": 0.0
+  },
+  "stop_reason": null,
+  "last_stage": 6,
+  "peak_robot_fixture_force_n": {
+    "chamber": 0.0,
+    "lid": 113.59833526611328,
+    "table": 0.0
+  },
+  "peak_grasp_retention_error_m": 0.029517370070317014,
+  "peak_wafer_support_force_n": 53.34304428100586,
+  "peak_wafer_unintended_force_n": 0.0
+}
