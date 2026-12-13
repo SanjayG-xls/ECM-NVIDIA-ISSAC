@@ -1,0 +1,13 @@
+{
+  "launcher": "run_full_service.sh",
+  "command": "bash /root/GALBOT_FINAL_SUBMISSION/.ecm-local/full-seed42-carry-clearance.dUq0rX/run.sh",
+  "environment": {
+    "GALBOT_RUNTIME": "/home/dev3/ECM-NVIDIA-ISSAC/ECM Setup Procedure",
+    "GALBOT_SHADER_CACHE": "/root/SINGAPORE_CHALLENGE/.ecm-local/seed1-stage456-master-brief.IXUxuf/cache"
+  },
+  "controller_revision": "a491f3c92c669c067ebafb9b2cacc04cb320cece",
+  "fixture_seeded_stages": [],
+  "seed": 42,
+  "render_every": 1,
+  "total_lid_contact_cap_n": 142
+}
