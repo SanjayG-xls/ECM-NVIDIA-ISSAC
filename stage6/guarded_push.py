@@ -26,11 +26,13 @@ def contact_geometry(angle, *, loaded=False):
     # Slide the contact inward as the panel descends, clear of the handle mount.
     toward_hinge = np.clip((1.12 - angle) / .27, 0., 1.)
     toward_center = np.clip((.83 - angle) / .28, 0., 1.)
-    contact = CONTACT_POINT + np.array([.047 * toward_center, .092 * toward_hinge, 0.])
+    upright = np.clip((angle - 1.10) / .30, 0., 1.)
+    # Keep palm clearance at the side flange during the loaded upright push.
+    outward = .012 * upright if loaded else 0.
+    contact = CONTACT_POINT + np.array([.047 * toward_center - outward, .092 * toward_hinge, 0.])
     normal = np.array([0., np.sin(angle), np.cos(angle)])
     rotation = Rotation.from_euler("x", np.pi / 2 - angle).as_matrix() @ CONTACT_WRIST
     if loaded:
-        upright = np.clip((angle - 1.10) / .30, 0., 1.)
         rotation = rotation @ Rotation.from_euler("xyz", [-.4 * upright, .2 * upright, 0.]).as_matrix()
     return lid_transform(angle, contact), normal, rotation
 
