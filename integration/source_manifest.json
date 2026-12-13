@@ -51,5 +51,21 @@
     },
     "upstream_commit": "149d9a30aef92526bed51d89a0c750ad98a362fb",
     "peak_validated_lid_contact_n": 113.59833526611328
+  },
+  "integration_adaptations": {
+    "checked_sponge_return": {
+      "commit": "096362f0ec5c7df91311d7fbfb162825eb5c57a0",
+      "evidence": ".ecm-local/full-seed1.7VxZE4/episode/telemetry.jsonl"
+    },
+    "lift_verification_gate": {
+      "commit": "59a18bdc70cf28c382824a631864eab35f2d2562",
+      "translation_tolerance_m": 0.02,
+      "verified_phase_exit_tick": 16153
+    },
+    "idle_arm_and_wafer_clearance": {
+      "commit": "23d03671aa5b6541f9380d7d4855d14b77412248",
+      "imported_fix_commit": "3035b7a6d5f5c707cbe060c3dae82a2cdbfc815a",
+      "triggering_run": ".ecm-local/full-seed1-lift-tolerance.GKLbBH/episode/outcome.json"
+    }
   }
 }
