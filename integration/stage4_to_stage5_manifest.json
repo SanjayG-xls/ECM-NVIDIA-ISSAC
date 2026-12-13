@@ -214,5 +214,131 @@
     "yaw_rad": 1.5707963267948966,
     "source": "stage5/controller.py"
   },
-  "handoff": "Stage 5 initializes stow from the live Stage 4 endpoint after completion and all ten evaluator points. The scored source A trace ended while holding the sponge. Joint velocities and exact collider identity were not logged."
+  "handoff": "Stage 5 initializes stow from the live Stage 4 endpoint after completion and all ten evaluator points. The scored source A trace ended while holding the sponge. Joint velocities and exact collider identity were not logged.",
+  "observed_continuous_handoff": {
+    "telemetry": "/root/GALBOT_FINAL_SUBMISSION/.ecm-local/full-seed1.7VxZE4/episode/telemetry.jsonl",
+    "stage4_exit": {
+      "tick": 15557,
+      "measured_base_xyz_xyzw": [
+        0.3228163719177246,
+        -0.996228814125061,
+        0.03201086074113846,
+        0.00011172890663146973,
+        -0.00015384703874588013,
+        0.5821223855018616,
+        0.8131012916564941
+      ],
+      "measured_wrist_env_xyz_xyzw": [
+        [
+          0.1097446481865971,
+          -0.6093444743689933,
+          1.3357454566203115,
+          -0.5452108992103035,
+          0.8236728261497374,
+          0.018833165591398512,
+          0.1547690625370717
+        ],
+        [
+          0.5484161577243255,
+          -0.6670976905769093,
+          1.0958000779108241,
+          0.9334899004457284,
+          -0.3112546850068682,
+          0.16707017874396213,
+          0.061682106007817476
+        ]
+      ],
+      "sponge_env_xyz": [
+        0.3505496084690094,
+        -0.5133639574050903,
+        0.7650566101074219
+      ],
+      "sponge_quat_xyzw": [
+        0.2749662399291992,
+        0.961453914642334,
+        -1.1048143733205507e-07,
+        -9.044653381806711e-08
+      ],
+      "right_gripper_rad": 0.00011142172297695652,
+      "held_policy": false,
+      "points": {
+        "1a_lid_lifted_1cm": true,
+        "1b_lid_stable_open": true,
+        "2_part_lifted_1cm": true,
+        "3_part_in_box_stable": true,
+        "4a_sponge_picked_up": true,
+        "4b_wipe_wall_x_neg": true,
+        "4b_wipe_wall_x_pos": true,
+        "4b_wipe_wall_y_neg": true,
+        "4b_wipe_wall_y_pos": true,
+        "4b_wipe_floor": true,
+        "5a_new_part_lifted_1cm": false,
+        "5b_new_part_placed_stable": false,
+        "6_lid_closed_stable": false
+      },
+      "robot_fixture_force_n": {
+        "chamber": 0.0,
+        "lid": 0.0,
+        "table": 0.0
+      },
+      "base_yaw_rad": 1.242673065101374,
+      "lid_angle_rad": 1.531171517039663
+    },
+    "stage5_first_step": {
+      "tick": 15558,
+      "base_xyz_xyzw": [
+        0.32281418985837207,
+        -0.9962283333914744,
+        0.03201131840462268,
+        0.00011167145764385384,
+        -0.00015408599639454845,
+        0.5821196375728479,
+        0.8131031246644226
+      ],
+      "left_wrist_xyz_xyzw": [
+        0.10973856188269815,
+        -0.6093619069939324,
+        1.3357491046122718,
+        -0.5452026176632108,
+        0.8236756682787725,
+        0.01883563274869313,
+        0.15478280950304807
+      ],
+      "wrist_xyz_xyzw": [
+        0.5484439765108007,
+        -0.6674101907503752,
+        1.0957244164593514,
+        0.933370211555613,
+        -0.31156240134522567,
+        0.16706815004820966,
+        0.06194474544378894
+      ],
+      "arm_joints": [
+        -0.00011942978017032146,
+        -0.34724879264831543,
+        0.8323749303817749,
+        0.0055239200592041016,
+        -0.2422875165939331,
+        -0.36310064792633057,
+        -0.4248613119125366,
+        -1.3790204524993896,
+        -0.6777690649032593,
+        0.09677481651306152,
+        -0.22129327058792114,
+        0.8266104459762573,
+        0.73539799451828,
+        -0.1211261972784996,
+        0.3325681686401367,
+        -0.19129860401153564,
+        -5.984993611818368e-10,
+        8.394069936912274e-07,
+        1.306833951275621e-06,
+        -1.7939522649612627e-06,
+        0.00010056878090836108
+      ],
+      "left_gripper": -5.984993611818368e-10,
+      "gripper": 0.00010056878090836108,
+      "lid_angle_rad": 1.5311715602874756
+    }
+  }
 }
