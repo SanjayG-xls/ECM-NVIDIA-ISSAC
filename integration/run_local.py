@@ -419,6 +419,8 @@ def main():
                                         or not np.isfinite(stop_forces).all()
                                         or stop_forces.max() >= Telemetry.COLLISION_FORCE_N):
                     stop = f"Robot fixture contact guard: {stop_forces.tolist()}"
+                if guarded_step and physical_forces and measured_forces[1] >= 142.:
+                    stop = f"Diagnostic 142 N total lid contact guard: {measured_forces.tolist()}"
                 if wafer_unintended > .25:
                     stop = f"Wafer came into unintended contact with the chamber or lid ({wafer_unintended:.2f} N)"
                 if retention is not None and retention > .085:

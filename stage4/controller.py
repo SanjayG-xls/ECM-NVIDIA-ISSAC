@@ -338,12 +338,29 @@ class ChamberCleaner:
                 goal = self.carry
                 if self.arrived(right, goal):
                     self.carry_root = inverse(root) @ right
-                    self.advance()
+                    envelope = self.envelope(obs, self.observed_wrists, self.grasp)
+                    route = self.transit.route(root, self.pickup_station, envelope)
+                    if route is None or not self.transit.segment_clear(
+                            route[-1], self.pickup_station, envelope, margin=.012):
+                        self.fail(f"No checked sponge-return route: {self.transit.last_blocked}")
+                    else:
+                        self.return_route = (*route, self.pickup_station)
+                        self.return_leg = 0
+                        self.advance()
             elif self.phase == 1:
                 goal = root @ self.carry_root
-                base, aligned = self.base_command(root, self.pickup_station)
-                if self.hold_for(aligned, 12):
-                    self.advance()
+                waypoint = self.return_route[self.return_leg]
+                envelope = self.envelope(obs, self.observed_wrists, self.grasp)
+                if not self.transit.segment_clear(root, waypoint, envelope, margin=.012):
+                    self.fail(f"Sponge-return clearance lost: {self.transit.last_blocked}")
+                else:
+                    base, aligned = self.base_command(root, waypoint)
+                    if self.hold_for(aligned, 12):
+                        base = np.zeros(3)
+                        self.stable = 0
+                        self.return_leg += 1
+                        if self.return_leg == len(self.return_route):
+                            self.advance()
             else:
                 drop = self.pickup @ inverse(self.grasp)
                 goal = raised(drop, .22, True) if self.phase == 2 else raised(drop, .10, True)

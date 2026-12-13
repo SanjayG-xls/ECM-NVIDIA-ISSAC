@@ -1,0 +1,218 @@
+{
+  "coordinate_frame": "environment origin, world axes unless field name specifies root",
+  "units": "metres, radians, newtons, unit XYZW",
+  "source_a": "/home/dev3/ECM-NVIDIA-ISSAC/demonstration/full-service/continuous-20261213T150655Z-249623/telemetry.jsonl",
+  "last_contact_free_sample": {
+    "tick": 14155,
+    "state": "RETURN_SPONGE",
+    "phase": 1,
+    "measured_base_xyz_xyzw": [
+      -0.6552843451499939,
+      -0.8612313270568848,
+      0.032435379922389984,
+      0.00073976069688797,
+      -0.0008588805794715881,
+      0.6591225862503052,
+      0.7520347833633423
+    ],
+    "measured_wrist_env_xyz_xyzw": [
+      [
+        -0.9396758491731199,
+        -0.5265921164077743,
+        1.3363000623453485,
+        -0.6223240652688016,
+        0.7666739051600477,
+        0.033824551795877573,
+        0.15420694092602413
+      ],
+      [
+        -0.30199954579517063,
+        -0.2935069093849295,
+        1.4002589846474387,
+        0.6080796407426412,
+        -0.7270136851019428,
+        0.20674685723213324,
+        0.24278795112902368
+      ]
+    ],
+    "sponge_env_xyz": [
+      -0.26307791471481323,
+      -0.08058586716651917,
+      1.2267814874649048
+    ],
+    "sponge_quat_xyzw": [
+      0.7598560452461243,
+      0.6403671503067017,
+      -0.07374393194913864,
+      0.08432447165250778
+    ],
+    "held_policy": true,
+    "points": {
+      "1a_lid_lifted_1cm": true,
+      "1b_lid_stable_open": true,
+      "2_part_lifted_1cm": true,
+      "3_part_in_box_stable": true,
+      "4a_sponge_picked_up": true,
+      "4b_wipe_wall_x_neg": true,
+      "4b_wipe_wall_x_pos": true,
+      "4b_wipe_wall_y_neg": true,
+      "4b_wipe_wall_y_pos": true,
+      "4b_wipe_floor": true,
+      "5a_new_part_lifted_1cm": false,
+      "5b_new_part_placed_stable": false,
+      "6_lid_closed_stable": false
+    },
+    "contact_link_paths_n_chamber_lid_table": {},
+    "right_gripper_rad": 1.142113447189331,
+    "base_command": [
+      0.0008509299950674176,
+      -0.11499685049057007,
+      -0.24561014771461487
+    ],
+    "base_yaw_rad": 1.439304059425424,
+    "lid_angle_rad": 1.5135445947390247
+  },
+  "return_collision": {
+    "tick": 14156,
+    "state": "RETURN_SPONGE",
+    "phase": 1,
+    "measured_base_xyz_xyzw": [
+      -0.6533554792404175,
+      -0.8615381121635437,
+      0.032426171004772186,
+      0.0006878785789012909,
+      -0.0008179172873497009,
+      0.6573907732963562,
+      0.7535490989685059
+    ],
+    "measured_wrist_env_xyz_xyzw": [
+      [
+        -0.9368338587149738,
+        -0.5263438842410222,
+        1.3365473667421477,
+        -0.6211614257498546,
+        0.767689004979987,
+        0.03444748100529762,
+        0.15370571181851056
+      ],
+      [
+        -0.2972828950292,
+        -0.29574747595724815,
+        1.4003791652378288,
+        0.60630921551981,
+        -0.7285671745324246,
+        0.205981568104225,
+        0.24320896564665645
+      ]
+    ],
+    "sponge_env_xyz": [
+      -0.25729742646217346,
+      -0.08295920491218567,
+      1.2269816398620605
+    ],
+    "sponge_quat_xyzw": [
+      0.7614753246307373,
+      0.6384742856025696,
+      -0.07385096698999405,
+      0.08397666364908218
+    ],
+    "held_policy": true,
+    "points": {
+      "1a_lid_lifted_1cm": true,
+      "1b_lid_stable_open": true,
+      "2_part_lifted_1cm": true,
+      "3_part_in_box_stable": true,
+      "4a_sponge_picked_up": true,
+      "4b_wipe_wall_x_neg": true,
+      "4b_wipe_wall_x_pos": true,
+      "4b_wipe_wall_y_neg": true,
+      "4b_wipe_wall_y_pos": true,
+      "4b_wipe_floor": true,
+      "5a_new_part_lifted_1cm": false,
+      "5b_new_part_placed_stable": false,
+      "6_lid_closed_stable": false
+    },
+    "contact_link_paths_n_chamber_lid_table": {
+      "/World/envs/env_0/Robot/left_arm_link5": [
+        252.53952026367188,
+        0.0,
+        0.0
+      ]
+    },
+    "right_gripper_rad": 1.141931176185608,
+    "base_command": [
+      0.0013936145696789026,
+      -0.11499155312776566,
+      -0.23989760875701904
+    ],
+    "base_yaw_rad": 1.4347028959714763,
+    "lid_angle_rad": 1.5135445947390247
+  },
+  "source_b": "/root/SINGAPORE_CHALLENGE/.ecm-local/seed1-stage56-142n-recorded-final.h5rt2v/episode/telemetry.jsonl",
+  "first_installer_sample": {
+    "tick": 0,
+    "base_xyz_xyzw": [
+      0.40980344626854515,
+      -0.9442900706509608,
+      0.03194442169137651,
+      3.751691422159089e-06,
+      -3.5664402748825097e-06,
+      0.7375487746509053,
+      0.6752938656497287
+    ],
+    "left_wrist_xyz_xyzw": [
+      0.08280141967548299,
+      -0.6249494249792504,
+      1.0161859273299036,
+      0.7267871153033183,
+      -0.6733441763172687,
+      -0.053494260936721987,
+      0.1246052699348378
+    ],
+    "wrist_xyz_xyzw": [
+      0.6764224658648387,
+      -0.5730473656099754,
+      1.0158392359057724,
+      -0.7343073629819039,
+      0.6649347362906507,
+      -0.1205488047114842,
+      0.06420653259036481
+    ],
+    "arm_joints": [
+      -1.2163595783931669e-06,
+      0.003966093063354492,
+      -0.005044817924499512,
+      0.004639804363250732,
+      -0.01720905303955078,
+      0.015678048133850098,
+      -0.010928034782409668,
+      0.010684430599212646,
+      0.008121132850646973,
+      -0.008431196212768555,
+      0.012530152685940266,
+      -0.012475642375648022,
+      0.0006833226652815938,
+      -0.0010586034040898085,
+      0.013089603744447231,
+      -0.012358168140053749,
+      4.9338901590090245e-05,
+      5.027900988352485e-05,
+      4.952063682139851e-05,
+      -4.6315137296915054e-05,
+      3.134839789709076e-05
+    ],
+    "left_gripper": 4.9338901590090245e-05,
+    "gripper": 3.134839789709076e-05,
+    "lid_angle_rad": 1.5707833766937256
+  },
+  "stage5_pickup_station_nominal": {
+    "xyz": [
+      0.055,
+      -0.969,
+      0.032
+    ],
+    "yaw_rad": 1.5707963267948966,
+    "source": "stage5/controller.py"
+  },
+  "handoff": "Stage 5 initializes stow from the live Stage 4 endpoint after completion and all ten evaluator points. The scored source A trace ended while holding the sponge. Joint velocities and exact collider identity were not logged."
+}
