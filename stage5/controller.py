@@ -13,6 +13,10 @@ from stage4.transit import LEFT_STOW, RIGHT_CARRY
 from .vision import HEAD, PICKUP, SEAT, locate_wafer
 
 
+# Park the idle arm farther to the robot's left before approaching the tray.
+INSTALL_LEFT_STOW = shift(LEFT_STOW, dy=.080, dz=.040)
+
+
 # Circumscribed disk and the raised handle. The corners of a square
 # envelope substantially overestimate the disk when the gripper yaws.
 _disk_angles = np.arange(32) * (2 * np.pi / 32)
@@ -96,7 +100,7 @@ class WaferInstaller:
         target = RIGHT_CARRY
         speed = .0038
         if phase == "stow":
-            if near(wrists[1], target) and near(wrists[0], LEFT_STOW):
+            if near(wrists[1], target) and near(wrists[0], INSTALL_LEFT_STOW, .012):
                 self.change("dock_pickup")
         elif phase in ("dock_pickup", "dock_chamber"):
             if phase == "dock_pickup":
@@ -165,16 +169,16 @@ class WaferInstaller:
             if near(right, goal, .024):
                 self.change("carry")
         elif phase == "carry":
-            # Keep the part horizontal while raising it clear of the chamber rim.
-            goal = shift(self.pick, dx=-.07, dy=-.16, dz=.535)
+            # Keep the disk forward of the idle arm during the lateral transfer.
+            goal = shift(self.pick, dx=-.07, dy=-.23, dz=.535)
             target = inverse(root) @ goal
+            speed = .002
             if near(right, goal):
                 self.change("dock_chamber")
         elif phase in ("prepare_seat", "cross_rim", "lower", "unload", "release", "retract", "verify"):
             if self.seat is None:
                 part = self.pick @ self.grasp
-                # Offset the release approach from the near edge of the seat.
-                # This leaves room for the opening jaw and the disk to settle.
+                # Preserve the validated release approach and jaw clearance.
                 part[:3, 3] = SEAT + [0., .025, 0.]
                 self.seat = part @ inverse(self.grasp)
             goals = {
@@ -216,7 +220,7 @@ class WaferInstaller:
                                      and np.linalg.norm(SEAT - after) <= .043)
         payload = (self.grasp, PART_ENVELOPE) if self.held else None
         support = SEAT_SUPPORTS if phase in ("lower", "unload") else ()
-        command = self.motion.arms(obs, root, wrists, [LEFT_STOW, target], grip, self.scene,
+        command = self.motion.arms(obs, root, wrists, [INSTALL_LEFT_STOW, target], grip, self.scene,
                                    speed=speed, payload=payload, payload_intended=support)
         return self.check(command)
 

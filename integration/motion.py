@@ -219,6 +219,13 @@ class GuardedMotion:
             for endpoint in endpoints:
                 sweep.extend(base @ interpolate(wrists[1], endpoint, t) @ grasp for t in (.5, 1.))
             self.blocked = scene.payload_collision(sweep, vertices, intended=payload_intended)
+            if not self.blocked:
+                measured_left = list(arm_clouds(0, joints_and_links(obs, 0)[1], left_grip))
+                base_inverse = inverse(base)
+                self.blocked = opposing_arm_overlap(
+                    [*measured_left, *left],
+                    [("wafer", points(base_inverse @ placement, vertices)) for placement in sweep],
+                )
         if self.blocked:
             return self.stop(wrists, grip, left_grip)
         self.commanded = commands
@@ -230,6 +237,11 @@ class GuardedMotion:
                     *arm_clouds(1, joints_and_links(obs, 1)[1], grip),
                     *body_clouds(obs)]
         if carried is not None:
+            self.blocked = opposing_arm_overlap(
+                list(arm_clouds(0, joints_and_links(obs, 0)[1], 1.)), carried
+            )
+            if self.blocked:
+                return self.stop(wrists, grip), False
             envelope.extend(carried)
         if self.route is None:
             candidates = [(goal,)] if not waypoints else [(*waypoints, goal)]
