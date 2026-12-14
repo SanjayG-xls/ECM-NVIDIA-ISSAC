@@ -1,0 +1,35 @@
+Wafer carry recovery: holding wafer and moving idle arm outward
+Wafer carry recovery: idle arm cleared, resuming carry
+.lid policy step 0: close_disk
+Grasp 1: wrist error 0.008 m, finger 1.580 rad, tab error None
+lid policy step 0: test_lift
+lid policy step 0: lift_disk
+...Extraction failed after attempt 3: alignment timeout: wrist error 0.075 m, base upright=True, tab error=None
+lid policy step 0: grasp_failed
+Extraction retry 1: alignment timeout: wrist error 0.059 m, base upright=True, tab error=None
+lid policy step 0: reset_disk_wrist
+........packing grip check: right gripper 1.703 rad
+Packing recovery: settling above tray at [0.739, -0.595, 1.153]
+..packing grip check: right gripper 1.703 rad
+packing grip check: right gripper 1.703 rad
+.Falling lid RGB: step=0 contrast=65.0 outline=62.0
+.Parking RGB: step=0 contrast=72.0 outline_rad=1.5184364492350666
+...Parking RGB: step=0 contrast=90.0 outline_rad=0.39269908169872414
+...Parking recovery exhausted: clear=False, angles=[0]
+lid policy step 0: park_failed
+.Parking recovery exhausted: clear=True, angles=[0, 0]
+lid policy step 0: park_failed
+Parking recovery: backing up for a fresh view, angles=[0]
+lid policy step 0: verify_parked_lid
+Lid verified upright with both wrists clear: [88, 88, 88, 88, 88, 88] degrees
+lid policy step 0: dock_for_disk
+...............Tail transition: stage=4 state=RETRACT phase=None
+Tail transition: stage=4 state=COMPLETE phase=None
+Tail transition: stage=5 state=None phase=None
+Tail transition: stage=6 state=None phase=None
+............Wipe x_neg: withdrawing after 0.023 m and 1.02 s of geometric contact
+.
+----------------------------------------------------------------------
+Ran 51 tests in 12.365s
+
+OK

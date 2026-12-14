@@ -1,0 +1,19 @@
+*
+!Dockerfile
+!docker/
+!docker/robofinals/
+!docker/robofinals/**
+!integration/
+!integration/**
+!stage4/
+!stage4/**
+!stage5/
+!stage5/**
+!stage6/
+!stage6/**
+!ECM Setup Procedure/
+!ECM Setup Procedure/examples/
+!ECM Setup Procedure/examples/policy_docker/
+!ECM Setup Procedure/examples/policy_docker/**
+**/__pycache__/
+**/tests/
