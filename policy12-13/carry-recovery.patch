@@ -1,0 +1,78 @@
+--- /dev/null
++++ b/galbot-submission/integration/tests/test_carry_resume.py
+@@ -0,0 +1,32 @@
++from unittest import TestCase
++from unittest.mock import patch
++
++import numpy as np
++
++from stage5.controller import WaferInstaller
++
++
++class CarryResumeTest(TestCase):
++    def test_one_checked_recovery_then_resume(self):
++        policy = WaferInstaller()
++        policy.phase = "carry"
++        policy.pick = policy.grasp = np.eye(4)
++        policy.held = True
++        right = np.eye(4)
++        command = np.zeros(19)
++        with patch("stage5.controller.frames", return_value=(np.eye(4), [np.eye(4), right], np.eye(4))), \
++             patch.object(policy.motion, "arms", return_value=command) as arms:
++            policy.motion.blocked = ("left_hand", "wafer")
++            policy.step({"gripper_pos": [0., 1.61]})
++            self.assertEqual(policy.phase, "clear_idle_arm")
++            self.assertIsNone(policy.failure)
++            np.testing.assert_array_equal(policy.recovery_wrist, right)
++            policy.motion.blocked = None
++            with patch("stage5.controller.near", return_value=True):
++                for _ in range(8):
++                    policy.step({"gripper_pos": [0., 1.61]})
++            self.assertEqual(policy.phase, "carry")
++            self.assertIsNotNone(arms.call_args.kwargs["payload"])
++            policy.motion.blocked = ("left_hand", "wafer")
++            policy.step({"gripper_pos": [0., 1.61]})
++            self.assertEqual(policy.phase, "hold")
+--- a/galbot-submission/stage5/controller.py
++++ b/galbot-submission/stage5/controller.py
+@@ -48,6 +48,9 @@
+         self.center = self.pick = self.seat = None
+         self.initial_lift = None
+         self.terminal = None
++        self.carry_retried = False
++        self.left_stow = INSTALL_LEFT_STOW
++        self.recovery_wrist = None
+         self.pickup_observations = deque(maxlen=7)
+         self.seat_observations = deque(maxlen=56)
+ 
+@@ -178,6 +181,12 @@
+                        and abs(error[2]) <= .045 and angular_error <= .20)
+             if self.count(near(right, goal, .024) or cleared, 8):
+                 self.change("carry")
++        elif phase == "clear_idle_arm":
++            target = inverse(root) @ self.recovery_wrist
++            speed = .002
++            if self.count(near(wrists[0], self.left_stow, .018), 8):
++                print("Wafer carry recovery: idle arm cleared, resuming carry", flush=True)
++                self.change("carry")
+         elif phase == "carry":
+             # Keep the disk forward of the idle arm during the lateral transfer.
+             goal = shift(self.pick, dx=-.07, dy=-.23, dz=.535)
+@@ -230,8 +239,16 @@
+                                      and np.linalg.norm(SEAT - after) <= .043)
+         payload = (self.grasp, PART_ENVELOPE) if self.held else None
+         support = SEAT_SUPPORTS if phase in ("lower", "unload") else ()
+-        command = self.motion.arms(obs, root, wrists, [INSTALL_LEFT_STOW, target], grip, self.scene,
++        command = self.motion.arms(obs, root, wrists, [self.left_stow, target], grip, self.scene,
+                                    speed=speed, payload=payload, payload_intended=support)
++        if (phase == "carry" and self.held and not self.carry_retried
++                and self.motion.blocked == ("left_hand", "wafer")):
++            self.carry_retried = True
++            self.recovery_wrist = right.copy()
++            self.left_stow = shift(INSTALL_LEFT_STOW, dy=.060)
++            self.change("clear_idle_arm")
++            print("Wafer carry recovery: holding wafer and moving idle arm outward", flush=True)
++            return command
+         return self.check(command)
+ 
+     def check(self, command):
