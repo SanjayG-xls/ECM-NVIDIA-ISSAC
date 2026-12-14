@@ -1,0 +1,161 @@
+--- a/stage6/left_push.py
++++ b/stage6/left_push.py
+@@ -11,18 +11,37 @@
+ from .vision import LID_TOP, lid_angle, lid_transform
+ 
+ 
+-PANEL_CONTACT = (("left_pad", "Chamber001_Lid001_Collider9"),)
+-PANEL_POINT = np.array([-.28, -.53, LID_TOP])
++PANEL_CONTACT = tuple(("left_pad", f"Chamber001_Lid001_Collider{n}")
++                      for n in (9, 1, 13, 23, 25))
++PANEL_POINT = np.array([-.332, -.550, LID_TOP])
++RELEASE_ANGLE = .14
+ # Leading vertex of the authored open left gripper's mesh_70_001,
+ # expressed in the wrist frame. The collision box corner overhangs it.
+ LEADING_TIP = np.array([-.27454179, -.06306643, -.00084651])
+ 
+ 
+-def panel_pose(angle, clearance):
++CONTACT_WRIST = OPEN_WRIST @ Rotation.from_euler("y", .22).as_matrix()
++
++
++def contact_geometry(angle, *, contact_point=PANEL_POINT, loaded=True):
++    # Slide the contact inward as the panel descends, clear of the handle mount.
++    toward_hinge = np.clip((1.12 - angle) / .27, 0., 1.)
++    toward_center = np.clip((.83 - angle) / .28, 0., 1.)
++    upright = np.clip((angle - 1.10) / .30, 0., 1.)
++    # Keep palm clearance at the side flange during the loaded upright push.
++    outward = .012 * upright if loaded else 0.
++    contact = contact_point + np.array([.047 * toward_center - outward, .092 * toward_hinge, 0.])
+     normal = np.array([0., np.sin(angle), np.cos(angle)])
+-    wrist = Rotation.from_euler("x", np.pi / 2 - angle).as_matrix() @ OPEN_WRIST
+-    contact = lid_transform(angle, PANEL_POINT) + clearance * normal
+-    return pose(contact - wrist @ LEADING_TIP, Rotation.from_matrix(wrist).as_quat())
++    rotation = Rotation.from_euler("x", np.pi / 2 - angle).as_matrix() @ CONTACT_WRIST
++    if loaded:
++        rotation = rotation @ Rotation.from_euler("xyz", [-.4 * upright, .2 * upright, 0.]).as_matrix()
++    return lid_transform(angle, contact), normal, rotation
++
++
++def panel_pose(angle, clearance):
++    contact, normal, rotation = contact_geometry(angle)
++    return pose(contact + clearance * normal - rotation @ LEADING_TIP,
++                Rotation.from_matrix(rotation).as_quat())
+ 
+ 
+ class LeftPushCloser(LeftSideCloser):
+@@ -48,7 +67,7 @@
+         self.angle = angle
+         wrist = root @ wrists[0]
+         scene = FlankScene(angle)
+-        normal = np.array([0., np.sin(angle), np.cos(angle)])
++        contact, normal, _ = contact_geometry(angle)
+         intended, speed = (), .004
+         lateral = 0.
+ 
+@@ -80,7 +99,7 @@
+                 if starting:
+                     lead = .0015 + min(.0050, max(0., self.age - 100) * .00002)
+                 else:
+-                    tip_gap = (points(wrist, LEADING_TIP) - lid_transform(angle, PANEL_POINT)) @ normal
++                    tip_gap = (points(wrist, LEADING_TIP) - contact) @ normal
+                     lead = np.clip(.7 * (tip_gap - .00045), -.0009, .00045)
+                     transverse = error - gap * normal
+                     # Near contact, large corrections along the panel also
+@@ -88,10 +107,10 @@
+                     limit = min(1., .0035 / max(np.linalg.norm(transverse), 1e-8))
+                     target[:3, 3] -= (1. - limit) * transverse
+                 target[:3, 3] += (max(gap, -lead) - gap) * normal
+-            delta_y = lid_transform(angle, PANEL_POINT)[1] - lid_transform(self.initial_angle, PANEL_POINT)[1]
++            delta_y = contact[1] - contact_geometry(self.initial_angle)[0][1]
+             lateral = np.clip(2.4 * (self.dock_y + .55 * delta_y - root[1, 3]), -.075, .075)
+-            if angle < .010:
+-                self.retreat = shift(wrist, dx=-.045, dz=.110)
++            if angle <= RELEASE_ANGLE:
++                self.retreat = shift(wrist, dx=-.045, dz=.120)
+                 self.change("retract")
+         else:
+             target, intended, speed = self.retreat, PANEL_CONTACT, .007
+--- a/stage6/guarded_push.py
++++ b/stage6/guarded_push.py
+@@ -8,33 +8,20 @@
+ from stage4.telemetry import Telemetry
+ from stage4.transit import RIGHT_CARRY
+ 
+-from .left_push import LEADING_TIP, PANEL_CONTACT as PANEL_FACE
+-from .left_side import DOCK, FlankScene, LeftSideCloser, OPEN_WRIST
+-from .vision import LID_TOP, lid_angle, lid_transform
++from .left_push import LEADING_TIP, PANEL_CONTACT, contact_geometry as panel_geometry
++from .left_side import DOCK, FlankScene, LeftSideCloser
++from .vision import LID_TOP, lid_angle
+ 
+ 
+ # Work near the free edge for a longer lever arm. The negative X flank
+ # keeps the rest of the open gripper out of the wafer cavity.
+ CONTACT_POINT = np.array([-.332, -.677, LID_TOP])
+-PANEL_CONTACT = (*PANEL_FACE, *(("left_pad", f"Chamber001_Lid001_Collider{n}") for n in (1, 13, 23, 25)))
+ CONTACT_LIMIT = Telemetry.COLLISION_FORCE_N
+ RIGHT_PARK = shift(RIGHT_CARRY, dx=-.06, dy=-.14, dz=.055)
+-CONTACT_WRIST = OPEN_WRIST @ Rotation.from_euler("y", .22).as_matrix()
+ 
+ 
+ def contact_geometry(angle, *, loaded=False):
+-    # Slide the contact inward as the panel descends, clear of the handle mount.
+-    toward_hinge = np.clip((1.12 - angle) / .27, 0., 1.)
+-    toward_center = np.clip((.83 - angle) / .28, 0., 1.)
+-    upright = np.clip((angle - 1.10) / .30, 0., 1.)
+-    # Keep palm clearance at the side flange during the loaded upright push.
+-    outward = .012 * upright if loaded else 0.
+-    contact = CONTACT_POINT + np.array([.047 * toward_center - outward, .092 * toward_hinge, 0.])
+-    normal = np.array([0., np.sin(angle), np.cos(angle)])
+-    rotation = Rotation.from_euler("x", np.pi / 2 - angle).as_matrix() @ CONTACT_WRIST
+-    if loaded:
+-        rotation = rotation @ Rotation.from_euler("xyz", [-.4 * upright, .2 * upright, 0.]).as_matrix()
+-    return lid_transform(angle, contact), normal, rotation
++    return panel_geometry(angle, contact_point=CONTACT_POINT, loaded=loaded)
+ 
+ 
+ class GuardedLeftPush(LeftSideCloser):
+--- a/integration/tests/test_left_side.py
++++ b/integration/tests/test_left_side.py
+@@ -10,7 +10,7 @@
+ from stage6.left_side import (
+     DOCK, GRASP_REACH, RAIL, RAIL_CONTACT, ROUTE, FlankScene, LeftSideCloser, handle_target, hinge_station_y,
+ )
+-from stage6.left_push import LEADING_TIP, PANEL_CONTACT, PANEL_POINT, panel_pose
++from stage6.left_push import LEADING_TIP, PANEL_CONTACT, RELEASE_ANGLE, contact_geometry, panel_pose
+ from stage6.vision import lid_transform
+ 
+ 
+@@ -100,7 +100,7 @@
+             stationary = tuple(name for name in scene.names if "_Lid" not in name)
+             self.assertIsNone(scene.payload_collision([wafer], PART_ENVELOPE, intended=stationary))
+ 
+-    def test_open_pad_follows_outer_panel_through_full_arc(self):
++    def test_open_pad_follows_outer_panel_to_release(self):
+         angle = np.pi / 2
+         base = station(*DOCK)
+         start = LEFT_STOW
+@@ -113,10 +113,10 @@
+                 allowed = PANEL_CONTACT if clearance < .01 else ()
+                 self.assertIsNone(FlankScene(angle).collision(base, arm_clouds(0, links, 1.), intended=allowed))
+             start = target
+-        initial = lid_transform(angle, PANEL_POINT)
++        initial, _, _ = contact_geometry(angle)
+         self.assertGreater(np.linalg.norm(panel_pose(angle, 0.)[:3, 3] - panel_pose(0., 0.)[:3, 3]), .30)
+-        for angle in np.linspace(np.pi / 2, 0., 33):
+-            contact = lid_transform(angle, PANEL_POINT)
++        for angle in np.linspace(np.pi / 2, RELEASE_ANGLE, 33):
++            contact, _, _ = contact_geometry(angle)
+             target = panel_pose(angle, 0.)
+             np.testing.assert_allclose(points(target, LEADING_TIP), contact)
+             base = station(DOCK[0], DOCK[1] + .55 * (contact[1] - initial[1]), DOCK[2])
+@@ -125,7 +125,7 @@
+             self.assertTrue(near(links[-1], goal, .018, .14))
+             envelope = [*body_clouds(self.obs), *arm_clouds(0, links, 1.),
+                         *arm_clouds(1, joints_and_links(self.obs, 1)[1], 1.)]
+-            self.assertIsNone(FlankScene(angle).collision(base, envelope, intended=PANEL_CONTACT))
++            self.assertIsNone(FlankScene(angle).collision(base, envelope, intended=PANEL_CONTACT), f"angle={angle}")
+ 
+     def test_jaw_stays_closed_as_arm_advances_along_hinge(self):
+         controller = LeftSideCloser(observe=lambda *_: np.pi / 2)

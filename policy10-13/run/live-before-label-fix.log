@@ -1,0 +1,89 @@
+17:50:09 UTC | sim 00:00.00 | wall 00:00.00 | Stage 1 | 00/13 | Official ECM seed 42 · merged Stage 6 Docker
+17:50:09 UTC | sim 00:00.00 | wall 00:00.00 | Stage 1 | 00/13 | episode started
+17:50:09 UTC | sim 00:01.30 | wall 00:00.00 | Stage 1 | 00/13 | Starting Isaac Sim | evaluator step 65
+17:50:20 UTC | sim 00:02.72 | wall 00:11.06 | Stage 1 | 00/13 | backing away to reacquire the panel
+17:50:24 UTC | sim 00:03.24 | wall 00:15.08 | Stage 1 | 00/13 | backing away to reacquire the panel | evaluator step 162
+17:50:28 UTC | sim 00:00.00 | wall 00:00.00 | Stage 1 | 00/13 | Official ECM seed 42 · merged Stage 6 Docker
+17:50:28 UTC | sim 00:00.00 | wall 00:31.78 | Stage 1 | 00/13 | episode started
+17:50:28 UTC | sim 00:03.80 | wall 00:31.78 | Stage 1 | 00/13 | backing away to reacquire the panel
+17:50:28 UTC | sim 00:03.80 | wall 00:31.78 | Stage 1 | 00/13 | backing away to reacquire the panel | evaluator step 190
+17:50:43 UTC | sim 00:05.74 | wall 00:46.88 | Stage 1 | 00/13 | backing away to reacquire the panel | evaluator step 287
+17:50:45 UTC | sim 00:06.00 | wall 00:48.89 | Stage 1 | 00/13 | dock
+17:50:53 UTC | sim 00:06.94 | wall 00:55.93 | Stage 1 | 00/13 | preposition
+17:50:58 UTC | sim 00:07.70 | wall 01:01.47 | Stage 1 | 00/13 | lead
+17:50:59 UTC | sim 00:07.76 | wall 01:01.97 | Stage 1 | 00/13 | lead | evaluator step 388
+17:51:01 UTC | sim 00:07.96 | wall 01:03.99 | Stage 1 | 01/13 | Evaluator award · 1a_lid_lifted_1cm
+17:51:07 UTC | sim 00:08.94 | wall 01:10.52 | Stage 1 | 01/13 | brace
+17:51:14 UTC | sim 00:09.76 | wall 01:17.05 | Stage 1 | 01/13 | brace | evaluator step 488
+17:51:17 UTC | sim 00:10.18 | wall 01:20.57 | Stage 1 | 01/13 | lift
+17:51:29 UTC | sim 00:11.74 | wall 01:32.18 | Stage 1 | 01/13 | lift | evaluator step 587
+17:51:35 UTC | sim 00:12.66 | wall 01:38.20 | Stage 1 | 01/13 | hold
+17:51:44 UTC | sim 00:14.04 | wall 01:47.25 | Stage 1 | 01/13 | seat lid hand
+17:51:44 UTC | sim 00:14.04 | wall 01:47.25 | Stage 1 | 01/13 | seat lid hand | evaluator step 702
+17:51:52 UTC | sim 00:15.18 | wall 01:55.31 | Stage 1 | 01/13 | push lid to stop
+17:51:59 UTC | sim 00:16.14 | wall 02:02.35 | Stage 1 | 01/13 | push lid to stop | evaluator step 807
+17:52:14 UTC | sim 00:18.44 | wall 02:17.44 | Stage 1 | 01/13 | push lid to stop | evaluator step 922
+17:52:19 UTC | sim 00:19.12 | wall 02:21.96 | Stage 1 | 02/13 | Evaluator award · 1b_lid_stable_open
+17:52:29 UTC | sim 00:20.74 | wall 02:32.52 | Stage 1 | 02/13 | push lid to stop | evaluator step 1037
+17:52:36 UTC | sim 00:21.72 | wall 02:39.06 | Stage 1 | 02/13 | release lid
+17:52:44 UTC | sim 00:22.98 | wall 02:47.61 | Stage 1 | 02/13 | release lid | evaluator step 1149
+17:52:59 UTC | sim 00:25.32 | wall 03:02.67 | Stage 1 | 02/13 | release lid | evaluator step 1266
+17:53:04 UTC | sim 00:26.02 | wall 03:07.21 | Stage 1 | 02/13 | verify parked lid
+17:53:10 UTC | sim 00:26.94 | wall 03:13.24 | Stage 2 | 02/13 | dock for disk
+17:53:14 UTC | sim 00:27.64 | wall 03:17.77 | Stage 2 | 02/13 | dock for disk | evaluator step 1382
+17:53:22 UTC | sim 00:28.92 | wall 03:25.82 | Stage 2 | 02/13 | above
+17:53:28 UTC | sim 00:29.76 | wall 03:31.36 | Stage 2 | 02/13 | align disk
+17:53:29 UTC | sim 00:30.00 | wall 03:32.88 | Stage 2 | 02/13 | align disk | evaluator step 1500
+17:53:31 UTC | sim 00:30.30 | wall 03:34.88 | Stage 2 | 02/13 | grasp
+17:53:36 UTC | sim 00:30.90 | wall 03:38.90 | Stage 2 | 02/13 | close disk
+17:53:39 UTC | sim 00:31.44 | wall 03:42.41 | Stage 2 | 02/13 | Grasp 1: wrist error 0.007 m, finger 1.581 rad, tab error 1.0
+17:53:39 UTC | sim 00:31.44 | wall 03:42.41 | Stage 2 | 02/13 | test lift
+17:53:41 UTC | sim 00:31.62 | wall 03:43.92 | Stage 2 | 03/13 | Evaluator award · 2_part_lifted_1cm
+17:53:43 UTC | sim 00:32.04 | wall 03:46.43 | Stage 2 | 03/13 | lift disk
+17:53:45 UTC | sim 00:32.28 | wall 03:47.93 | Stage 2 | 03/13 | lift disk | evaluator step 1614
+17:53:49 UTC | sim 00:32.88 | wall 03:51.95 | Stage 2 | 03/13 | withdraw
+17:54:00 UTC | sim 00:34.64 | wall 04:02.98 | Stage 2 | 03/13 | withdraw | evaluator step 1732
+17:54:03 UTC | sim 00:35.08 | wall 04:05.99 | Stage 2 | 03/13 | disk held
+17:54:06 UTC | sim 00:35.60 | wall 04:09.50 | Stage 2 | 03/13 | lift for tray
+17:54:08 UTC | sim 00:35.92 | wall 04:11.51 | Stage 3 | 03/13 | carry to box
+17:54:15 UTC | sim 00:36.94 | wall 04:18.05 | Stage 3 | 03/13 | carry to box | evaluator step 1847
+17:54:30 UTC | sim 00:39.20 | wall 04:33.12 | Stage 3 | 03/13 | carry to box | evaluator step 1960
+17:54:33 UTC | sim 00:39.68 | wall 04:36.14 | Stage 3 | 03/13 | above box
+17:54:45 UTC | sim 00:41.54 | wall 04:48.21 | Stage 3 | 03/13 | above box | evaluator step 2077
+17:54:50 UTC | sim 00:42.42 | wall 04:53.74 | Stage 3 | 03/13 | lower into box
+17:55:00 UTC | sim 00:43.92 | wall 05:03.29 | Stage 3 | 03/13 | lower into box | evaluator step 2196
+17:55:05 UTC | sim 00:44.78 | wall 05:08.81 | Stage 3 | 03/13 | release in box
+17:55:13 UTC | sim 00:45.94 | wall 05:16.84 | Stage 3 | 04/13 | Evaluator award · 3_part_in_box_stable
+17:55:15 UTC | sim 00:46.18 | wall 05:18.34 | Stage 3 | 04/13 | packing done
+17:55:15 UTC | sim 00:46.18 | wall 05:18.34 | Stage 3 | 04/13 | packing done | evaluator step 2309
+17:55:24 UTC | sim 00:47.74 | wall 05:27.88 | Stage 4 | 04/13 | 0
+17:55:25 UTC | sim 00:47.82 | wall 05:28.38 | Stage 4 | 04/13 | 0
+17:55:30 UTC | sim 00:48.64 | wall 05:33.42 | Stage 4 | 04/13 | 0 | evaluator step 2432
+17:55:45 UTC | sim 00:50.86 | wall 05:47.98 | Stage 4 | 04/13 | 0
+17:55:45 UTC | sim 00:50.94 | wall 05:48.49 | Stage 4 | 04/13 | 0 | evaluator step 2547
+17:55:50 UTC | sim 00:51.64 | wall 05:53.01 | Stage 4 | 04/13 | 0
+17:55:52 UTC | sim 00:52.02 | wall 05:55.51 | Stage 4 | 04/13 | 0
+17:55:54 UTC | sim 00:52.16 | wall 05:57.03 | Stage 4 | 05/13 | Evaluator award · 4a_sponge_picked_up
+17:55:56 UTC | sim 00:52.54 | wall 05:59.04 | Stage 4 | 05/13 | 0
+17:55:57 UTC | sim 00:52.70 | wall 06:00.04 | Stage 4 | 05/13 | 0
+17:56:00 UTC | sim 00:53.22 | wall 06:03.55 | Stage 4 | 05/13 | 0 | evaluator step 2661
+17:56:09 UTC | sim 00:54.54 | wall 06:12.59 | Stage 4 | 05/13 | 0
+17:56:11 UTC | sim 00:54.84 | wall 06:14.60 | Stage 4 | 05/13 | 0
+17:56:15 UTC | sim 00:55.42 | wall 06:18.61 | Stage 4 | 05/13 | 0 | evaluator step 2771
+17:56:30 UTC | sim 00:57.66 | wall 06:33.69 | Stage 4 | 05/13 | 0 | evaluator step 2883
+17:56:37 UTC | sim 00:58.70 | wall 06:40.76 | Stage 4 | 05/13 | 1
+17:56:45 UTC | sim 00:59.88 | wall 06:48.81 | Stage 4 | 05/13 | 1 | evaluator step 2994
+17:57:00 UTC | sim 01:02.10 | wall 07:03.88 | Stage 4 | 05/13 | 1 | evaluator step 3105
+17:57:16 UTC | sim 01:04.06 | wall 07:18.96 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:57:31 UTC | sim 01:04.06 | wall 07:34.01 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:57:46 UTC | sim 01:04.06 | wall 07:49.03 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:58:01 UTC | sim 01:04.06 | wall 08:04.05 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:58:16 UTC | sim 01:04.06 | wall 08:19.08 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:58:31 UTC | sim 01:04.06 | wall 08:34.11 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:58:46 UTC | sim 01:04.06 | wall 08:49.14 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:59:01 UTC | sim 01:04.06 | wall 09:04.15 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:59:16 UTC | sim 01:04.06 | wall 09:19.18 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:59:31 UTC | sim 01:04.06 | wall 09:34.21 | Stage 4 | 05/13 | 1 | evaluator step 3203
+17:59:46 UTC | sim 01:04.06 | wall 09:49.23 | Stage 4 | 05/13 | 1 | evaluator step 3203
+18:00:01 UTC | sim 01:04.06 | wall 10:04.27 | Stage 4 | 05/13 | 1 | evaluator step 3203
+18:00:16 UTC | sim 01:04.86 | wall 10:19.31 | Stage 4 | 05/13 | 1 | evaluator step 3243

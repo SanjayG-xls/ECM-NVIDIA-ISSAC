@@ -1,0 +1,195 @@
+lid policy step 136: backing away to reacquire the panel
+front estimate at arm start: [-0.532, -0.602, 1.08]
+lid policy step 299: dock
+lid policy step 346: preposition
+lid policy step 385: lead
+lid policy step 447: brace
+lid policy step 507: lift
+lid policy step 632: hold
+lid policy step 702: seat_lid_hand
+lid policy step 758: push_lid_to_stop
+Parking trace: tick=774 phase=push_lid_to_stop age=16 base=[-0.6565, -0.799, 0.0575] measured=[[-0.1977, -0.4764, 0.4267], [0.4094, -0.5679, 0.4137]] target=[[-0.162, -0.462, 0.419], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=790 phase=push_lid_to_stop age=32 base=[-0.6557, -0.7847, 0.0568] measured=[[-0.1802, -0.459, 0.4261], [0.4114, -0.5761, 0.322]] target=[[-0.162, -0.462, 0.419], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=806 phase=push_lid_to_stop age=48 base=[-0.6532, -0.7732, 0.056] measured=[[-0.1725, -0.4552, 0.4252], [0.4139, -0.5917, 0.2141]] target=[[-0.1616, -0.4542, 0.4184], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=822 phase=push_lid_to_stop age=64 base=[-0.6502, -0.7654, 0.0554] measured=[[-0.1693, -0.4345, 0.4259], [0.4126, -0.5996, 0.1576]] target=[[-0.1597, -0.4125, 0.415], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=838 phase=push_lid_to_stop age=80 base=[-0.6463, -0.7605, 0.0547] measured=[[-0.1681, -0.4008, 0.4254], [0.4109, -0.6023, 0.1406]] target=[[-0.1577, -0.3709, 0.4117], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=854 phase=push_lid_to_stop age=96 base=[-0.6427, -0.7577, 0.0541] measured=[[-0.165, -0.3601, 0.4216], [0.4101, -0.6028, 0.1353]] target=[[-0.1558, -0.3292, 0.4084], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=870 phase=push_lid_to_stop age=112 base=[-0.6392, -0.7556, 0.0535] measured=[[-0.1642, -0.3228, 0.4154], [0.41, -0.6033, 0.1336]] target=[[-0.1545, -0.3031, 0.4036], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=886 phase=push_lid_to_stop age=128 base=[-0.6357, -0.7536, 0.0529] measured=[[-0.1632, -0.3016, 0.414], [0.4103, -0.6044, 0.1331]] target=[[-0.1536, -0.2879, 0.3978], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=902 phase=push_lid_to_stop age=144 base=[-0.6327, -0.7521, 0.0525] measured=[[-0.1611, -0.2853, 0.4161], [0.4107, -0.6052, 0.1328]] target=[[-0.1522, -0.2748, 0.393], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=918 phase=push_lid_to_stop age=160 base=[-0.6298, -0.7511, 0.052] measured=[[-0.1585, -0.2742, 0.4197], [0.4108, -0.6059, 0.1329]] target=[[-0.1499, -0.2655, 0.3903], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=934 phase=push_lid_to_stop age=176 base=[-0.6269, -0.7504, 0.0515] measured=[[-0.156, -0.2649, 0.4237], [0.4108, -0.6058, 0.1328]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=950 phase=push_lid_to_stop age=192 base=[-0.6241, -0.7499, 0.051] measured=[[-0.1547, -0.261, 0.4256], [0.4107, -0.6057, 0.1327]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=966 phase=push_lid_to_stop age=208 base=[-0.6212, -0.7495, 0.0505] measured=[[-0.1543, -0.2602, 0.4261], [0.4106, -0.6058, 0.1327]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=982 phase=push_lid_to_stop age=224 base=[-0.6183, -0.7492, 0.05] measured=[[-0.1532, -0.2596, 0.4247], [0.4105, -0.6056, 0.1328]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=998 phase=push_lid_to_stop age=240 base=[-0.6155, -0.7489, 0.0496] measured=[[-0.1517, -0.2594, 0.422], [0.4105, -0.6058, 0.1328]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=1014 phase=push_lid_to_stop age=256 base=[-0.6127, -0.7485, 0.0491] measured=[[-0.1513, -0.2596, 0.4211], [0.4104, -0.6057, 0.1327]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=1030 phase=push_lid_to_stop age=272 base=[-0.6096, -0.7484, 0.0485] measured=[[-0.1509, -0.2598, 0.4196], [0.4103, -0.6059, 0.1328]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=1046 phase=push_lid_to_stop age=288 base=[-0.6067, -0.7481, 0.048] measured=[[-0.1508, -0.2597, 0.4194], [0.4103, -0.6058, 0.1327]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=1062 phase=push_lid_to_stop age=304 base=[-0.6036, -0.7481, 0.0475] measured=[[-0.1505, -0.2598, 0.4183], [0.4103, -0.6058, 0.1327]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Parking trace: tick=1078 phase=push_lid_to_stop age=320 base=[-0.6007, -0.7479, 0.047] measured=[[-0.1508, -0.2599, 0.4181], [0.4102, -0.6058, 0.1326]] target=[[-0.148, -0.258, 0.388], [0.412, -0.604, 0.14]] clear=False
+Full extension commanded. Checking lid after the wrists clear the view.
+lid policy step 1086: release_lid
+Parking trace: tick=1102 phase=release_lid age=16 base=[-0.5975, -0.7469, 0.0462] measured=[[-0.1501, -0.3314, 0.4202], [0.4082, -0.6865, 0.1497]] target=[[-0.1505, -0.46, 0.4623], [0.4102, -0.8059, 0.1777]] clear=False
+Both wrists retracted from the lid at step 1112
+Parking trace: tick=1118 phase=release_lid age=32 base=[-0.5943, -0.7585, 0.0457] measured=[[-0.1553, -0.4476, 0.4367], [0.4111, -0.7993, 0.1715]] target=[[-0.283, -0.7223, 0.2082], [0.43, -0.94, 0.2]] clear=False
+Parking trace: tick=1134 phase=release_lid age=48 base=[-0.5686, -0.8739, 0.0454] measured=[[-0.1864, -0.6789, 0.3613], [0.4346, -0.97, 0.1915]] target=[[-0.2691, -0.8395, 0.2068], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1150 phase=release_lid age=64 base=[-0.5382, -1.0208, 0.044] measured=[[-0.2253, -0.9329, 0.2561], [0.442, -1.0341, 0.1996]] target=[[-0.2522, -0.9858, 0.2038], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1166 phase=release_lid age=80 base=[-0.5195, -1.1051, 0.0425] measured=[[-0.2421, -1.041, 0.2161], [0.4379, -1.0102, 0.1999]] target=[[-0.2432, -1.0699, 0.2011], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1182 phase=release_lid age=96 base=[-0.5119, -1.1157, 0.0416] measured=[[-0.249, -1.056, 0.201], [0.4315, -0.9569, 0.195]] target=[[-0.2427, -1.0797, 0.1988], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1198 phase=release_lid age=112 base=[-0.5076, -1.1037, 0.0402] measured=[[-0.255, -1.0474, 0.1947], [0.4292, -0.9399, 0.1916]] target=[[-0.2439, -1.068, 0.1964], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1214 phase=release_lid age=128 base=[-0.5022, -1.0971, 0.0393] measured=[[-0.2592, -1.043, 0.1908], [0.4277, -0.938, 0.1916]] target=[[-0.2461, -1.0602, 0.1938], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1230 phase=release_lid age=144 base=[-0.4959, -1.0957, 0.0384] measured=[[-0.2615, -1.0401, 0.1875], [0.4281, -0.938, 0.1909]] target=[[-0.2475, -1.0589, 0.1916], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1246 phase=release_lid age=160 base=[-0.4903, -1.0958, 0.0377] measured=[[-0.2636, -1.0419, 0.185], [0.4285, -0.9408, 0.1909]] target=[[-0.2484, -1.0594, 0.1895], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1262 phase=release_lid age=176 base=[-0.4844, -1.0963, 0.0368] measured=[[-0.2651, -1.0419, 0.1823], [0.4286, -0.9409, 0.1909]] target=[[-0.2495, -1.0596, 0.1871], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1278 phase=release_lid age=192 base=[-0.4782, -1.0966, 0.0358] measured=[[-0.2669, -1.0426, 0.1795], [0.4285, -0.9411, 0.1911]] target=[[-0.2509, -1.0601, 0.1846], [0.43, -0.94, 0.2]] clear=True
+Parking trace: tick=1294 phase=release_lid age=208 base=[-0.4718, -1.0965, 0.0348] measured=[[-0.2685, -1.0428, 0.1767], [0.4285, -0.9409, 0.1912]] target=[[-0.2523, -1.0604, 0.1819], [0.43, -0.94, 0.2]] clear=True
+lid policy step 1298: verify_parked_lid
+Parking RGB: step=1306 contrast=80 outline_rad=1.5427463923878448
+Parking trace: tick=1314 phase=verify_parked_lid age=16 base=[-0.4643, -1.0953, 0.0334] measured=[[-0.2713, -1.0423, 0.173], [0.4282, -0.9403, 0.1913]] target=[[-0.2547, -1.0602, 0.1785], [0.43, -0.94, 0.2]] clear=True
+Parking RGB: step=1314 contrast=74 outline_rad=1.5427463923878448
+Parking RGB: step=1322 contrast=74 outline_rad=1.5427463923878448
+Parking trace: tick=1330 phase=verify_parked_lid age=32 base=[-0.4593, -1.0944, 0.0326] measured=[[-0.2725, -1.0436, 0.1707], [0.4289, -0.9417, 0.1918]] target=[[-0.2559, -1.0598, 0.1762], [0.43, -0.94, 0.2]] clear=True
+Parking RGB: step=1330 contrast=80 outline_rad=1.5427463923878448
+Parking RGB: step=1338 contrast=80 outline_rad=1.5427463923878448
+Parking trace: tick=1346 phase=verify_parked_lid age=48 base=[-0.4575, -1.0956, 0.0324] measured=[[-0.2688, -1.0461, 0.1709], [0.4314, -0.9454, 0.1913]] target=[[-0.253, -1.0614, 0.1763], [0.43, -0.94, 0.2]] clear=True
+Parking RGB: step=1346 contrast=76 outline_rad=1.5427463923878448
+Lid verified upright with both wrists clear: [80, 88.39285714285714, 88.39285714285714, 80, 80, 76] degrees
+lid policy step 1346: dock_for_disk
+Extraction pose: step=1362 phase=dock_for_disk age=16 base=[-0.4429, -1.0592, 0.0323] up=[-0.0009, -0.0001, 1.0] target=[0.6574, -0.3623, 1.2791] wrist=[0.3079, -0.3884, 1.2821] tab_x=None
+Extraction pose: step=1378 phase=dock_for_disk age=32 base=[-0.4221, -0.9895, 0.0323] up=[-0.0014, -0.0007, 1.0] target=[0.5559, -0.3904, 1.2786] wrist=[0.4057, -0.3827, 1.2752] tab_x=None
+Extraction pose: step=1394 phase=dock_for_disk age=48 base=[-0.4024, -0.9167, 0.0323] up=[0.0003, -0.0014, 1.0] target=[0.4681, -0.3826, 1.2787] wrist=[0.475, -0.3835, 1.2699] tab_x=None
+Extraction pose: step=1410 phase=dock_for_disk age=64 base=[-0.3824, -0.8464, 0.0325] up=[0.0003, -0.0, 1.0] target=[0.3973, -0.3514, 1.2793] wrist=[0.4379, -0.3672, 1.2705] tab_x=None
+Extraction pose: step=1426 phase=dock_for_disk age=80 base=[-0.3624, -0.7812, 0.0323] up=[-0.0001, -0.0011, 1.0] target=[0.3292, -0.305, 1.2789] wrist=[0.3806, -0.3398, 1.2696] tab_x=None
+Extraction pose: step=1442 phase=dock_for_disk age=96 base=[-0.3534, -0.7437, 0.0323] up=[0.0, -0.0009, 1.0] target=[0.2948, -0.2855, 1.2792] wrist=[0.326, -0.3045, 1.27] tab_x=None
+lid policy step 1446: above
+Extraction pose: step=1462 phase=above age=16 base=[-0.3551, -0.7347, 0.0325] up=[-0.0008, 0.0006, 1.0] target=[0.4874, -0.2573, 1.3594] wrist=[0.3429, -0.2825, 1.2906] tab_x=None
+Extraction pose: step=1478 phase=above age=32 base=[-0.3564, -0.7337, 0.0322] up=[0.0002, 0.0011, 1.0] target=[0.488, -0.2524, 1.3601] wrist=[0.4269, -0.2665, 1.3267] tab_x=None
+lid policy step 1486: align_disk
+Extraction pose: step=1502 phase=align_disk age=16 base=[-0.3563, -0.7335, 0.0322] up=[0.0001, 0.0011, 1.0] target=[0.4875, -0.1484, 1.2781] wrist=[0.4811, -0.2194, 1.321] tab_x=None
+lid policy step 1512: grasp
+Extraction pose: step=1528 phase=grasp age=16 base=[-0.3559, -0.7334, 0.0322] up=[-0.0001, 0.001, 1.0] target=[0.4899, -0.1276, 1.164] wrist=[0.4897, -0.1522, 1.2342] tab_x=None
+Extraction pose: step=1544 phase=grasp age=32 base=[-0.3557, -0.7335, 0.0322] up=[-0.0002, 0.001, 1.0] target=[0.49, -0.1278, 1.164] wrist=[0.4908, -0.137, 1.1797] tab_x=87.0
+lid policy step 1544: close_disk
+Extraction pose: step=1560 phase=close_disk age=16 base=[-0.3559, -0.7334, 0.0322] up=[-0.0001, 0.001, 1.0] target=[0.4899, -0.1272, 1.1641] wrist=[0.4849, -0.1277, 1.1684] tab_x=135.0
+Grasp 1: wrist error 0.007 m, finger 1.581 rad, tab error 1.0
+lid policy step 1570: test_lift
+lid policy step 1600: lift_disk
+lid policy step 1644: withdraw
+lid policy step 1752: disk_held
+lid policy step 1777: lift_for_tray
+lid policy step 1797: carry_to_box
+lid policy step 1981: above_box
+lid policy step 2120: lower_into_box
+lid policy step 2238: release_in_box
+lid policy step 2308: packing_done
+Tail transition: stage=4 state=LOCALIZE_SPONGE phase=0
+Tail transition: stage=4 state=APPROACH_SPONGE phase=0
+Tail transition: stage=4 state=ALIGN_GRIPPER phase=0
+Tail transition: stage=4 state=GRASP_SPONGE phase=0
+Tail transition: stage=4 state=LIFT_SPONGE phase=0
+Tail transition: stage=4 state=VERIFY_GRASP phase=0
+Tail transition: stage=4 state=STOW_LEFT_ARM phase=0
+Tail transition: stage=4 state=VERIFY_LEFT_STOW phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=1
+Tail transition: stage=4 state=VERIFY_CARRY_CLEARANCE phase=0
+Tail transition: stage=4 state=RETRACT_TO_CLEAR_CORRIDOR phase=0
+Tail transition: stage=4 state=TRANSIT_TO_CHAMBER phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=1
+Tail transition: stage=4 state=VERIFY_ABOVE_RIM_POSE phase=0
+Tail transition: stage=4 state=CROSS_RIM phase=0
+Tail transition: stage=4 state=WIPE_X_POS phase=0
+Tail transition: stage=4 state=WIPE_X_POS phase=1
+Tail transition: stage=4 state=WIPE_X_POS phase=2
+Tail transition: stage=4 state=WIPE_X_POS phase=3
+Tail transition: stage=4 state=STOW_LEFT_ARM phase=0
+Tail transition: stage=4 state=VERIFY_LEFT_STOW phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=1
+Tail transition: stage=4 state=VERIFY_CARRY_CLEARANCE phase=0
+Tail transition: stage=4 state=RETRACT_TO_CLEAR_CORRIDOR phase=0
+Tail transition: stage=4 state=TRANSIT_TO_CHAMBER phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=1
+Tail transition: stage=4 state=VERIFY_ABOVE_RIM_POSE phase=0
+Tail transition: stage=4 state=CROSS_RIM phase=0
+Tail transition: stage=4 state=WIPE_FLOOR phase=0
+Tail transition: stage=4 state=WIPE_FLOOR phase=1
+Tail transition: stage=4 state=WIPE_FLOOR phase=2
+Tail transition: stage=4 state=WIPE_FLOOR phase=3
+Tail transition: stage=4 state=STOW_LEFT_ARM phase=0
+Tail transition: stage=4 state=VERIFY_LEFT_STOW phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=1
+Tail transition: stage=4 state=VERIFY_CARRY_CLEARANCE phase=0
+Tail transition: stage=4 state=RETRACT_TO_CLEAR_CORRIDOR phase=0
+Tail transition: stage=4 state=TRANSIT_TO_CHAMBER phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=1
+Tail transition: stage=4 state=VERIFY_ABOVE_RIM_POSE phase=0
+Tail transition: stage=4 state=CROSS_RIM phase=0
+Tail transition: stage=4 state=WIPE_X_NEG phase=0
+Tail transition: stage=4 state=WIPE_X_NEG phase=1
+Wipe trace: face=x_neg age=200 tracked=73 travel_m=0.0000 contact_ticks=0
+Tail transition: stage=4 state=WIPE_X_NEG phase=2
+Tail transition: stage=4 state=WIPE_X_NEG phase=3
+Tail transition: stage=4 state=STOW_LEFT_ARM phase=0
+Tail transition: stage=4 state=VERIFY_LEFT_STOW phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=1
+Tail transition: stage=4 state=VERIFY_CARRY_CLEARANCE phase=0
+Tail transition: stage=4 state=RETRACT_TO_CLEAR_CORRIDOR phase=0
+Tail transition: stage=4 state=TRANSIT_TO_CHAMBER phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=1
+Tail transition: stage=4 state=VERIFY_ABOVE_RIM_POSE phase=0
+Tail transition: stage=4 state=CROSS_RIM phase=0
+Tail transition: stage=4 state=WIPE_Y_NEG phase=0
+Tail transition: stage=4 state=WIPE_Y_NEG phase=1
+Wipe trace: face=y_neg age=200 tracked=73 travel_m=0.0000 contact_ticks=0
+Tail transition: stage=4 state=WIPE_Y_NEG phase=2
+Tail transition: stage=4 state=WIPE_Y_NEG phase=3
+Tail transition: stage=4 state=STOW_LEFT_ARM phase=0
+Tail transition: stage=4 state=VERIFY_LEFT_STOW phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=0
+Tail transition: stage=4 state=ESTABLISH_RIGHT_CARRY_POSE phase=1
+Tail transition: stage=4 state=VERIFY_CARRY_CLEARANCE phase=0
+Tail transition: stage=4 state=RETRACT_TO_CLEAR_CORRIDOR phase=0
+Tail transition: stage=4 state=TRANSIT_TO_CHAMBER phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=0
+Tail transition: stage=4 state=DOCK_AT_WIPE_STATION phase=1
+Tail transition: stage=4 state=VERIFY_ABOVE_RIM_POSE phase=0
+Tail transition: stage=4 state=CROSS_RIM phase=0
+Tail transition: stage=4 state=WIPE_Y_POS phase=0
+Tail transition: stage=4 state=WIPE_Y_POS phase=1
+Wipe trace: face=y_pos age=200 tracked=45 travel_m=0.0000 contact_ticks=0
+Tail transition: stage=4 state=WIPE_Y_POS phase=2
+Tail transition: stage=4 state=RECOVERY phase=0
+Policy hold after failure: held-tool swept-volume check failed
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/app/integration/docker_policy.py", line 57, in <module>
+    serve(BatchedPolicy)
+  File "/app/examples/policy_docker/example_policy.py", line 57, in main
+    transition = client.step(request, timeout=300 * 60)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/robofinals/distributed/grpc_policy.py", line 334, in step
+    return self._invoke(self._step, request, timeout=timeout, step=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/robofinals/distributed/grpc_policy.py", line 317, in _invoke
+    return call(request, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/grpc/_channel.py", line 1168, in __call__
+    return _end_unary_response_blocking(state, call, False, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/grpc/_channel.py", line 999, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.CANCELLED
+	details = "request cancelled"
+	debug_error_string = "CANCELLED:request cancelled"
+>

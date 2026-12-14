@@ -1,0 +1,253 @@
+18:00:18 UTC | sim 00:00.00 | wall 00:00.00 | Stage 1 | 00/13 | Official ECM seed 42 · merged Stage 6 Docker
+18:00:18 UTC | sim 00:00.00 | wall 10:21.02 | Stage 1 | 00/13 | episode started
+18:00:18 UTC | sim 00:07.96 | wall 10:21.03 | Stage 1 | 01/13 | Evaluator award · 1a_lid_lifted_1cm
+18:00:18 UTC | sim 00:19.12 | wall 10:21.03 | Stage 1 | 02/13 | Evaluator award · 1b_lid_stable_open
+18:00:18 UTC | sim 00:31.62 | wall 10:21.04 | Stage 1 | 03/13 | Evaluator award · 2_part_lifted_1cm
+18:00:18 UTC | sim 00:45.94 | wall 10:21.05 | Stage 1 | 04/13 | Evaluator award · 3_part_in_box_stable
+18:00:18 UTC | sim 00:52.16 | wall 10:21.05 | Stage 1 | 05/13 | Evaluator award · 4a_sponge_picked_up
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | backing away to reacquire the panel
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | dock
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | preposition
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | lead
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | brace
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | lift
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | hold
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | seat lid hand
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | push lid to stop
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | release lid
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 1 | 05/13 | verify parked lid
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | dock for disk
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | above
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | align disk
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | grasp
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | close disk
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | Grasp 1: wrist error 0.007 m, finger 1.581 rad, tab error 1.0
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | test lift
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | lift disk
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | withdraw
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | disk held
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 2 | 05/13 | lift for tray
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 3 | 05/13 | carry to box
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 3 | 05/13 | above box
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 3 | 05/13 | lower into box
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 3 | 05/13 | release in box
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 3 | 05/13 | packing done
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | localize sponge
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | approach sponge
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | align gripper
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | grasp sponge
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | lift sponge
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | verify grasp
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | stow left arm
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | verify left stow
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | establish right carry pose
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | establish right carry pose
+18:00:18 UTC | sim 01:05.06 | wall 10:21.06 | Stage 4 | 05/13 | establish right carry pose | evaluator step 3253
+18:00:33 UTC | sim 01:06.90 | wall 10:36.12 | Stage 4 | 05/13 | establish right carry pose | evaluator step 3345
+18:00:42 UTC | sim 01:08.10 | wall 10:45.17 | Stage 4 | 05/13 | verify carry clearance
+18:00:44 UTC | sim 01:08.36 | wall 10:47.18 | Stage 4 | 05/13 | retract to clear corridor
+18:00:48 UTC | sim 01:08.86 | wall 10:51.20 | Stage 4 | 05/13 | retract to clear corridor | evaluator step 3443
+18:01:03 UTC | sim 01:10.86 | wall 11:06.28 | Stage 4 | 05/13 | retract to clear corridor | evaluator step 3543
+18:01:09 UTC | sim 01:11.72 | wall 11:12.82 | Stage 4 | 05/13 | transit to chamber
+18:01:18 UTC | sim 01:12.60 | wall 11:21.36 | Stage 4 | 05/13 | transit to chamber | evaluator step 3630
+18:01:33 UTC | sim 01:14.38 | wall 11:36.44 | Stage 4 | 05/13 | transit to chamber | evaluator step 3719
+18:01:48 UTC | sim 01:16.22 | wall 11:51.52 | Stage 4 | 05/13 | transit to chamber | evaluator step 3811
+18:02:03 UTC | sim 01:18.14 | wall 12:06.61 | Stage 4 | 05/13 | transit to chamber | evaluator step 3907
+18:02:18 UTC | sim 01:20.34 | wall 12:21.71 | Stage 4 | 05/13 | transit to chamber | evaluator step 4017
+18:02:33 UTC | sim 01:22.60 | wall 12:36.79 | Stage 4 | 05/13 | transit to chamber | evaluator step 4130
+18:02:39 UTC | sim 01:23.42 | wall 12:42.32 | Stage 4 | 05/13 | dock at wipe station
+18:02:48 UTC | sim 01:24.78 | wall 12:51.87 | Stage 4 | 05/13 | dock at wipe station | evaluator step 4239
+18:03:04 UTC | sim 01:26.92 | wall 13:06.94 | Stage 4 | 05/13 | dock at wipe station | evaluator step 4346
+18:03:19 UTC | sim 01:29.06 | wall 13:22.00 | Stage 4 | 05/13 | dock at wipe station | evaluator step 4453
+18:03:25 UTC | sim 01:29.94 | wall 13:28.02 | Stage 4 | 05/13 | dock at wipe station
+18:03:34 UTC | sim 01:31.22 | wall 13:37.07 | Stage 4 | 05/13 | dock at wipe station | evaluator step 4561
+18:03:49 UTC | sim 01:33.52 | wall 13:52.14 | Stage 4 | 05/13 | dock at wipe station | evaluator step 4676
+18:03:51 UTC | sim 01:33.90 | wall 13:54.65 | Stage 4 | 05/13 | verify above rim pose
+18:04:04 UTC | sim 01:35.72 | wall 14:07.20 | Stage 4 | 05/13 | verify above rim pose | evaluator step 4786
+18:04:19 UTC | sim 01:37.94 | wall 14:22.27 | Stage 4 | 05/13 | verify above rim pose | evaluator step 4897
+18:04:34 UTC | sim 01:40.16 | wall 14:37.34 | Stage 4 | 05/13 | verify above rim pose | evaluator step 5008
+18:04:49 UTC | sim 01:42.38 | wall 14:52.42 | Stage 4 | 05/13 | verify above rim pose | evaluator step 5119
+18:05:04 UTC | sim 01:44.58 | wall 15:07.51 | Stage 4 | 05/13 | verify above rim pose | evaluator step 5229
+18:05:19 UTC | sim 01:46.82 | wall 15:22.58 | Stage 4 | 05/13 | verify above rim pose | evaluator step 5341
+18:05:34 UTC | sim 01:49.02 | wall 15:37.65 | Stage 4 | 05/13 | verify above rim pose | evaluator step 5451
+18:05:49 UTC | sim 01:51.26 | wall 15:52.72 | Stage 4 | 05/13 | verify above rim pose | evaluator step 5563
+18:05:58 UTC | sim 01:52.56 | wall 16:01.75 | Stage 4 | 05/13 | cross rim
+18:06:04 UTC | sim 01:53.44 | wall 16:07.78 | Stage 4 | 05/13 | cross rim | evaluator step 5672
+18:06:14 UTC | sim 01:54.82 | wall 16:17.35 | Stage 4 | 05/13 | wipe x pos
+18:06:19 UTC | sim 01:55.62 | wall 16:22.87 | Stage 4 | 05/13 | wipe x pos | evaluator step 5781
+18:06:20 UTC | sim 01:55.68 | wall 16:23.37 | Stage 4 | 05/13 | wipe x pos
+18:06:22 UTC | sim 01:56.00 | wall 16:25.88 | Stage 4 | 06/13 | Evaluator award · 4b_wipe_wall_x_pos
+18:06:26 UTC | sim 01:56.50 | wall 16:28.91 | Stage 4 | 06/13 | wipe x pos
+18:06:30 UTC | sim 01:57.16 | wall 16:33.42 | Stage 4 | 06/13 | wipe x pos
+18:06:35 UTC | sim 01:57.82 | wall 16:37.93 | Stage 4 | 06/13 | wipe x pos | evaluator step 5891
+18:06:42 UTC | sim 01:58.96 | wall 16:45.46 | Stage 4 | 06/13 | stow left arm
+18:06:43 UTC | sim 01:59.02 | wall 16:45.96 | Stage 4 | 06/13 | verify left stow
+18:06:44 UTC | sim 01:59.24 | wall 16:47.47 | Stage 4 | 06/13 | establish right carry pose
+18:06:45 UTC | sim 01:59.38 | wall 16:48.48 | Stage 4 | 06/13 | establish right carry pose
+18:06:50 UTC | sim 02:00.04 | wall 16:52.99 | Stage 4 | 06/13 | establish right carry pose | evaluator step 6002
+18:07:05 UTC | sim 02:02.24 | wall 17:08.08 | Stage 4 | 06/13 | establish right carry pose | evaluator step 6112
+18:07:20 UTC | sim 02:04.44 | wall 17:23.15 | Stage 4 | 06/13 | establish right carry pose | evaluator step 6222
+18:07:24 UTC | sim 02:05.08 | wall 17:27.66 | Stage 4 | 06/13 | verify carry clearance
+18:07:26 UTC | sim 02:05.32 | wall 17:29.67 | Stage 4 | 06/13 | retract to clear corridor
+18:07:35 UTC | sim 02:06.54 | wall 17:38.20 | Stage 4 | 06/13 | retract to clear corridor | evaluator step 6327
+18:07:50 UTC | sim 02:08.90 | wall 17:53.34 | Stage 4 | 06/13 | retract to clear corridor | evaluator step 6445
+18:07:52 UTC | sim 02:09.28 | wall 17:55.85 | Stage 4 | 06/13 | transit to chamber
+18:08:05 UTC | sim 02:11.22 | wall 18:08.40 | Stage 4 | 06/13 | transit to chamber | evaluator step 6561
+18:08:06 UTC | sim 02:11.30 | wall 18:08.90 | Stage 4 | 06/13 | dock at wipe station
+18:08:15 UTC | sim 02:12.60 | wall 18:17.97 | Stage 4 | 06/13 | dock at wipe station
+18:08:20 UTC | sim 02:13.38 | wall 18:23.48 | Stage 4 | 06/13 | dock at wipe station | evaluator step 6669
+18:08:35 UTC | sim 02:15.62 | wall 18:38.60 | Stage 4 | 06/13 | dock at wipe station | evaluator step 6781
+18:08:43 UTC | sim 02:16.82 | wall 18:46.64 | Stage 4 | 06/13 | verify above rim pose
+18:08:50 UTC | sim 02:17.86 | wall 18:53.65 | Stage 4 | 06/13 | verify above rim pose | evaluator step 6893
+18:09:05 UTC | sim 02:20.06 | wall 19:08.72 | Stage 4 | 06/13 | verify above rim pose | evaluator step 7003
+18:09:20 UTC | sim 02:22.30 | wall 19:23.81 | Stage 4 | 06/13 | verify above rim pose | evaluator step 7115
+18:09:33 UTC | sim 02:24.20 | wall 19:36.87 | Stage 4 | 06/13 | cross rim
+18:09:35 UTC | sim 02:24.50 | wall 19:38.87 | Stage 4 | 06/13 | cross rim | evaluator step 7225
+18:09:48 UTC | sim 02:26.38 | wall 19:51.44 | Stage 4 | 06/13 | wipe floor
+18:09:51 UTC | sim 02:26.74 | wall 19:53.95 | Stage 4 | 06/13 | wipe floor | evaluator step 7337
+18:09:53 UTC | sim 02:27.06 | wall 19:55.96 | Stage 4 | 06/13 | wipe floor
+18:09:56 UTC | sim 02:27.42 | wall 19:58.97 | Stage 4 | 07/13 | Evaluator award · 4b_wipe_floor
+18:09:59 UTC | sim 02:27.94 | wall 20:01.98 | Stage 4 | 07/13 | wipe floor
+18:10:03 UTC | sim 02:28.62 | wall 20:06.50 | Stage 4 | 07/13 | wipe floor
+18:10:06 UTC | sim 02:28.98 | wall 20:09.01 | Stage 4 | 07/13 | wipe floor | evaluator step 7449
+18:10:19 UTC | sim 02:30.90 | wall 20:22.07 | Stage 4 | 07/13 | stow left arm
+18:10:19 UTC | sim 02:30.90 | wall 20:22.07 | Stage 4 | 07/13 | verify left stow
+18:10:20 UTC | sim 02:31.12 | wall 20:23.58 | Stage 4 | 07/13 | establish right carry pose
+18:10:21 UTC | sim 02:31.20 | wall 20:24.08 | Stage 4 | 07/13 | establish right carry pose | evaluator step 7560
+18:10:21 UTC | sim 02:31.28 | wall 20:24.58 | Stage 4 | 07/13 | establish right carry pose
+18:10:36 UTC | sim 02:33.42 | wall 20:39.15 | Stage 4 | 07/13 | establish right carry pose | evaluator step 7671
+18:10:51 UTC | sim 02:35.68 | wall 20:54.24 | Stage 4 | 07/13 | establish right carry pose | evaluator step 7784
+18:11:06 UTC | sim 02:37.94 | wall 21:09.31 | Stage 4 | 07/13 | establish right carry pose | evaluator step 7897
+18:11:21 UTC | sim 02:40.20 | wall 21:24.38 | Stage 4 | 07/13 | verify carry clearance
+18:11:21 UTC | sim 02:40.20 | wall 21:24.38 | Stage 4 | 07/13 | verify carry clearance | evaluator step 8010
+18:11:22 UTC | sim 02:40.38 | wall 21:25.89 | Stage 4 | 07/13 | retract to clear corridor
+18:11:36 UTC | sim 02:42.32 | wall 21:39.45 | Stage 4 | 07/13 | retract to clear corridor | evaluator step 8116
+18:11:51 UTC | sim 02:44.56 | wall 21:54.55 | Stage 4 | 07/13 | retract to clear corridor | evaluator step 8228
+18:11:52 UTC | sim 02:44.64 | wall 21:55.05 | Stage 4 | 07/13 | transit to chamber
+18:12:06 UTC | sim 02:46.70 | wall 22:09.61 | Stage 4 | 07/13 | transit to chamber | evaluator step 8335
+18:12:17 UTC | sim 02:48.42 | wall 22:20.65 | Stage 4 | 07/13 | dock at wipe station
+18:12:21 UTC | sim 02:49.00 | wall 22:24.68 | Stage 4 | 07/13 | dock at wipe station | evaluator step 8450
+18:12:33 UTC | sim 02:50.68 | wall 22:36.21 | Stage 4 | 07/13 | dock at wipe station
+18:12:36 UTC | sim 02:51.18 | wall 22:39.72 | Stage 4 | 07/13 | dock at wipe station | evaluator step 8559
+18:12:51 UTC | sim 02:53.40 | wall 22:54.77 | Stage 4 | 07/13 | dock at wipe station | evaluator step 8670
+18:12:58 UTC | sim 02:54.38 | wall 23:01.29 | Stage 4 | 07/13 | verify above rim pose
+18:13:06 UTC | sim 02:55.60 | wall 23:09.82 | Stage 4 | 07/13 | verify above rim pose | evaluator step 8780
+18:13:22 UTC | sim 02:57.76 | wall 23:24.91 | Stage 4 | 07/13 | verify above rim pose | evaluator step 8888
+18:13:36 UTC | sim 02:59.92 | wall 23:39.51 | Stage 4 | 07/13 | cross rim
+18:13:37 UTC | sim 03:00.00 | wall 23:40.02 | Stage 4 | 07/13 | cross rim | evaluator step 9000
+18:13:48 UTC | sim 03:01.60 | wall 23:51.07 | Stage 4 | 07/13 | wipe x neg
+18:13:52 UTC | sim 03:02.18 | wall 23:55.08 | Stage 4 | 07/13 | wipe x neg | evaluator step 9109
+18:13:55 UTC | sim 03:02.56 | wall 23:58.09 | Stage 4 | 08/13 | Evaluator award · 4b_wipe_wall_x_neg
+18:14:05 UTC | sim 03:04.18 | wall 24:08.68 | Stage 4 | 08/13 | wipe x neg
+18:14:07 UTC | sim 03:04.40 | wall 24:10.18 | Stage 4 | 08/13 | wipe x neg | evaluator step 9220
+18:14:15 UTC | sim 03:05.60 | wall 24:18.71 | Stage 4 | 08/13 | Wipe trace: face=x_neg age=200 tracked=73 travel_m=0.0000 contact_ticks=0
+18:14:17 UTC | sim 03:05.90 | wall 24:20.73 | Stage 4 | 08/13 | wipe x neg
+18:14:22 UTC | sim 03:06.60 | wall 24:25.27 | Stage 4 | 08/13 | wipe x neg
+18:14:22 UTC | sim 03:06.60 | wall 24:25.27 | Stage 4 | 08/13 | wipe x neg | evaluator step 9330
+18:14:34 UTC | sim 03:08.46 | wall 24:37.83 | Stage 4 | 08/13 | stow left arm
+18:14:34 UTC | sim 03:08.46 | wall 24:37.83 | Stage 4 | 08/13 | verify left stow
+18:14:36 UTC | sim 03:08.68 | wall 24:39.34 | Stage 4 | 08/13 | establish right carry pose
+18:14:37 UTC | sim 03:08.84 | wall 24:40.34 | Stage 4 | 08/13 | establish right carry pose
+18:14:37 UTC | sim 03:08.84 | wall 24:40.34 | Stage 4 | 08/13 | establish right carry pose | evaluator step 9442
+18:14:52 UTC | sim 03:11.08 | wall 24:55.41 | Stage 4 | 08/13 | establish right carry pose | evaluator step 9554
+18:15:07 UTC | sim 03:13.30 | wall 25:10.48 | Stage 4 | 08/13 | establish right carry pose | evaluator step 9665
+18:15:22 UTC | sim 03:15.52 | wall 25:25.55 | Stage 4 | 08/13 | establish right carry pose | evaluator step 9776
+18:15:37 UTC | sim 03:17.72 | wall 25:40.59 | Stage 4 | 08/13 | establish right carry pose | evaluator step 9886
+18:15:39 UTC | sim 03:18.04 | wall 25:42.60 | Stage 4 | 08/13 | verify carry clearance
+18:15:41 UTC | sim 03:18.30 | wall 25:44.62 | Stage 4 | 08/13 | retract to clear corridor
+18:15:52 UTC | sim 03:19.90 | wall 25:55.65 | Stage 4 | 08/13 | retract to clear corridor | evaluator step 9995
+18:16:06 UTC | sim 03:21.94 | wall 26:09.20 | Stage 4 | 08/13 | transit to chamber
+18:16:07 UTC | sim 03:22.14 | wall 26:10.70 | Stage 4 | 08/13 | transit to chamber | evaluator step 10107
+18:16:22 UTC | sim 03:24.18 | wall 26:25.78 | Stage 4 | 08/13 | transit to chamber | evaluator step 10209
+18:16:37 UTC | sim 03:26.32 | wall 26:40.86 | Stage 4 | 08/13 | transit to chamber | evaluator step 10316
+18:16:53 UTC | sim 03:28.56 | wall 26:55.91 | Stage 4 | 08/13 | transit to chamber | evaluator step 10428
+18:16:56 UTC | sim 03:29.00 | wall 26:58.94 | Stage 4 | 08/13 | dock at wipe station
+18:17:08 UTC | sim 03:30.52 | wall 27:10.98 | Stage 4 | 08/13 | dock at wipe station | evaluator step 10526
+18:17:23 UTC | sim 03:32.44 | wall 27:26.02 | Stage 4 | 08/13 | dock at wipe station | evaluator step 10622
+18:17:38 UTC | sim 03:34.52 | wall 27:41.10 | Stage 4 | 08/13 | dock at wipe station | evaluator step 10726
+18:17:53 UTC | sim 03:36.60 | wall 27:56.18 | Stage 4 | 08/13 | dock at wipe station | evaluator step 10830
+18:18:08 UTC | sim 03:38.84 | wall 28:11.26 | Stage 4 | 08/13 | dock at wipe station | evaluator step 10942
+18:18:11 UTC | sim 03:39.38 | wall 28:14.78 | Stage 4 | 08/13 | dock at wipe station
+18:18:23 UTC | sim 03:41.12 | wall 28:26.32 | Stage 4 | 08/13 | dock at wipe station | evaluator step 11056
+18:18:36 UTC | sim 03:43.08 | wall 28:39.38 | Stage 4 | 08/13 | verify above rim pose
+18:18:38 UTC | sim 03:43.40 | wall 28:41.39 | Stage 4 | 08/13 | verify above rim pose | evaluator step 11170
+18:18:53 UTC | sim 03:45.62 | wall 28:56.44 | Stage 4 | 08/13 | verify above rim pose | evaluator step 11281
+18:19:08 UTC | sim 03:47.86 | wall 29:11.52 | Stage 4 | 08/13 | verify above rim pose | evaluator step 11393
+18:19:23 UTC | sim 03:50.12 | wall 29:26.60 | Stage 4 | 08/13 | verify above rim pose | evaluator step 11506
+18:19:29 UTC | sim 03:50.92 | wall 29:32.13 | Stage 4 | 08/13 | cross rim
+18:19:38 UTC | sim 03:52.32 | wall 29:41.66 | Stage 4 | 08/13 | cross rim | evaluator step 11616
+18:19:41 UTC | sim 03:52.78 | wall 29:44.67 | Stage 4 | 08/13 | wipe y neg
+18:19:48 UTC | sim 03:53.66 | wall 29:51.19 | Stage 4 | 09/13 | Evaluator award · 4b_wipe_wall_y_neg
+18:19:53 UTC | sim 03:54.56 | wall 29:56.71 | Stage 4 | 09/13 | wipe y neg | evaluator step 11728
+18:19:58 UTC | sim 03:55.30 | wall 30:01.74 | Stage 4 | 09/13 | wipe y neg
+18:20:08 UTC | sim 03:56.80 | wall 30:11.78 | Stage 4 | 09/13 | Wipe trace: face=y_neg age=200 tracked=73 travel_m=0.0000 contact_ticks=0
+18:20:08 UTC | sim 03:56.80 | wall 30:11.78 | Stage 4 | 09/13 | wipe y neg | evaluator step 11840
+18:20:10 UTC | sim 03:57.08 | wall 30:13.79 | Stage 4 | 09/13 | wipe y neg
+18:20:14 UTC | sim 03:57.70 | wall 30:17.81 | Stage 4 | 09/13 | wipe y neg
+18:20:23 UTC | sim 03:59.04 | wall 30:26.85 | Stage 4 | 09/13 | wipe y neg | evaluator step 11952
+18:20:28 UTC | sim 03:59.80 | wall 30:31.87 | Stage 4 | 09/13 | stow left arm
+18:20:28 UTC | sim 03:59.80 | wall 30:31.87 | Stage 4 | 09/13 | verify left stow
+18:20:30 UTC | sim 04:00.00 | wall 30:33.38 | Stage 4 | 09/13 | establish right carry pose
+18:20:31 UTC | sim 04:00.22 | wall 30:34.89 | Stage 4 | 09/13 | establish right carry pose
+18:20:39 UTC | sim 04:01.28 | wall 30:41.93 | Stage 4 | 09/13 | establish right carry pose | evaluator step 12064
+18:20:54 UTC | sim 04:03.50 | wall 30:57.01 | Stage 4 | 09/13 | establish right carry pose | evaluator step 12175
+18:21:09 UTC | sim 04:05.70 | wall 31:12.08 | Stage 4 | 09/13 | establish right carry pose | evaluator step 12285
+18:21:24 UTC | sim 04:07.92 | wall 31:27.16 | Stage 4 | 09/13 | establish right carry pose | evaluator step 12396
+18:21:26 UTC | sim 04:08.22 | wall 31:29.17 | Stage 4 | 09/13 | verify carry clearance
+18:21:27 UTC | sim 04:08.42 | wall 31:30.68 | Stage 4 | 09/13 | retract to clear corridor
+18:21:39 UTC | sim 04:10.10 | wall 31:42.22 | Stage 4 | 09/13 | retract to clear corridor | evaluator step 12505
+18:21:52 UTC | sim 04:12.14 | wall 31:55.79 | Stage 4 | 09/13 | transit to chamber
+18:21:54 UTC | sim 04:12.36 | wall 31:57.29 | Stage 4 | 09/13 | transit to chamber | evaluator step 12618
+18:22:09 UTC | sim 04:14.56 | wall 32:12.35 | Stage 4 | 09/13 | transit to chamber | evaluator step 12728
+18:22:22 UTC | sim 04:16.54 | wall 32:25.41 | Stage 4 | 09/13 | dock at wipe station
+18:22:24 UTC | sim 04:16.78 | wall 32:27.42 | Stage 4 | 09/13 | dock at wipe station | evaluator step 12839
+18:22:39 UTC | sim 04:18.76 | wall 32:42.48 | Stage 4 | 09/13 | dock at wipe station | evaluator step 12938
+18:22:54 UTC | sim 04:20.84 | wall 32:57.53 | Stage 4 | 09/13 | dock at wipe station | evaluator step 13042
+18:23:09 UTC | sim 04:23.04 | wall 33:12.60 | Stage 4 | 09/13 | dock at wipe station | evaluator step 13152
+18:23:24 UTC | sim 04:25.30 | wall 33:27.64 | Stage 4 | 09/13 | dock at wipe station | evaluator step 13265
+18:23:25 UTC | sim 04:25.44 | wall 33:28.65 | Stage 4 | 09/13 | dock at wipe station
+18:23:39 UTC | sim 04:27.48 | wall 33:42.71 | Stage 4 | 09/13 | dock at wipe station | evaluator step 13374
+18:23:52 UTC | sim 04:29.44 | wall 33:55.77 | Stage 4 | 09/13 | verify above rim pose
+18:23:54 UTC | sim 04:29.74 | wall 33:57.78 | Stage 4 | 09/13 | verify above rim pose | evaluator step 13487
+18:24:09 UTC | sim 04:31.94 | wall 34:12.84 | Stage 4 | 09/13 | verify above rim pose | evaluator step 13597
+18:24:25 UTC | sim 04:34.16 | wall 34:27.95 | Stage 4 | 09/13 | verify above rim pose | evaluator step 13708
+18:24:36 UTC | sim 04:35.82 | wall 34:39.52 | Stage 4 | 09/13 | cross rim
+18:24:40 UTC | sim 04:36.34 | wall 34:43.04 | Stage 4 | 09/13 | cross rim | evaluator step 13817
+18:24:46 UTC | sim 04:37.26 | wall 34:49.08 | Stage 4 | 09/13 | wipe y pos
+18:24:53 UTC | sim 04:38.38 | wall 34:56.63 | Stage 4 | 10/13 | Evaluator award · 4b_wipe_wall_y_pos
+18:24:55 UTC | sim 04:38.62 | wall 34:58.13 | Stage 4 | 10/13 | wipe y pos | evaluator step 13931
+18:25:06 UTC | sim 04:40.36 | wall 35:09.68 | Stage 4 | 10/13 | wipe y pos
+18:25:10 UTC | sim 04:40.86 | wall 35:13.20 | Stage 4 | 10/13 | wipe y pos | evaluator step 14043
+18:25:12 UTC | sim 04:41.24 | wall 35:15.71 | Stage 4 | 10/13 | Wipe trace: face=y_pos age=200 tracked=45 travel_m=0.0000 contact_ticks=0
+18:25:18 UTC | sim 04:42.14 | wall 35:21.74 | Stage 4 | 10/13 | wipe y pos
+18:25:23 UTC | sim 04:42.78 | wall 35:26.26 | Stage 4 | 10/13 | recovery
+18:25:23 UTC | sim 04:42.78 | wall 35:26.26 | Stage 4 | 10/13 | Policy hold after failure: held-tool swept-volume check failed
+18:25:25 UTC | sim 04:43.10 | wall 35:28.28 | Stage 4 | 10/13 | Hold | evaluator step 14155
+18:25:40 UTC | sim 04:45.56 | wall 35:43.35 | Stage 4 | 10/13 | Hold | evaluator step 14278
+18:25:55 UTC | sim 04:48.00 | wall 35:58.43 | Stage 4 | 10/13 | Hold | evaluator step 14400
+18:26:10 UTC | sim 04:50.40 | wall 36:13.49 | Stage 4 | 10/13 | Hold | evaluator step 14520
+18:26:25 UTC | sim 04:52.74 | wall 36:28.57 | Stage 4 | 10/13 | Hold | evaluator step 14637
+18:26:40 UTC | sim 04:55.14 | wall 36:43.65 | Stage 4 | 10/13 | Hold | evaluator step 14757
+18:26:55 UTC | sim 04:57.52 | wall 36:58.71 | Stage 4 | 10/13 | Hold | evaluator step 14876
+18:27:10 UTC | sim 04:59.84 | wall 37:13.79 | Stage 4 | 10/13 | Hold | evaluator step 14992
+18:27:25 UTC | sim 05:02.24 | wall 37:28.85 | Stage 4 | 10/13 | Hold | evaluator step 15112
+18:27:41 UTC | sim 05:04.64 | wall 37:43.91 | Stage 4 | 10/13 | Hold | evaluator step 15232
+18:27:56 UTC | sim 05:06.98 | wall 37:58.97 | Stage 4 | 10/13 | Hold | evaluator step 15349
+18:28:11 UTC | sim 05:09.20 | wall 38:14.05 | Stage 4 | 10/13 | Hold | evaluator step 15460
+18:28:26 UTC | sim 05:11.32 | wall 38:29.10 | Stage 4 | 10/13 | Hold | evaluator step 15566
+18:28:41 UTC | sim 05:13.46 | wall 38:44.18 | Stage 4 | 10/13 | Hold | evaluator step 15673
+18:28:56 UTC | sim 05:15.60 | wall 38:59.26 | Stage 4 | 10/13 | Hold | evaluator step 15780
+18:29:11 UTC | sim 05:17.76 | wall 39:14.34 | Stage 4 | 10/13 | Hold | evaluator step 15888
+18:29:26 UTC | sim 05:19.92 | wall 39:29.40 | Stage 4 | 10/13 | Hold | evaluator step 15996
+18:29:41 UTC | sim 05:22.04 | wall 39:44.47 | Stage 4 | 10/13 | Hold | evaluator step 16102
+18:29:56 UTC | sim 05:24.20 | wall 39:59.56 | Stage 4 | 10/13 | Hold | evaluator step 16210
+18:30:11 UTC | sim 05:26.30 | wall 40:14.64 | Stage 4 | 10/13 | Hold | evaluator step 16315
+18:30:26 UTC | sim 05:28.40 | wall 40:29.71 | Stage 4 | 10/13 | Hold | evaluator step 16420
+18:30:41 UTC | sim 05:30.56 | wall 40:44.78 | Stage 4 | 10/13 | Hold | evaluator step 16528
+18:30:56 UTC | sim 05:32.70 | wall 40:59.87 | Stage 4 | 10/13 | Hold | evaluator step 16635
+18:31:12 UTC | sim 05:35.10 | wall 41:14.92 | Stage 4 | 10/13 | Hold | evaluator step 16755
+18:31:27 UTC | sim 05:37.42 | wall 41:30.02 | Stage 4 | 10/13 | Hold | evaluator step 16871
+18:31:42 UTC | sim 05:39.76 | wall 41:45.11 | Stage 4 | 10/13 | Hold | evaluator step 16988
+18:31:57 UTC | sim 05:41.96 | wall 42:00.19 | Stage 4 | 10/13 | Hold | evaluator step 17098
+18:32:01 UTC | sim 05:42.54 | wall 42:04.72 | Stage 4 | 10/13 | episode interrupted (service_shutdown)
+18:32:03 UTC | sim 05:42.54 | wall 42:06.23 | Stage 4 | 10/13 | Run stopped · see official score or interrupted event

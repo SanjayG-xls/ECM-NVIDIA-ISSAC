@@ -1,0 +1,26 @@
+{
+  "status": "interrupted",
+  "env_id": 0,
+  "episode_id": 0,
+  "started_utc": "2026-12-14T17:49:57.091717+00:00",
+  "ended_utc": "2026-12-14T18:32:01.624421+00:00",
+  "step_seconds": 0.02,
+  "recorded_steps": 17127,
+  "events": "events.jsonl",
+  "score": "score.json",
+  "videos": {
+    "first_person_camera_rgb": {
+      "file": "first_person_camera_rgb.mp4",
+      "frames": 17128
+    },
+    "left_hand_camera_rgb": {
+      "file": "left_hand_camera_rgb.mp4",
+      "frames": 17128
+    },
+    "right_hand_camera_rgb": {
+      "file": "right_hand_camera_rgb.mp4",
+      "frames": 17128
+    }
+  },
+  "video_errors": []
+}

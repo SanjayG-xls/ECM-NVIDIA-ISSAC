@@ -1,0 +1,26 @@
+{
+  "points": {
+    "1a_lid_lifted_1cm": true,
+    "1b_lid_stable_open": true,
+    "2_part_lifted_1cm": true,
+    "3_part_in_box_stable": true,
+    "4a_sponge_picked_up": true,
+    "4b_wipe_wall_x_neg": true,
+    "4b_wipe_wall_x_pos": true,
+    "4b_wipe_wall_y_neg": true,
+    "4b_wipe_wall_y_pos": true,
+    "4b_wipe_floor": true,
+    "5a_new_part_lifted_1cm": false,
+    "5b_new_part_placed_stable": false,
+    "6_lid_closed_stable": false
+  },
+  "completed_stages": [
+    "1. Lift off chamber top",
+    "2. Extract large part",
+    "3. Pack part into box",
+    "4. Wiping of the chamber"
+  ],
+  "episode_sim_time_s": 342.54,
+  "process_score": 10,
+  "end_reason": "service_shutdown"
+}
